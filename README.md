@@ -12,7 +12,8 @@ Tarayıcıda, gerçek insanlarla oynanan 5'e 5 taktik nişancı oyunu. Kurulum v
 ## İçinde neler var?
 - **Haritalar:** Taşiskele (gün batımı), Değirmen (gece), Tersane (fırtına) ve kendi haritanı çizdiğin Harita Atölyesi
 - **Modlar:** Görev, Serbest, Fırtınanın Gözü, Herkes Tek, Silah Yarışı, Talim
-- 12 silah, 4 bomba, sesli sohbet, günlük görevler, seviyeler, kaplamalar, şapkalar, danslar
+- 12 silah, 4 bomba, sesli sohbet, günlük görevler, seviyeler
+- Dolap: 46 silah kaplaması (her silaha ayrı seçilir), 25 şapka, 11 kıyafet, 8 dans, 7 eleme efekti
 - Klavye ve fare, dokunmatik ekran, oyun kolu
 - Bir kez açıldıktan sonra botlarla internetsiz de oynanır
 
