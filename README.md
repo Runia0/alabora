@@ -1,16 +1,22 @@
 # İMBAT
 
-Tarayıcıda oda kurup arkadaşlarınla oynadığın 5'e 5 taktik nişancı oyunu. Kurulum ve hesap gerekmez.
+Tarayıcıda, gerçek insanlarla oynanan 5'e 5 taktik nişancı oyunu. Kurulum ve hesap gerekmez.
 
 **Oyna:** https://runia0.github.io/imbat/
 
-- **Oda kur:** Kodu ya da davet linkini gönder. Boş yerleri botlar doldurabilir.
-- **Görev modu:** Lodos vericiyi Depo'ya ya da Fener'e kurar, Poyraz adayı savunur.
-- **Serbest mod:** 40 puana ilk ulaşan ekip kazanır.
-- Bilgisayarda klavye ve fareyle, telefonda dokunmatik düğmelerle oynanır.
+## Nasıl arkadaşlarınla oynarsın?
+- **Hemen oyna:** Açık bir odaya katılır; yoksa yenisini kurar.
+- **Oda kur:** Davet linkini gönder. Boş yerleri botlar doldurabilir.
+- Oda sahibi çıkarsa oda sıradaki oyuncuya devredilir, skor korunur.
 
-Oyun, odayı kuranın tarayıcısında çalışır; oda sahibi çıkarsa oda kapanır.
+## İçinde neler var?
+- **Haritalar:** Taşiskele (gün batımı), Değirmen (gece), Tersane (fırtına) ve kendi haritanı çizdiğin Harita Atölyesi
+- **Modlar:** Görev, Serbest, Fırtınanın Gözü, Herkes Tek, Silah Yarışı, Talim
+- 12 silah, 4 bomba, sesli sohbet, günlük görevler, seviyeler, kaplamalar, şapkalar, danslar
+- Klavye ve fare, dokunmatik ekran, oyun kolu
+- Bir kez açıldıktan sonra botlarla internetsiz de oynanır
 
-Tek dosya: `index.html`. Three.js ve PeerJS (WebRTC) kullanır.
+## Teknik
+Tek sayfa: `index.html`. Three.js (3D) ve PeerJS (WebRTC) `vendor/` klasöründe. Oyun, odayı kuranın tarayıcısında çalışır; ayrı bir sunucu yoktur.
 
 runia0 dev.
