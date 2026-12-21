@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İmbat</title>
+<meta name="claude:search" content="İmbat, tarayıcıda oynanan çok oyunculu, takım tabanlı 3D birinci şahıs nişancı oyunu. Oyuncular 5 harfli kodla oda kurar ya da katılır, Lodos ve Poyraz ekiplerinde gün batımında bir Ege adasında verici kurma turları veya serbest çatışma oynar; boş yerleri botlar doldurur. Taktik FPS, online shooter, multiplayer browser game.">
+<meta name="description" content="Tarayıcıda oda kurup arkadaşlarınla oynadığın 5'e 5 taktik nişancı oyunu.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#33202d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&family=Barlow:wght@400;500;600&family=Roboto+Slab:wght@800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#33202d;--cream:#fbf1df;--coral:#f0684a;--teal:#1fa3a0;--teal2:#137673;--butter:#ffd97a;--dk:rgba(51,32,45,.86);--c:var(--butter);--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right);--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#c98a78;color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;touch-action:manipulation}button:disabled{cursor:default}:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+h1,h2,h3,.cd{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1;margin:0}p{margin:0}.hide{display:none!important}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;touch-action:none}
+.btn{background:var(--coral);color:#2b1119;font:800 22px/1 "Barlow Condensed","Arial Narrow",sans-serif;padding:14px 20px;border-radius:4px;min-height:50px;text-align:center;transition:transform .12s,filter .12s}.btn:hover:not(:disabled){filter:brightness(1.07)}.btn:active:not(:disabled){transform:translateY(2px)}.btn:disabled{opacity:.5}.btn.t{background:var(--teal2);color:#fff}.btn.p{background:transparent;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.lnk{background:none;text-decoration:underline;text-underline-offset:3px;padding:10px 0;font-weight:600}
+input[type=text],select{background:#fff;border:2px solid var(--ink);border-radius:4px;padding:0 12px;height:48px;width:100%;font-size:17px;font-weight:600;-webkit-user-select:text;user-select:text}label{font-weight:600;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
+</style>
+</head>
+<body data-s="menu">
+<canvas id="gl" tabindex="-1" aria-label="Oyun alanı"></canvas>
+
+<style>
+/* menü: yelken biçiminde panel */
+.sail{position:fixed;inset:0 auto 0 0;width:min(560px,100%);background:var(--cream);clip-path:polygon(0 0,74% 0,100% 100%,0 100%);padding:max(26px,var(--st)) 0 max(18px,var(--sb)) max(34px,calc(var(--sl) + 14px));overflow-y:auto;display:flex}
+.sail>div{width:min(330px,calc(100vw - 60px));margin:auto 0;display:grid;gap:14px}
+#menu h1{font-size:clamp(76px,17vh,132px);letter-spacing:-.015em;line-height:.82;color:var(--ink)}#menu .sub{font-size:18px;font-weight:500;max-width:29ch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#jcode{text-transform:uppercase;letter-spacing:.14em}
+.foot{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.r0{font:800 15px/1 "Roboto Slab",Rockwell,serif;background:#000;color:#f6f1e6;padding:9px 11px 10px;margin-left:auto}
+#msg:empty{display:none}#msg{font-weight:600}.err{color:#a8231b}.invited #bHost,.invited #bSolo,.invited #msg,.invited .foot{order:1}.invited #fjoin{background:var(--butter);padding:14px;margin:0 -14px;border-radius:4px}
+body:not(.ready) #menu button{opacity:.5;pointer-events:none}
+.shr{position:fixed;top:max(14px,var(--st));right:max(14px,var(--sr));--claude-background:#fbf1df;--claude-color:#33202d}
+@media(max-height:520px){#menu h1{font-size:54px}.sail>div{gap:7px}#menu .sub{display:none}#menu label{font-size:13px}.sail{padding-top:14px;padding-bottom:10px;width:min(620px,100%)}.sail>div{width:400px}.btn{min-height:44px;padding:10px 16px;font-size:20px}input[type=text]{height:44px}}
+@media(max-width:620px) and (orientation:portrait){.sail{inset:auto 0 0 0;width:100%;clip-path:polygon(0 46px,100% 0,100% 100%,0 100%);padding:58px 24px max(20px,var(--sb))}.sail>div{width:100%}#menu h1{font-size:88px}}
+</style>
+<section id="menu" class="sail"><div>
+  <h1>İMBAT</h1>
+  <p class="sub">İki ekip, bir ada, tek verici. Oda kur, kodu yolla, beşe beş oyna.</p>
+  <div><label for="name">Adın</label><input id="name" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Misafir"></div>
+  <button id="bHost" class="btn">Oda kur</button>
+  <form id="fjoin"><label for="jcode" id="jT">Oda koduyla katıl</label><div class="row"><input id="jcode" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KODU YAZ"><button class="btn t">Katıl</button></div></form>
+  <button id="bSolo" class="btn p">Botlarla oyna</button>
+  <p id="msg" role="status">Ada yükleniyor…</p>
+  <div class="foot"><button id="mHelp" class="lnk">Nasıl oynanır</button><button id="mSet" class="lnk">Ayarlar</button><span class="r0">runia0 dev.</span></div>
+</div></section>
+
+<style>
+#lobby{position:fixed;inset:0;overflow-y:auto;background:rgba(51,32,45,.5);display:grid;padding:max(18px,var(--st)) max(18px,var(--sr)) max(18px,var(--sb)) max(18px,var(--sl))}
+.lb{margin:auto;width:min(940px,100%);background:var(--cream);border-radius:6px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.lb>div{padding:24px;display:grid;gap:14px;align-content:start}.lb .l{background:var(--butter)}.lb h2{font-size:36px}
+#code{font-size:clamp(58px,9vw,84px);letter-spacing:.05em;-webkit-user-select:all;user-select:all}.two{display:flex;gap:8px;flex-wrap:wrap}.two .btn{flex:1 1 130px;font-size:19px;padding:12px 10px}
+#opts{display:grid;gap:9px}.seg{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:8px;font-weight:600;font-size:15px}.seg div{display:flex;gap:4px}.seg button{flex:1 1 auto;white-space:nowrap;min-height:40px;background:#fff6;border-radius:3px;font-weight:600;padding:4px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}.team{background:var(--b);color:var(--f);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:250px}.team h3{font-size:30px}.team p{font-size:14px;line-height:1.3}.team ul{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:5px;align-content:start}.team li{font-weight:600;background:#0002;padding:6px 10px;border-radius:3px;display:flex;justify-content:space-between;gap:6px;overflow:hidden}.team li.me{background:#fff;color:var(--ink)}.team li.bot{background:none;font-weight:500;padding-left:0}.team li span{font-size:13px;font-weight:500}.team button{min-height:44px;background:#0003;color:inherit;border-radius:3px;font-weight:600}.team button:disabled{visibility:hidden}
+@media(max-width:900px){.seg button{font-size:14px;padding:4px 2px}.lb>div{padding:16px;gap:10px}.team{min-height:150px;padding:12px}.lb h2{font-size:28px}}@media(max-width:720px){.lb{grid-template-columns:minmax(0,1fr)}.lb>div{padding:18px}.team{min-height:170px;padding:12px}}
+</style>
+<section id="lobby" class="hide"><div class="lb">
+  <div class="l"><h2 id="lobbyT">Oda hazır</h2>
+    <div id="codebox"><div id="code" class="cd"></div><div class="two"><button id="copyL" class="btn">Davet linkini kopyala</button><button id="copyC" class="btn p">Kodu kopyala</button></div><p id="inv" style="margin-top:10px;font-size:15px"></p></div>
+    <div id="opts">
+      <div class="seg">Mod<div><button data-o="mode:gorev">Görev</button><button data-o="mode:serbest">Serbest</button></div></div>
+      <div class="seg" id="optWin">Kazanma<div><button data-o="win:4">4 tur</button><button data-o="win:6">6 tur</button><button data-o="win:9">9 tur</button></div></div>
+      <div class="seg">Ekip<div><button data-o="size:1">1</button><button data-o="size:2">2</button><button data-o="size:3">3</button><button data-o="size:4">4</button><button data-o="size:5">5</button></div></div>
+      <div class="seg">Botlar<div><button data-o="bot:-1">Yok</button><button data-o="bot:0">Kolay</button><button data-o="bot:1">Normal</button><button data-o="bot:2">Zor</button></div></div>
+    </div></div>
+  <div><div class="teams">
+      <div class="team" style="--b:var(--coral);--f:#2b1119"><h3>Lodos</h3><p>Vericiyi Depo’ya ya da Fener’e kurar.</p><ul id="t0"></ul><button id="go0">Lodos’a geç</button></div>
+      <div class="team" style="--b:var(--teal2);--f:#fff"><h3>Poyraz</h3><p>Adayı savunur, yayını keser.</p><ul id="t1"></ul><button id="go1">Poyraz’a geç</button></div></div>
+    <button id="start" class="btn">Maçı başlat</button><p id="waitS" style="font-weight:600">Oda sahibi maçı başlatınca oyun açılır.</p><p id="lmsg" role="status" style="min-height:22px;font-size:15px"></p><button id="leaveL" class="lnk" style="justify-self:start">Odadan çık</button></div>
+</div></section>
+
+<style>
+#game{position:fixed;inset:0;pointer-events:none;color:var(--cream);font-weight:600}#game button,#game input,.ov{pointer-events:auto}
+#flash{position:absolute;inset:0;background:#fffdf4;opacity:0}#vig{position:absolute;inset:0;opacity:0;box-shadow:inset 0 0 130px 40px rgba(226,58,40,.75)}
+#scope{position:absolute;inset:0;background:radial-gradient(circle at center,transparent 0 41vmin,#1d1219 41.4vmin)}#scope::before,#scope::after{content:"";position:absolute;background:#2b1d28}#scope::before{left:50%;top:calc(50% - 41vmin);width:1.5px;height:82vmin;margin-left:-.75px}#scope::after{top:50%;left:calc(50% - 41vmin);height:1.5px;width:82vmin;margin-top:-.75px}
+#cross{position:absolute;left:50%;top:50%;--g:6px}#cross i{position:absolute;background:#fffbea;box-shadow:0 0 0 1px #33202dcc}#cross i:nth-child(1){width:2px;height:8px;left:-1px;bottom:var(--g)}#cross i:nth-child(2){width:2px;height:8px;left:-1px;top:var(--g)}#cross i:nth-child(3){height:2px;width:8px;top:-1px;right:var(--g)}#cross i:nth-child(4){height:2px;width:8px;top:-1px;left:var(--g)}
+#dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 1.5px #fff}
+#hm{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;opacity:0;background:linear-gradient(45deg,transparent 47%,#fff 47% 53%,transparent 53%),linear-gradient(-45deg,transparent 47%,#fff 47% 53%,transparent 53%);-webkit-mask:radial-gradient(circle,transparent 5px,#000 5.5px);mask:radial-gradient(circle,transparent 5px,#000 5.5px)}#hm.go{animation:hm .28s}#hm.head{filter:sepia(1) saturate(9) hue-rotate(-12deg)}#hm.kill{animation:hm .5s;scale:1.5;filter:sepia(1) saturate(14) hue-rotate(-45deg)}@keyframes hm{0%{opacity:1;transform:scale(1.35)}60%{opacity:1;transform:none}100%{opacity:0}}
+#hurtd{position:absolute;left:50%;top:50%}#hurtd i{position:absolute;left:-130px;top:-130px;width:260px;height:260px;border-radius:50%;border:9px solid transparent;border-top-color:#ff5a3c;-webkit-mask:linear-gradient(#000 0 14%,transparent 15%);mask:linear-gradient(#000 0 14%,transparent 15%)}
+#tags div{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}.nm{font-size:14px;color:#fff;text-shadow:0 1px 2px #33202d,0 0 5px #33202d}.nm.t0{color:#ffc3b2}.nm.t1{color:#b4f3ec}.mk{font:800 15px/1 "Barlow Condensed","Arial Narrow",sans-serif;background:#fbf1dfd9;color:var(--ink);padding:4px 8px 5px;border-radius:3px;opacity:.8}.mk.hot{background:var(--butter);opacity:1}
+#top{position:absolute;top:max(10px,var(--st));left:50%;transform:translateX(-50%);display:grid;grid-template-columns:auto 104px auto;align-items:stretch}#top>div{padding:5px 16px;font:800 34px/1 "Barlow Condensed","Arial Narrow",sans-serif;display:flex;align-items:center;gap:12px}#top .a{background:var(--coral);color:#2b1119;border-radius:4px 0 0 4px}#top .b{background:var(--teal2);color:#fff;border-radius:0 4px 4px 0}#top .m{background:var(--dk);flex-direction:column;gap:1px;justify-content:center;font-size:27px;padding:4px 0 6px;font-variant-numeric:tabular-nums}#round{font:500 13px/1.1 Barlow,sans-serif}#time.hot{color:var(--butter)}.al{display:flex;gap:3px}.al b{width:7px;height:16px;border-radius:2px;background:#0003}.al b.on{background:currentColor}
+#radar{position:absolute;left:max(14px,var(--sl));top:max(14px,var(--st));width:164px;height:164px;border-radius:50%;box-shadow:0 0 0 4px var(--dk)}
+#feed{position:absolute;right:max(14px,var(--sr));top:max(14px,var(--st));display:grid;gap:4px;justify-items:end;font-size:15px}#feed div{background:var(--dk);padding:4px 10px;border-radius:3px;display:flex;gap:9px}#feed .me{background:#33202df5;box-shadow:inset 0 0 0 1.5px var(--butter)}#feed i{font-style:normal;font-weight:500;opacity:.85}#feed .hd::after{content:" ◎";color:var(--butter)}
+#vit{position:absolute;left:max(18px,var(--sl));bottom:max(16px,var(--sb));background:var(--dk);border-radius:4px;padding:8px 16px 10px;display:flex;gap:18px;align-items:end;min-width:170px}#vit div{font-size:14px;line-height:1.1}#vit b{display:block;font:800 44px/.95 "Barlow Condensed","Arial Narrow",sans-serif}#vit #arB b{font-size:30px;color:#a6e9e3}#hpw{position:absolute;left:0;right:0;bottom:0;height:4px;background:#0004}#hpbar{height:100%;background:#8fd6a0}.low #hpbar{background:var(--coral)}.low #hp,.low #am{color:#ff9d84}#money{font:800 24px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--butter);margin-left:auto}
+#arm{position:absolute;right:max(18px,var(--sr));bottom:max(16px,var(--sb));background:var(--dk);border-radius:4px;padding:8px 16px 10px;text-align:right}#arm p{font-size:15px;line-height:1.1}#am{font:800 50px/.95 "Barlow Condensed","Arial Narrow",sans-serif}#amr{font:600 24px/1 "Barlow Condensed","Arial Narrow",sans-serif;opacity:.8;margin-left:6px}#nds{display:flex;gap:6px;justify-content:end;font-size:13px}#nds span{background:#fff2;padding:2px 7px;border-radius:3px}#nds .on{background:var(--butter);color:var(--ink)}
+#hint{position:absolute;left:50%;bottom:23%;transform:translateX(-50%);background:var(--dk);padding:8px 16px;border-radius:4px;white-space:nowrap}#prog{position:absolute;left:50%;top:61%;width:240px;margin-left:-120px;text-align:center;text-shadow:0 1px 3px #33202d}#prog div{height:10px;background:var(--dk);border-radius:3px;overflow:hidden;margin-top:5px}#progb{height:100%;display:block;background:var(--butter)}
+#ban{position:absolute;left:0;right:0;top:21%;display:grid;justify-items:center;opacity:0}#ban.go{animation:ban 3.1s cubic-bezier(.2,.9,.2,1)}#banA{font:800 clamp(34px,6vw,62px)/1 "Barlow Condensed","Arial Narrow",sans-serif;background:var(--c);color:#2b1119;padding:6px 26px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,16px 100%)}#banB{background:var(--dk);padding:6px 18px;margin-top:-1px}@keyframes ban{0%{opacity:0;transform:translateX(-46px)}10%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateX(40px)}}
+#dead{position:absolute;left:0;right:0;top:36%;text-align:center;text-shadow:0 2px 8px #33202d}#dead b{display:block;font:800 44px/1 "Barlow Condensed","Arial Narrow",sans-serif}#specn{position:absolute;left:0;right:0;bottom:12%;text-align:center;text-shadow:0 1px 4px #33202d,0 0 8px #33202d}
+#chat{position:absolute;left:max(18px,var(--sl));bottom:122px;width:min(380px,44vw);font-size:15px;font-weight:500;display:grid;gap:4px}#chatlog div{text-shadow:0 1px 2px #33202d,0 0 6px #33202d;transition:opacity .5s;overflow-wrap:anywhere}#chatlog .old{opacity:0}#chatlog.open .old{opacity:1}#chatlog .sys{color:var(--butter)}#chatin{color:var(--ink);height:42px!important}#calls{position:absolute;left:max(18px,var(--sl));top:200px;display:grid;gap:3px}#calls button{background:var(--dk);color:var(--cream);text-align:left;padding:9px 14px;border-radius:3px;font-weight:600}
+.ov{position:fixed;inset:0;background:rgba(51,32,45,.62);display:grid;overflow-y:auto;padding:max(14px,var(--st)) max(14px,var(--sr)) max(14px,var(--sb)) max(14px,var(--sl));z-index:5;color:var(--ink)}.card{margin:auto;background:var(--cream);border-radius:6px;padding:24px;width:min(380px,100%);display:grid;gap:11px}.card h2{font-size:38px}
+#buy .card{width:min(980px,100%)}.bh{display:flex;align-items:baseline;gap:18px}.bh b{font:800 30px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--teal2)}.bh .lnk{margin-left:auto}#buyg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}#buyg button{position:relative;background:#f1dfc3;border-radius:4px;text-align:left;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-content:start;color:var(--ink)}#buyg .gun{grid-column:span 4}#buyg .itm{grid-column:span 3}#buyg button:hover:not(:disabled){background:var(--butter)}#buyg button:disabled{opacity:.55}#buyg .own{background:#bfe3d6;opacity:1!important}#buyg img{grid-column:1/-1;height:74px;width:100%;object-fit:contain}#buyg strong{font:800 23px/1 "Barlow Condensed","Arial Narrow",sans-serif}#buyg em{font:800 20px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--teal2)}#buyg small{grid-column:1/-1;font-size:13.5px;line-height:1.25;font-weight:500}kbd{position:absolute;right:8px;top:8px;font:600 13px/1 Barlow,sans-serif;background:var(--ink);color:var(--cream);padding:4px 7px;border-radius:3px}.itm kbd{position:static;grid-column:1/-1;justify-self:start;margin-top:3px}
+#board{background:none;pointer-events:none}.touch #board{pointer-events:auto}.bd{margin:auto;width:min(880px,100%);display:grid;grid-template-columns:1fr 1fr;gap:12px}.bd table{border-collapse:collapse;background:rgba(251,241,223,.96);border-radius:4px;overflow:hidden;width:100%;font-size:15px;align-self:start}.bd caption{background:var(--c);color:#2b1119;font:800 28px/1 "Barlow Condensed","Arial Narrow",sans-serif;padding:9px 14px;text-align:left}.bd caption span{float:right}.bd th{font-weight:500;font-size:13px;text-align:right;padding:7px 8px 2px}.bd td{text-align:right;padding:6px 8px;font-weight:600;font-variant-numeric:tabular-nums}.bd th:first-child,.bd td:first-child{text-align:left;padding-left:14px}.bd .me{background:var(--butter)}.bd .dead td:first-child{opacity:.5}
+#over .in{margin:auto;width:min(880px,100%);display:grid;gap:14px;justify-items:center}#over h2{font-size:clamp(48px,9vw,96px);background:var(--c);color:#2b1119;padding:6px 40px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,26px 100%)}#over .bd{margin:0}
+#set label{display:grid;gap:4px}#set input[type=range]{width:100%;height:30px;accent-color:var(--teal2);margin:0}#set .ck{display:flex;gap:10px;align-items:center}#set .ck input{width:22px;height:22px;accent-color:var(--teal2)}#help .card{width:min(760px,100%)}#help dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:7px 22px;margin:0;font-size:15px}#help dl div{display:grid;grid-template-columns:112px 1fr}#help dt{font-weight:600}#help dd{margin:0}
+/* dokunmatik */
+#touch{display:none}.touch #touch{display:block}.tb{position:absolute;width:var(--s,58px);height:var(--s,58px);border-radius:50%;background:rgba(51,32,45,.5);box-shadow:inset 0 0 0 2px #fbf1dfb0;color:var(--cream);font:600 13px/1.05 Barlow,sans-serif;padding:0;display:grid;place-items:center;touch-action:none}.tb.dn,.tb.on{background:rgba(255,217,122,.85);color:var(--ink)}#bFire{--s:86px;right:calc(var(--sr) + 40px);bottom:calc(var(--sb) + 92px);background:rgba(240,104,74,.72)}#bFire2{--s:54px;left:calc(var(--sl) + 24px);bottom:52%;background:rgba(240,104,74,.5)}#bAds{right:calc(var(--sr) + 140px);bottom:calc(var(--sb) + 140px)}#bJump{right:calc(var(--sr) + 14px);bottom:calc(var(--sb) + 190px)}#bDuck{right:calc(var(--sr) + 136px);bottom:calc(var(--sb) + 72px)}#bRel{right:calc(var(--sr) + 84px);bottom:calc(var(--sb) + 192px);--s:52px}#bSwap{right:calc(var(--sr) + 206px);bottom:calc(var(--sb) + 98px);--s:54px}#bNade{right:calc(var(--sr) + 208px);bottom:calc(var(--sb) + 162px);--s:52px}#bUse{--s:78px;left:50%;margin-left:70px;bottom:27%;background:rgba(255,217,122,.9);color:var(--ink);font-size:15px}
+.tt{position:absolute;top:max(10px,var(--st));display:flex;gap:6px}.tt button{background:rgba(51,32,45,.7);color:var(--cream);border-radius:4px;min-height:40px;padding:0 12px;font-weight:600;font-size:14px}#joy{display:none;position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;background:rgba(251,241,223,.18);box-shadow:inset 0 0 0 2px #fbf1df99}#nub{position:absolute;left:33px;top:33px;width:46px;height:46px;border-radius:50%;background:#fbf1dfcc}#bBuy{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);background:var(--butter);color:var(--ink);font:800 20px/1 "Barlow Condensed","Arial Narrow",sans-serif;padding:12px 22px;border-radius:4px}
+.touch #radar{width:112px;height:112px}.touch .tt{left:calc(max(14px,var(--sl)) + 124px)}.touch #vit{left:50%;transform:translateX(-112%);bottom:max(8px,var(--sb));padding:5px 12px 7px;min-width:140px;gap:12px}.touch #vit b{font-size:30px}.touch #vit #arB b{font-size:22px}.touch #vit div{font-size:12px}.touch #arm{right:auto;left:50%;transform:translateX(12%);bottom:max(8px,var(--sb));padding:4px 12px 6px}.touch #am{font-size:32px}.touch #amr{font-size:18px}.touch #arm p{font-size:13px}.touch #feed{top:calc(max(10px,var(--st)) + 4px);font-size:13px}.touch #chat{bottom:auto;top:136px;font-size:13px;width:30vw}.touch #calls{top:136px;z-index:3}.touch #hint{bottom:31%;font-size:14px}.touch #bBuy{bottom:20%}.touch #top>div{font-size:24px;padding:3px 10px}.touch #top{grid-template-columns:auto 76px auto}.touch #top .m{font-size:20px;padding:3px 0}.touch .al{display:none}
+#rot{display:none}@media(orientation:portrait){.touch[data-s=game] #rot{display:grid;position:absolute;inset:auto 0 auto 0;top:44%;justify-items:center;text-align:center}.touch #rot span{background:var(--butter);color:var(--ink);padding:10px 18px;border-radius:4px}.touch #feed{top:170px}.touch .tt{left:14px;top:142px}}
+@media(max-width:760px),(max-height:480px){#buy .card{padding:14px;gap:8px}#buyg{gap:6px}#buyg button{padding:7px 9px}#buyg img{height:46px}#buyg small{display:none}#buyg strong{font-size:19px}#buyg em{font-size:17px}.card h2{font-size:28px}.bd td{padding:4px 6px;font-size:14px}.bd th{padding:5px 6px 0;font-size:12px}.bd th:nth-child(3),.bd td:nth-child(3){display:none}#radar{width:120px;height:120px}}
+@media(max-width:560px){.bd{grid-template-columns:minmax(0,1fr)}#buyg .gun,#buyg .itm{grid-column:span 6}}
+</style>
+<section id="game" class="hide">
+  <div id="vig"></div><div id="scope" class="hide"></div><div id="tags"></div>
+  <div id="cross"><i></i><i></i><i></i><i></i></div><div id="dot" class="hide"></div><div id="hurtd"></div><div id="hm"></div><div id="flash"></div>
+  <canvas id="radar" width="328" height="328" aria-label="Harita"></canvas>
+  <div id="top"><div class="a"><span class="al" id="al0"></span><span id="s0">0</span></div><div class="m"><span id="time">0:00</span><span id="round"></span></div><div class="b"><span id="s1">0</span><span class="al" id="al1"></span></div></div>
+  <div id="feed"></div>
+  <div id="ban"><span id="banA"></span><span id="banB"></span></div>
+  <div id="dead" class="hide"><b id="deadT"></b><span id="deadW"></span></div><div id="specn"></div>
+  <div id="hint" class="hide"></div><div id="prog" class="hide"><span id="progt"></span><div><i id="progb"></i></div></div>
+  <div id="chat"><div id="chatlog"></div><input id="chatin" type="text" class="hide" maxlength="120" autocomplete="off" aria-label="Sohbet" placeholder="Mesaj yaz, Enter ile gönder"></div><div id="calls" class="hide"></div>
+  <div id="vit"><div>Can<b id="hp">100</b></div><div id="arB">Yelek<b id="ar">0</b></div><span id="money"></span><div id="hpw"><div id="hpbar"></div></div></div>
+  <div id="arm"><p id="wn"></p><span id="am"></span><span id="amr"></span><div id="nds"></div></div>
+  <div id="touch"><div id="joy"><div id="nub"></div></div>
+    <div class="tt"><button id="bMenu">Menü</button><button id="bBoard">Skor</button><button id="bChat">Seslen</button></div>
+    <button class="tb" id="bFire">Ateş</button><button class="tb" id="bFire2">Ateş</button><button class="tb" id="bAds">Nişan</button><button class="tb" id="bJump">Zıpla</button><button class="tb" id="bDuck">Çömel</button><button class="tb" id="bRel">Doldur</button><button class="tb" id="bSwap">Silah</button><button class="tb" id="bNade">Bomba</button><button class="tb hide" id="bUse">Kullan</button><button id="bBuy" class="hide">Satın al</button></div>
+  <div id="rot"><span>Telefonu yan çevirince daha rahat oynarsın</span></div>
+</section>
+<div id="buy" class="ov hide"><div class="card"><div class="bh"><h2>Satın al</h2><b id="buym"></b><b id="buyt"></b><button id="buyX" class="lnk">Kapat</button></div><div id="buyg"></div></div></div>
+<div id="board" class="ov hide"><div class="bd" id="boardB"></div></div>
+<div id="over" class="ov hide"><div class="in"><h2 id="overT"></h2><div class="bd" id="overB"></div><button id="overL" class="btn">Lobiye dön</button></div></div>
+<div id="pause" class="ov hide"><div class="card"><h2>Mola</h2><p id="pCode" style="font-weight:600"></p><button id="pGo" class="btn">Oyuna dön</button><button id="pTeam" class="btn p">Ekip değiştir</button><button id="pSet" class="btn p">Ayarlar</button><button id="pLobby" class="btn p">Herkesi lobiye al</button><button id="pQuit" class="btn p">Oyundan çık</button></div></div>
+<div id="set" class="ov hide"><div class="card"><h2>Ayarlar</h2><label>Fare hassasiyeti<input id="sSens" type="range" min=".2" max="3" step=".05"></label><label>Dokunma hassasiyeti<input id="sT" type="range" min=".3" max="2.5" step=".05"></label><label>Görüş açısı<input id="sFov" type="range" min="60" max="100" step="1"></label><label>Ses<input id="sVol" type="range" min="0" max="1" step=".05"></label><label>Grafik<select id="sQ"><option value="0">Düşük (en akıcı)</option><option value="1">Orta</option><option value="2">Yüksek</option></select></label><label class="ck"><input id="sMus" type="checkbox">Menü müziği</label><button id="sX" class="btn">Tamam</button></div></div>
+<div id="help" class="ov hide"><div class="card"><h2>Nasıl oynanır</h2>
+  <p><b>Görev:</b> Lodos vericiyi Depo’ya ya da Fener’e kurup 35 saniye korur. Poyraz kurulumu engeller ya da yayını keser. Karşı ekibin tamamını elemek de turu kazandırır. Her tur başında kazandığın parayla silah alırsın; hayatta kalırsan silahın sende kalır.</p>
+  <p><b>Serbest:</b> Silahlar ücretsiz, elenince 3 saniyede dönersin. 40 puana ilk ulaşan ekip kazanır.</p>
+  <dl><div><dt>W A S D</dt><dd>Yürü</dd></div><div><dt>Fare</dt><dd>Bak, sol tık ateş</dd></div><div><dt>Sağ tık</dt><dd>Nişan al</dd></div><div><dt>Shift</dt><dd>Sessiz yürü</dd></div><div><dt>C</dt><dd>Çömel</dd></div><div><dt>Boşluk</dt><dd>Zıpla</dd></div><div><dt>R</dt><dd>Doldur</dd></div><div><dt>1 2 3 / tekerlek</dt><dd>Silah seç</dd></div><div><dt>4 5 6 / G</dt><dd>Sis, Şimşek, Bora</dd></div><div><dt>E</dt><dd>Kur ya da kes</dd></div><div><dt>B</dt><dd>Satın al</dd></div><div><dt>Tab</dt><dd>Skor tablosu</dd></div><div><dt>Enter</dt><dd>Sohbet</dd></div><div><dt>Z</dt><dd>Ekibe seslen</dd></div></dl>
+  <p>Telefonda sol taraf yürütür, sağ taraf baktırır. Oda sahibinin sekmesi açık kalmalı; o çıkarsa oda kapanır.</p><button id="hX" class="btn">Anladım</button></div></div>
+<claude-share class="shr"></claude-share>
+<script type="module">
+let THREE;
+for (const u of ['https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js', 'https://unpkg.com/three@0.170.0/build/three.module.min.js']) { try { THREE = await import(u); break; } catch {} }
+if (!THREE) { const m = document.getElementById('msg'); m.className = 'err'; m.textContent = '3D kütüphanesi yüklenemedi. İnternetini kontrol edip sayfayı yenile.'; throw new Error('three'); }
+// ───────────────────────── İMBAT · veri ─────────────────────────
+// Takımlar: 0 = Lodos (vericiyi kuran), 1 = Poyraz (adayı savunan)
+const VER = 1;
+const TEAMS = [
+  { n: 'Lodos', c: '#f0684a', c2: '#ffd9a0', d: 'Vericiyi kur, yayını koru' },
+  { n: 'Poyraz', c: '#1fa3a0', c2: '#dff5ee', d: 'Adayı koru, yayını kes' },
+];
+
+// t: tür (m=kanca, p=yan silah, a=ana) · dmg gövde hasarı · hd kafa çarpanı · rpm · mag/res şarjör/yedek
+// sp temel sapma (radyan) · mv hareket sapması · kick geri tepme · z yakınlaştırma · w hız çarpanı · fo menzil düşüşü başlangıcı
+const WEAPONS = [
+  { id: 0, n: 'Kanca', t: 'm', cost: 0, dmg: 48, hd: 1.4, rpm: 95, mag: 0, res: 0, rl: 0, sp: 0, mv: 0, kick: 0, z: 1, w: 1.08, fo: 9, range: 2.1, d: 'Yakın mesafe. Arkadan iki kat etkili.' },
+  { id: 1, n: 'Martı', t: 'p', cost: 0, dmg: 26, hd: 3, rpm: 370, mag: 14, res: 56, rl: 1.5, sp: .0055, mv: .03, kick: .016, z: 1.2, w: 1.04, fo: 18, d: 'Herkesin başlangıç silahı.' },
+  { id: 2, n: 'Karga', t: 'p', cost: 600, dmg: 53, hd: 2.5, rpm: 165, mag: 7, res: 28, rl: 1.9, sp: .006, mv: .055, kick: .045, z: 1.25, w: 1.02, fo: 26, d: 'Yavaş ama ağır yan silah.' },
+  { id: 3, n: 'Kırlangıç', t: 'a', cost: 1200, dmg: 21, hd: 2.4, rpm: 820, mag: 32, res: 128, rl: 2, auto: 1, sp: .013, mv: .018, kick: .0105, z: 1.2, w: 1.0, fo: 14, d: 'Koşarken bile isabetli, yakın mesafe.' },
+  { id: 4, n: 'Pelikan', t: 'a', cost: 1300, dmg: 13, hd: 1.5, rpm: 72, mag: 6, res: 24, rl: 2.6, pel: 9, sp: .045, mv: .02, kick: .055, z: 1.1, w: .97, fo: 8, d: 'Dar koridorların hâkimi.' },
+  { id: 5, n: 'Karabatak', t: 'a', cost: 2300, dmg: 45, hd: 2.6, rpm: 250, mag: 15, res: 60, rl: 2.2, sp: .0028, mv: .06, kick: .026, z: 2.2, w: .95, fo: 45, d: 'Tekli atış, dürbünlü, orta-uzun menzil.' },
+  { id: 6, n: 'Atmaca', t: 'a', cost: 2700, dmg: 32, hd: 3.2, rpm: 600, mag: 28, res: 112, rl: 2.3, auto: 1, sp: .0045, mv: .05, kick: .0145, z: 1.3, w: .95, fo: 34, d: 'Dengeli otomatik. Kısa seriler hâlinde sık.' },
+  { id: 7, n: 'Balıkçıl', t: 'a', cost: 4200, dmg: 108, hd: 2, rpm: 44, mag: 5, res: 20, rl: 3, sp: .035, mv: .09, kick: .07, z: 4.2, zsp: .0004, w: .88, fo: 90, d: 'Tek atış yeter. Dürbünsüz isabet etmez.' },
+];
+const NADES = [
+  { n: 'Sis', cost: 250, max: 1, fuse: 1.5, c: '#dfe7e6', d: 'Görüşü 13 saniye kapatır.' },
+  { n: 'Şimşek', cost: 200, max: 2, fuse: 1.45, c: '#fff3b0', d: 'Bakan herkesi kısa süre kör eder.' },
+  { n: 'Bora', cost: 300, max: 1, fuse: 1.7, c: '#9fe3ff', d: 'Basınç dalgası: hasar verir ve savurur.' },
+];
+const VEST = { n: 'Yelek', cost: 650, d: 'Alınan hasarı yaklaşık %40 azaltır.' };
+
+const ECON = { start: 900, max: 12000, win: 2600, lose: 1500, streak: 400, kill: 300, plant: 300, cut: 300 };
+const TIME = { buy: 10, live: 105, tx: 35, end: 5, over: 12, plant: 3.5, cut: 6, free: 360, respawn: 3 };
+const FREE_GOAL = 40;
+
+const CALLS = ['Depo’ya gidiyorum!', 'Fener’e gidiyorum!', 'Rakip gördüm!', 'Yardım lazım!', 'Geri çekilin!', 'Eline sağlık!'];
+const BOT_NAMES = ['Kaptan', 'Tayfa', 'Miço', 'Reis', 'Dümenci', 'Yelken', 'Çapa', 'Pusula', 'Halat', 'Olta', 'Kürek', 'Mendirek', 'Yakamoz', 'Dalga', 'Kerteriz', 'Usturmaça'];
+
+// Bot seviyeleri: tepki süresi, nişan hatası, dönüş hızı
+const DIFF = [
+  { n: 'Kolay', react: .75, err: .075, turn: 3.2, hs: .05 },
+  { n: 'Normal', react: .42, err: .042, turn: 5.5, hs: .15 },
+  { n: 'Zor', react: .22, err: .022, turn: 9, hs: .32 },
+];
+
+// ───────── Harita: Taşiskele ─────────  her karakter 2×2 metre
+// ~ deniz · # bina · r korkuluk · . zemin · 1 teras (+1.2 m) · > ^ merdiven · c kasa · k terasta kasa
+// C yığın · = alçak duvar · a kemer altı · X Depo · Y Fener · T kule kaidesi · L/P doğuş
+const MAP = [
+  '~~~~~~~~~~~~############~~~~~~~~~~~~',
+  '~~~~~~~~~~~~#PPPPPPPPPP#~~~~~~~~~~~~',
+  '~~###########PPPPPPPPPP###########~~',
+  '~~r........................>111TTT#~',
+  '~~r...c......####=.####....>111TTT#~',
+  '~~r..CC......##......##....1111TTT#~',
+  '~~r..CC..c...##......##....1k11111r~',
+  '~~r......XX..###....###....11YY111r~',
+  '~~r..c...XX..###....###....11YY1k1r~',
+  '~~r..........aaa.c..aaa....>111111r~',
+  '~~r..CCC.....###....###.c..>111111r~',
+  '~~r..........###=..=###....11k1111r~',
+  '~~####..###..###....####..#####111#~',
+  '~~r....c.....#..c.....##..#####111r~',
+  '~~r..........aa.......aa..#####1k1r~',
+  '~~r..CC......#....==..##..#####111r~',
+  '~~r..CC..=...#........##.c#####111r~',
+  '~~r..........##......###..#####^^^r~',
+  '~~r...=......##......###..aaaaa...r~',
+  '~~####..#######......###..#####...#~',
+  '~~r.....#####..=..=...##..####c...r~',
+  '~~r..c..aaaaa.........aa..####....r~',
+  '~~r.....#####.........##..####....r~',
+  '~~r.....#####.........##..####.c..r~',
+  '~~r...............................r~',
+  '~~r....=......LLLLLLLL......=.....r~',
+  '~~############LLLLLLLL############~~',
+  '~~~~~~~~~~~~~#LLLLLLLL#~~~~~~~~~~~~~',
+  '~~~~~~~~~~~~~##########~~~~~~~~~~~~~',
+];
+const COLS = 36, ROWS = 29, CS = 2, OX = -36, OZ = -29, LVL = 1.2, ARCH = 3;
+const SITES = [
+  { n: 'Depo', l: 'D', x: -16, z: -13, y: 0, x0: -22, x1: -10, z0: -17, z1: -9 },
+  { n: 'Fener', l: 'F', x: 24, z: -13, y: LVL, x0: 20, x1: 30, z0: -17, z1: -9 },
+];
+// Haritadaki eşyalar: [tür, x, z, taban y]
+const PROPS = [
+  ['fountain', -1, 15.5, 0], ['tree', -8.6, 11.6, 0], ['tree', 6.6, 20.6, 0], ['tree', 4.8, 1.2, 0],
+  ['stall', -4.4, 5.4, 0], ['stall', 4.6, 7.4, 0], ['stall', -8.6, 17.6, 0],
+  ['boat', -24, -1.2, 0], ['barrel', -13.2, -2.2, 0], ['barrel', -12.4, -1.6, 0], ['barrel', -28.8, 9.2, 0],
+  ['barrel', 13, 3, 0], ['barrel', 28.9, 9.2, 0], ['barrel', 25.2, 13.4, 0], ['barrel', 11.2, -21.6, 0],
+  ['pot', 12.6, -11, 0], ['pot', -11, -5.4, 0], ['pot', 9.4, 11.3, 0], ['pot', 30.6, -2, LVL], ['pot', 20.6, -19.4, LVL],
+  ['barrel', 31.2, -17.5, LVL], ['barrel', 31.2, -7.8, LVL], ['stall', 15.5, 21.5, 0], ['stall', -19, 21.4, 0],
+];
+
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const r2 = v => Math.round(v * 100) / 100;
+const r3 = v => Math.round(v * 1000) / 1000;
+const TAU = Math.PI * 2;
+const wrapA = a => { a = (a + Math.PI) % TAU; return a < 0 ? a + Math.PI : a - Math.PI; };
+const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const hash = (a, b = 0, c = 0) => { let h = (a * 374761393 + b * 668265263 + c * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const cleanName = s => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g, '').trim().slice(0, 14) || 'Misafir';
+
+// ───────────────────────── dünya: çarpışma, ışın, yol bulma ─────────────────────────
+const cell = (c, r) => (r < 0 || c < 0 || r >= ROWS || c >= COLS) ? '~' : MAP[r][c];
+const cx = c => OX + c * CS, cz = r => OZ + r * CS;
+const isWall = ch => ch === '#';
+const floorY = ch => '1kYT'.includes(ch) ? LVL : 0;
+const isOpen = ch => !'#~rT'.includes(ch);
+
+// Bitişik hücreler "ev"lere ayrılır: her evin kendi rengi ve yüksekliği olur
+function house(c, r) {
+  const a = Math.floor((c + (Math.floor((r + 1) / 5) % 2) * 2) / 5), b = Math.floor((r + 1) / 5);
+  return { id: a * 100 + b, h: 5 + Math.floor(hash(a, b, 3) * 6) * .5, k: hash(a, b, 9) };
+}
+
+const BOX = [];
+const addBox = (x0, y0, z0, x1, y1, z1, k = 'tas', o = {}) => { const b = { x0, y0, z0, x1, y1, z1, k, ghost: !!o.ghost }; BOX.push(b); return b; };
+
+(function buildColliders() {
+  addBox(OX + 4, -2, OZ, -OX - 2, 0, -OZ, 'zemin');
+  const used = new Set();
+  // Aynı türden komşu hücreleri büyük kutulara birleştir
+  const merge = (key, make) => {
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const k = key(c, r); if (k === null || used.has(r * 99 + c)) continue;
+      let w = 1; while (c + w < COLS && key(c + w, r) === k && !used.has(r * 99 + c + w)) w++;
+      let h = 1; outer: while (r + h < ROWS) { for (let i = 0; i < w; i++) if (key(c + i, r + h) !== k || used.has((r + h) * 99 + c + i)) break outer; h++; }
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) used.add((r + j) * 99 + c + i);
+      make(cx(c), cz(r), cx(c + w), cz(r + h), k);
+    }
+    used.clear();
+  };
+  merge((c, r) => isWall(cell(c, r)) ? house(c, r).h : null, (x0, z0, x1, z1, h) => addBox(x0, -1, z0, x1, h, z1));
+  merge((c, r) => cell(c, r) === 'a' ? house(c, r).h : null, (x0, z0, x1, z1, h) => addBox(x0, ARCH, z0, x1, h, z1));
+  merge((c, r) => floorY(cell(c, r)) ? 1 : null, (x0, z0, x1, z1) => addBox(x0, -1, z0, x1, LVL, z1));
+  merge((c, r) => cell(c, r) === 'C' ? 1 : null, (x0, z0, x1, z1) => addBox(x0, 0, z0, x1, 2.6, z1, 'tahta'));
+  merge((c, r) => cell(c, r) === 'T' ? 1 : null, (x0, z0, x1, z1) => addBox(x0, 0, z0, x1, 4.2, z1));
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    const ch = cell(c, r), x = cx(c), z = cz(r);
+    if (ch === '>') for (let i = 0; i < 4; i++) addBox(x + i * .5, -1, z, x + i * .5 + .5, .3 * (i + 1), z + CS);
+    if (ch === '^') for (let i = 0; i < 4; i++) addBox(x, -1, z + 1.5 - i * .5, x + CS, .3 * (i + 1), z + 2 - i * .5);
+    if (ch === 'c') addBox(x + .2, 0, z + .2, x + 1.8, 1.2, z + 1.8, 'tahta');
+    if (ch === 'k') addBox(x + .2, LVL, z + .2, x + 1.8, LVL + 1.2, z + 1.8, 'tahta');
+    if (ch === '=') addBox(x, 0, z + .7, x + CS, 1.05, z + 1.3);
+    if (ch === 'r') {
+      const right = c > 18, px = right ? x + .1 : x + 1.7;
+      addBox(px, 0, z, px + .2, floorY(cell(right ? c - 1 : c + 1, r)) + 1, z + CS, 'demir');
+      addBox(right ? x + .1 : x - 2, 0, z, right ? x + 4 : x + 1.9, 9, z + CS, 'demir', { ghost: true });
+    }
+  }
+  // Depo sundurması: çatı ve direkler
+  addBox(-20.2, 4.5, -19.2, -10, 4.68, -6.8, 'demir');
+  for (const z of [-19, -13, -7]) addBox(-20.15, 0, z - .15, -19.85, 4.5, z + .15, 'demir');
+  for (const s of SITES) addBox(s.x - .28, s.y, s.z - .28, s.x + .28, s.y + 3.4, s.z + .28, 'demir');
+  const dim = { fountain: [1.3, .75, 1.3, 'tas'], tree: [.22, 3.2, .22, 'tahta'], stall: [1.2, 1, .55, 'tahta'], boat: [1, 1.35, 2.6, 'tahta'], barrel: [.34, 1, .34, 'tahta'], pot: [.36, .75, .36, 'tas'] };
+  for (const [t, x, z, y] of PROPS) { const d = dim[t]; addBox(x - d[0], y, z - d[2], x + d[0], y + d[1], z + d[2], d[3]); if (t === 'fountain') addBox(x - .25, y, z - .25, x + .25, y + 2.1, z + .25); }
+})();
+
+const RH = { d: 0, b: null, nx: 0, ny: 0, nz: 0 };
+/** Dünyaya ışın at. En yakın çarpışmayı RH içinde döndürür. */
+function rayWorld(ox, oy, oz, dx, dy, dz, max) {
+  let best = max, hb = null, ax = 0, sg = 0;
+  const ix = 1 / (dx || 1e-9), iy = 1 / (dy || 1e-9), iz = 1 / (dz || 1e-9);
+  for (let i = 0; i < BOX.length; i++) {
+    const b = BOX[i]; if (b.ghost) continue;
+    let a = (b.x0 - ox) * ix, e = (b.x1 - ox) * ix, t0 = a < e ? a : e, t1 = a < e ? e : a, k = 0;
+    a = (b.y0 - oy) * iy; e = (b.y1 - oy) * iy; let lo = a < e ? a : e, hi = a < e ? e : a;
+    if (lo > t0) { t0 = lo; k = 1; } if (hi < t1) t1 = hi;
+    a = (b.z0 - oz) * iz; e = (b.z1 - oz) * iz; lo = a < e ? a : e; hi = a < e ? e : a;
+    if (lo > t0) { t0 = lo; k = 2; } if (hi < t1) t1 = hi;
+    if (t1 >= t0 && t0 > 0 && t0 < best) { best = t0; hb = b; ax = k; }
+  }
+  RH.d = best; RH.b = hb; RH.nx = RH.ny = RH.nz = 0;
+  if (hb) { if (ax === 0) RH.nx = dx > 0 ? -1 : 1; else if (ax === 1) RH.ny = dy > 0 ? -1 : 1; else RH.nz = dz > 0 ? -1 : 1; }
+  return RH;
+}
+function clearLine(ax, ay, az, bx, by, bz) {
+  const dx = bx - ax, dy = by - ay, dz = bz - az, l = Math.hypot(dx, dy, dz) || 1;
+  return !rayWorld(ax, ay, az, dx / l, dy / l, dz / l, l - .05).b;
+}
+
+// ───────── oyuncu gövdesi ─────────
+const PR = .34, PH = 1.8, PHC = 1.28, EYE = 1.62, EYEC = 1.1, STEP = .42, GRAV = 19, JUMP = 6.95, SPEED = 5.3;
+function hitBox(x, y, z, r, h) {
+  for (let i = 0; i < BOX.length; i++) { const b = BOX[i]; if (x + r > b.x0 && x - r < b.x1 && z + r > b.z0 && z - r < b.z1 && y + h > b.y0 && y < b.y1 - 1e-4) return b; }
+  return null;
+}
+function axisMove(p, ax, d, h) {
+  if (!d) return;
+  const nx = ax ? p.x : p.x + d, nz = ax ? p.z + d : p.z;
+  let b = hitBox(nx, p.y, nz, PR, h);
+  if (!b) { p.x = nx; p.z = nz; return; }
+  if (p.ground) for (let i = 0, y = p.y; i < 2 && b; i++) {
+    if (b.y1 - p.y > STEP) break;
+    y = b.y1; b = hitBox(nx, y, nz, PR, h);
+    if (!b) { p.step = (p.step || 0) + y - p.y; p.y = y; p.x = nx; p.z = nz; return; }
+  }
+  b = hitBox(nx, p.y, nz, PR, h);
+  for (let i = 0; i < 4 && b; i++) {
+    if (ax) { p.z = d > 0 ? b.z0 - PR - 1e-4 : b.z1 + PR + 1e-4; p.vz = 0; } else { p.x = d > 0 ? b.x0 - PR - 1e-4 : b.x1 + PR + 1e-4; p.vx = 0; }
+    b = hitBox(p.x, p.y, p.z, PR, h);
+  }
+}
+/** Gövdeyi hızına göre ilerlet; basamak çıkma, zemine yapışma ve tavan dahil. */
+function moveBody(p, dt, h) {
+  const n = Math.max(1, Math.ceil(Math.max(Math.abs(p.vx), Math.abs(p.vy), Math.abs(p.vz)) * dt / .25)), s = dt / n;
+  for (let i = 0; i < n; i++) {
+    const was = p.ground;
+    axisMove(p, 0, p.vx * s, h); axisMove(p, 1, p.vz * s, h);
+    p.vy -= GRAV * s;
+    let ny = p.y + p.vy * s; p.ground = false;
+    let b = hitBox(p.x, ny, p.z, PR, h);
+    if (b) {
+      if (p.vy <= 0) { let top = -9; for (const q of BOX) if (p.x + PR > q.x0 && p.x - PR < q.x1 && p.z + PR > q.z0 && p.z - PR < q.z1 && q.y1 <= p.y + .02 && q.y1 > top) top = q.y1; ny = top > -9 ? top : p.y; p.land = -p.vy; p.ground = true; }
+      else ny = p.y;
+      p.vy = 0;
+    } else if (was && p.vy <= 0) {
+      let top = -9; for (const q of BOX) if (p.x + PR > q.x0 && p.x - PR < q.x1 && p.z + PR > q.z0 && p.z - PR < q.z1 && q.y1 <= p.y + .02 && q.y1 > top) top = q.y1;
+      if (p.y - top <= STEP) { p.step = (p.step || 0) + top - p.y; ny = top; p.vy = 0; p.ground = true; }
+    }
+    p.y = ny;
+    if (p.y < -6) { p.y = 1; p.vy = 0; }
+  }
+}
+/** Yatay hızı istenen yöne doğru yumuşat. */
+function steer(p, wx, wz, dt) {
+  const acc = p.ground ? 11 : 1.6, k = 1 - Math.exp(-acc * dt);
+  p.vx += (wx - p.vx) * k; p.vz += (wz - p.vz) * k;
+}
+/** Işının oyuncuya isabeti: {d, zone} — 2 kafa, 1 gövde, 0 bacak */
+function rayPlayer(ox, oy, oz, dx, dy, dz, e, max) {
+  const cr = e.fl & 1, hy = e.y + (cr ? 1.13 : 1.63);
+  let best = max, zone = -1;
+  const fwd = cr ? .12 : .04, hx = e.x - Math.sin(e.yaw) * fwd, hz = e.z - Math.cos(e.yaw) * fwd;
+  const mx = ox - hx, my = oy - hy, mz = oz - hz, b = mx * dx + my * dy + mz * dz, c = mx * mx + my * my + mz * mz - .2 * .2, D = b * b - c;
+  if (D > 0) { const t = -b - Math.sqrt(D); if (t > 0 && t < best) { best = t; zone = 2; } }
+  const box = (w, y0, y1, z) => {
+    let a = (e.x - w - ox) / (dx || 1e-9), f = (e.x + w - ox) / (dx || 1e-9), t0 = Math.min(a, f), t1 = Math.max(a, f);
+    a = (y0 - oy) / (dy || 1e-9); f = (y1 - oy) / (dy || 1e-9); t0 = Math.max(t0, Math.min(a, f)); t1 = Math.min(t1, Math.max(a, f));
+    a = (e.z - w - oz) / (dz || 1e-9); f = (e.z + w - oz) / (dz || 1e-9); t0 = Math.max(t0, Math.min(a, f)); t1 = Math.min(t1, Math.max(a, f));
+    if (t1 >= t0 && t0 > 0 && t0 < best) { best = t0; zone = z; }
+  };
+  box(.27, e.y + (cr ? .45 : .8), e.y + (cr ? .98 : 1.46), 1);
+  box(.23, e.y, e.y + (cr ? .45 : .8), 0);
+  return zone < 0 ? null : { d: best, zone };
+}
+
+// ───────── bomba fiziği (her istemcide aynı) ─────────
+function stepNade(n, dt) {
+  n.vy -= 13 * dt;
+  for (const [a, v] of [['x', 'vx'], ['y', 'vy'], ['z', 'vz']]) {
+    const o = n[a]; n[a] += n[v] * dt;
+    if (hitBox(n.x, n.y - .07, n.z, .07, .14)) { n[a] = o; if (Math.abs(n[v]) > 1.5) n.bounce = 1; n[v] *= -.42; if (a === 'y') { n.vx *= .72; n.vz *= .72; } }
+  }
+}
+
+// ───────── yol bulma ızgarası (1 m) ─────────
+const NAV = { x: [], y: [], z: [], adj: [], cell: new Map() };
+(function buildNav() {
+  const W = COLS * CS, D = ROWS * CS, r = .36;
+  for (let j = 0; j < D; j++) for (let i = 0; i < W; i++) {
+    const x = OX + i + .5, z = OZ + j + .5, tops = new Set();
+    for (const b of BOX) if (!b.ghost && x + r > b.x0 && x - r < b.x1 && z + r > b.z0 && z - r < b.z1) tops.add(b.y1);
+    for (const y of tops) if (y > -.5 && y < 2 && !hitBox(x, y, z, r, 1.7)) {
+      const id = NAV.x.length; NAV.x.push(x); NAV.y.push(y); NAV.z.push(z); NAV.adj.push([]);
+      const k = j * 100 + i; if (!NAV.cell.has(k)) NAV.cell.set(k, []); NAV.cell.get(k).push(id);
+    }
+  }
+  const link = (a, i, j) => (NAV.cell.get(j * 100 + i) || []).find(b => { const d = NAV.y[b] - NAV.y[a]; return d <= .62 && d >= -1.3; });
+  for (const [k, ids] of NAV.cell) for (const a of ids) {
+    const i = k % 100, j = Math.floor(k / 100), n = {};
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const b = link(a, i + di, j + dj); if (b !== undefined) { NAV.adj[a].push([b, 1]); n[di + ',' + dj] = 1; } }
+    for (const [di, dj] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) if (n[di + ',0'] && n['0,' + dj]) { const b = link(a, i + di, j + dj); if (b !== undefined && Math.abs(NAV.y[b] - NAV.y[a]) < .35) NAV.adj[a].push([b, 1.414]); }
+  }
+  // Duvara yakın düğümler biraz pahalı: botlar köşelere sürtünmesin
+  NAV.cost = NAV.adj.map(a => a.length < 8 ? 1.5 : 1);
+  // Doğuştan erişilebilen düğümler
+  const s = navNear(0, 0, 24), seen = new Uint8Array(NAV.x.length), q = [s]; seen[s] = 1;
+  while (q.length) { const a = q.pop(); for (const [b] of NAV.adj[a]) if (!seen[b]) { seen[b] = 1; q.push(b); } }
+  NAV.ok = []; for (let i = 0; i < seen.length; i++) if (seen[i]) NAV.ok.push(i);
+  NAV.reach = seen;
+})();
+function navNear(x, y, z) {
+  const i0 = Math.floor(x - OX), j0 = Math.floor(z - OZ); let best = -1, bd = 1e9;
+  for (let R = 0; R < 5; R++) {
+    for (let j = j0 - R; j <= j0 + R; j++) for (let i = i0 - R; i <= i0 + R; i++) {
+      if (Math.max(Math.abs(i - i0), Math.abs(j - j0)) !== R) continue;
+      for (const a of NAV.cell.get(j * 100 + i) || []) { if (NAV.reach && !NAV.reach[a]) continue; const d = (NAV.x[a] - x) ** 2 + (NAV.z[a] - z) ** 2 + 4 * (NAV.y[a] - y) ** 2; if (d < bd) { bd = d; best = a; } }
+    }
+    if (best >= 0 && R > 0) break;
+  }
+  return best;
+}
+const _g = new Float32Array(NAV.x.length), _f = new Int32Array(NAV.x.length), _s = new Int32Array(NAV.x.length); let _run = 0;
+/** A*: [x,y,z] noktalarından oluşan sadeleştirilmiş yol */
+function findPath(ax, ay, az, bx, by, bz) {
+  const s = navNear(ax, ay, az), t = navNear(bx, by, bz); if (s < 0 || t < 0) return null;
+  _run++; const heap = [[0, s]]; _g[s] = 0; _f[s] = -1; _s[s] = _run; const done = new Set();
+  while (heap.length) {
+    const top = heap[0], last = heap.pop();
+    if (heap.length) { heap[0] = last; let i = 0; for (;;) { let l = i * 2 + 1; if (l >= heap.length) break; if (l + 1 < heap.length && heap[l + 1][0] < heap[l][0]) l++; if (heap[l][0] >= heap[i][0]) break;[heap[l], heap[i]] = [heap[i], heap[l]]; i = l; } }
+    const a = top[1]; if (a === t) break; if (done.has(a)) continue; done.add(a);
+    for (const [b, w] of NAV.adj[a]) {
+      const g = _g[a] + w * NAV.cost[b]; if (_s[b] === _run && g >= _g[b]) continue;
+      _s[b] = _run; _g[b] = g; _f[b] = a; heap.push([g + Math.hypot(NAV.x[b] - NAV.x[t], NAV.z[b] - NAV.z[t]), b]);
+      let i = heap.length - 1; while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break;[heap[p], heap[i]] = [heap[i], heap[p]]; i = p; }
+    }
+  }
+  if (_s[t] !== _run) return null;
+  const raw = []; for (let a = t; a >= 0; a = _f[a]) raw.push(a); raw.reverse();
+  // Düz gidilebilen ara noktaları at
+  const straight = (a, b) => {
+    if (Math.abs(NAV.y[a] - NAV.y[b]) > .05) return false;
+    const dx = NAV.x[b] - NAV.x[a], dz = NAV.z[b] - NAV.z[a], n = Math.ceil(Math.hypot(dx, dz) * 2);
+    for (let i = 1; i < n; i++) { const x = NAV.x[a] + dx * i / n, z = NAV.z[a] + dz * i / n; if (hitBox(x, NAV.y[a] + .01, z, .42, 1.6) || !hitBox(x, NAV.y[a] - .2, z, .1, .1)) return false; }
+    return true;
+  };
+  const out = []; let i = 0;
+  while (i < raw.length - 1) { let j = Math.min(raw.length - 1, i + 14); while (j > i + 1 && !straight(raw[i], raw[j])) j--; out.push([NAV.x[raw[j]], NAV.y[raw[j]], NAV.z[raw[j]]]); i = j; }
+  return out;
+}
+const navRandom = () => { const a = pick(NAV.ok); return [NAV.x[a], NAV.y[a], NAV.z[a]]; };
+/** (x,z) çevresinde r0–r1 uzaklıkta rastgele erişilebilir nokta */
+function navAround(x, z, r0, r1, test) {
+  for (let k = 0; k < 60; k++) { const a = pick(NAV.ok), d = Math.hypot(NAV.x[a] - x, NAV.z[a] - z); if (d >= r0 && d <= r1 && (!test || test(NAV.x[a], NAV.y[a], NAV.z[a]))) return [NAV.x[a], NAV.y[a], NAV.z[a]]; }
+  const c = NAV.ok.filter(a => { const d = Math.hypot(NAV.x[a] - x, NAV.z[a] - z); return d >= r0 && d <= r1; });
+  const a = c.length ? pick(c) : navNear(x, 0, z); return [NAV.x[a], NAV.y[a], NAV.z[a]];
+}
+const spawnCells = ch => { const o = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (cell(c, r) === ch) o.push([cx(c) + 1, cz(r) + 1]); return o; };
+const SPAWNS = [spawnCells('L'), spawnCells('P')];
+
+// ───────────────────────── ağ: oda kur / odaya katıl ─────────────────────────
+// Yıldız düzeni: odayı kuran tarayıcı "sunucu"dur, diğerleri ona bağlanır.
+// İki taşıyıcı var: PeerLink (WebRTC, herkese açık web sitesi) ve RoomLink (Claude sayfası içi).
+// Ortak arayüz: onEvent(key, ev) · onState(key, st) · onLeave(key) · sendEvent(key|null, ev) · sendState(st) · close()
+const CODE_ABC = 'ABCDEFGHJKLMNPRSTUVYZ23456789';
+const makeCode = () => Array.from({ length: 5 }, () => pick([...CODE_ABC])).join('');
+const cleanCode = s => String(s || '').toLocaleUpperCase('tr').replace(/İ/g, 'I').replace(/[^A-Z0-9]/g, '').slice(0, 5);
+const ID_PRE = 'imbat-r0-v' + VER + '-';
+
+let _peerLib;
+function loadPeerLib() {
+  if (window.Peer) return Promise.resolve();
+  const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('lib')); }; document.head.append(s); });
+  return _peerLib ||= add('https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js').catch(() => add('https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js')).catch(e => { _peerLib = null; throw e; });
+}
+const PEER_ERR = {
+  'unavailable-id': 'Bu oda kodu kullanımda, tekrar dene.', 'peer-unavailable': 'Bu kodla açık bir oda bulunamadı.',
+  'browser-incompatible': 'Bu tarayıcı çevrimiçi oyunu desteklemiyor.', network: 'Eşleştirme sunucusuna ulaşılamadı. İnternetini kontrol et.',
+  'server-error': 'Eşleştirme sunucusu yanıt vermiyor, birazdan tekrar dene.', 'socket-error': 'Bağlantı koptu, tekrar dene.', lib: 'Bağlantı kütüphanesi yüklenemedi.',
+  timeout: 'Bağlantı kurulamadı. Kodu kontrol et; iki taraftan biri başka bir ağ (ör. Wi-Fi) denesin.',
+};
+const netErr = e => new Error(PEER_ERR[e?.type] || PEER_ERR[e?.message] || 'Bağlantı kurulamadı, tekrar dene.');
+
+class PeerLink {
+  constructor() { this.conns = new Map(); this.q = new Map(); this.closed = false; this.kind = 'web'; }
+  static opts() { return { debug: 0, ...(window.IMBAT_BROKER || {}) }; }
+  async host(code) {
+    try { await loadPeerLib(); } catch (e) { throw netErr(e); }
+    this.isHost = true;
+    await new Promise((ok, no) => {
+      const p = this.peer = new Peer(ID_PRE + code, PeerLink.opts()), to = setTimeout(() => no(netErr({ type: 'network' })), 15000);
+      p.on('open', () => { clearTimeout(to); ok(); });
+      p.on('error', e => { clearTimeout(to); no(netErr(e)); });
+      // Eşleştirme sunucusu koparsa oyun sürer; yeni gelenler için yeniden bağlan
+      p.on('disconnected', () => { if (!this.closed) setTimeout(() => { if (!this.closed && !p.destroyed && p.disconnected) p.reconnect(); }, 2000); });
+      p.on('connection', c => this.accept(c));
+    });
+  }
+  accept(c) {
+    const key = c.peer; let s = this.conns.get(key);
+    if (!s) { s = { ev: null, st: null, t: performance.now() }; this.conns.set(key, s); }
+    s[c.label === 'st' ? 'st' : 'ev'] = c;
+    c.on('data', d => { s.t = performance.now(); this.recv(key, c.label, d); });
+    const drop = () => { if (this.conns.get(key) === s && c.label !== 'st') this.drop(key); };
+    c.on('close', drop); c.on('error', drop);
+  }
+  drop(key) { const s = this.conns.get(key); if (!s) return; this.conns.delete(key); try { s.ev?.close(); s.st?.close(); } catch {} this.onLeave?.(key); }
+  async join(code) {
+    try { await loadPeerLib(); } catch (e) { throw netErr(e); }
+    await new Promise((ok, no) => {
+      const p = this.peer = new Peer(PeerLink.opts()), fail = e => { clearTimeout(to); no(netErr(e)); }, to = setTimeout(() => fail({ type: 'timeout' }), 20000);
+      p.on('error', fail);
+      p.on('open', () => {
+        const ev = p.connect(ID_PRE + code, { label: 'ev', reliable: true, serialization: 'json' });
+        const s = { ev, st: null, t: performance.now() }; this.conns.set('host', s);
+        const wire = c => { c.on('data', d => { s.t = performance.now(); this.recv('host', c.label, d); }); };
+        wire(ev); ev.on('error', fail); ev.on('close', () => this.drop('host'));
+        ev.on('open', () => {
+          clearTimeout(to);
+          const st = p.connect(ID_PRE + code, { label: 'st', reliable: false, serialization: 'json' });
+          wire(st); st.on('open', () => { s.st = st; }); ok();
+        });
+      });
+    });
+  }
+  recv(key, label, d) { if (this.closed || d == null) return; if (label === 'st') this.onState?.(key, d); else if (Array.isArray(d)) for (const e of d) if (Array.isArray(e)) this.onEvent?.(key, e); }
+  // Olaylar kısa süre biriktirilip tek pakette yollanır
+  sendEvent(key, ev) { for (const k of key ? [key] : this.conns.keys()) { let q = this.q.get(k); if (!q) this.q.set(k, q = []); q.push(ev); } this.tm ||= setTimeout(() => this.flush(), 12); }
+  flush() { this.tm = 0; for (const [k, q] of this.q) { const c = this.conns.get(k)?.ev; if (c?.open) try { c.send(q); } catch {} } this.q.clear(); }
+  sendState(st) { for (const s of this.conns.values()) { const c = s.st?.open ? s.st : null; if (c && (c.dataChannel?.bufferedAmount || 0) < 60000) try { c.send(st); } catch {} } }
+  stale(ms) { const now = performance.now(); for (const [k, s] of [...this.conns]) if (now - s.t > ms) this.drop(k); }
+  close(now) { this.flush(); this.closed = true; const f = () => { try { this.peer?.destroy(); } catch {} }; now ? f() : setTimeout(f, 150); }
+}
+
+// Claude sayfasında WebRTC kapalı; bunun yerine sayfayı açık tutanların paylaştığı "room" kullanılır.
+// Her şey presence içinde taşınır: s = son durum, e = numaralı son olaylar (kayıp olursa bir sonrakiyle gelir).
+class RoomLink {
+  constructor(room) { this.room = room; this.seen = new Map(); this.e = []; this.n = 0; this.kind = 'claude'; this.gen = Math.floor(Math.random() * 1e9); }
+  async open(code) {
+    try { this.r = await this.room.join('imbat-' + code.toLowerCase()); } catch (e) { throw new Error(e?.code === 'not_permitted' || e?.code === 'not_granted' ? 'Bu görünümde çevrimiçi oda açılamıyor.' : 'Odaya bağlanılamadı, tekrar dene.'); }
+    this.off = this.r.onPeers(c => { for (const p of c.left) this.gone(p.peer); for (const p of c.peers) if (!p.sameTab && p.kind === 'viewer') this.read(p); });
+  }
+  async host(code) {
+    this.isHost = true; await this.open(code);
+    await new Promise(r => setTimeout(r, 1200));
+    if (this.r.peers().some(p => !p.sameTab && p.presence?.h)) { this.close(); throw new Error('Bu oda kodu kullanımda, tekrar dene.'); }
+    await this.r.presence({ h: 1, g: this.gen });
+  }
+  async join(code) {
+    await this.open(code); this.r.presence({ g: this.gen });
+    const t0 = performance.now();
+    while (!this.hostPeer) { if (performance.now() - t0 > 12000) { this.close(); throw new Error('Bu kodla açık bir oda bulunamadı.'); } await new Promise(r => setTimeout(r, 150)); for (const p of this.r.peers()) if (!p.sameTab && p.presence?.h) this.hostPeer = p.peer; }
+  }
+  read(p) {
+    const d = p.presence || {};
+    if (!this.isHost) { if (!d.h) return; if (this.hostPeer && this.hostPeer !== p.peer) return; }
+    let s = this.seen.get(p.peer); if (!s || s.g !== d.g) this.seen.set(p.peer, s = { n: -1, last: null, g: d.g });
+    s.t = performance.now();
+    const key = this.isHost ? p.peer : 'host';
+    if (Array.isArray(d.e)) for (const it of d.e) { if (!Array.isArray(it) || !(it[0] > s.n)) continue; s.n = it[0]; if (it[1] && it[1] !== this.me()) continue; if (Array.isArray(it[2])) this.onEvent?.(key, it[2]); }
+    if (d.s && d.s !== s.last) { s.last = d.s; this.onState?.(key, d.s); }
+  }
+  me() { return this.mine ||= this.r.peers().find(p => p.sameTab)?.peer; }
+  gone(peer) { if (!this.seen.delete(peer)) return; if (this.isHost) this.onLeave?.(peer); else if (peer === this.hostPeer) this.onLeave?.('host'); }
+  sendEvent(key, ev) {
+    const now = performance.now(), size = JSON.stringify(ev).length + 28;
+    this.e.push([this.n++, key && this.isHost ? key : 0, ev, now, size]); this.e = this.e.filter(x => now - x[3] < 1800);
+    let tot = this.e.reduce((a, x) => a + x[4], 0);
+    for (let i = 0; tot > 2500 && i < this.e.length - 1;) { if (this.e[i][2][0] === 'f' || tot > 2900) { tot -= this.e[i][4]; this.e.splice(i, 1); } else i++; }
+    this.push();
+  }
+  sendState(st) { const now = performance.now(); if (now - (this.ls || 0) < 55) return; this.ls = now; this.s = st; this.push(); }
+  push() { const o = { e: this.e.map(x => [x[0], x[1], x[2]]) }; if (this.s) o.s = this.s; this.r?.presence(o).catch(() => {}); }
+  stale() {}
+  close() { this.off?.(); this.r?.leave().catch(() => {}); }
+}
+
+let CLAUDE_ROOM = null, CLAUDE_READY = Promise.resolve(null);
+if (window.claude?.use) CLAUDE_READY = window.claude.use('room').then(r => CLAUDE_ROOM = r).catch(() => null);
+const inClaude = () => !!window.claude?.use;
+async function newLink() {
+  if (!inClaude()) return new PeerLink();
+  const r = await Promise.race([CLAUDE_READY, new Promise(r => setTimeout(() => r(null), 9000))]);
+  if (!r) throw new Error('Bu görünümde çevrimiçi oda açılamıyor. Botlarla oynayabilir ya da oyunu kendi sitende açabilirsin.');
+  return new RoomLink(r);
+}
+
+// ───────────────────────── oyun sunucusu (odayı kuranın tarayıcısında çalışır) ─────────────────────────
+const PH_LOBBY = 0, PH_BUY = 1, PH_LIVE = 2, PH_TX = 3, PH_END = 4, PH_OVER = 5;
+const F_CROUCH = 1, F_WALK = 2, F_AIR = 4, F_USE = 8, F_SCOPE = 16, F_RELOAD = 32;
+
+class Host {
+  constructor(o, link, local) {
+    this.o = { mode: 'gorev', win: 6, size: 5, fill: 1, diff: 1, ...o }; this.link = link; this.local = local;
+    this.P = new Map(); this.keys = new Map(); this.nid = 1; this.t = 0; this.last = performance.now();
+    this.ph = PH_LOBBY; this.end = 0; this.score = [0, 0]; this.round = 0; this.lose = [0, 0];
+    this.tx = { s: 0, by: 0, x: 0, y: 0, z: 0, site: 0 }; this.use = null; this.nades = []; this.smokes = []; this.rt = 0; this.snapT = 0;
+    if (link) { link.onEvent = (k, e) => this.fromNet(k, e); link.onState = (k, s) => { const p = this.P.get(this.keys.get(k)); if (p) this.state(p, s); }; link.onLeave = k => this.leave(k); }
+    // Arka plan sekmesinde de çalışsın diye zamanlayıcı ayrı iş parçacığında
+    try { this.w = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),25)'], { type: 'text/javascript' }))); this.w.onmessage = () => this.loop(); this.w.onerror = () => { this.iv ||= setInterval(() => this.loop(), 25); }; } catch { this.iv = setInterval(() => this.loop(), 25); }
+  }
+  stop() { this.w?.terminate(); clearInterval(this.iv); this.dead = true; this.link?.close(); }
+  loop() { if (this.dead) return; const n = performance.now(), dt = Math.min(.1, (n - this.last) / 1000); this.last = n; if (dt > .004) this.tick(dt); }
+
+  // ── oyuncular ──
+  addPlayer(name, key, bot) {
+    const n = [0, 1].map(t => this.team(t).filter(p => !p.bot).length), a = [0, 1].map(t => this.team(t).length);
+    const team = bot !== undefined ? bot : n[0] !== n[1] ? (n[0] < n[1] ? 0 : 1) : a[0] <= a[1] ? 0 : 1;
+    const p = { id: this.nid++, name, key, team, bot: bot !== undefined, x: 0, y: 0, z: 0, yaw: 0, pitch: 0, vx: 0, vy: 0, vz: 0, fl: 0, w: 1, hp: 0, alive: false, ar: 0, money: ECON.start, k: 0, d: 0, a: 0, pri: 0, sec: 1, nd: [0, 0, 0], ping: 0, dmgBy: new Map(), tok: 3, shotT: -9, resp: 0, since: this.t };
+    if (p.bot) p.ai = new BotAI(this, p);
+    this.P.set(p.id, p); if (key) this.keys.set(key, p.id); return p;
+  }
+  team(t) { return [...this.P.values()].filter(p => p.team === t); }
+  alive(t) { return this.team(t).filter(p => p.alive); }
+  fromNet(k, e) {
+    if (e[0] === 'hi') {
+      if (this.keys.has(k)) { this.welcome(this.P.get(this.keys.get(k))); return; }
+      if (e[2] !== VER) return this.link.sendEvent(k, ['no', 'Oyun sürümleri farklı. İki taraf da sayfayı yenilesin.']);
+      if ([...this.P.values()].filter(p => !p.bot).length >= 10) return this.link.sendEvent(k, ['no', 'Oda dolu (10 oyuncu).']);
+      const p = this.addPlayer(cleanName(e[1]), k); this.fill(); this.welcome(p); this.chat(0, p.name + ' odaya katıldı'); this.late(p); return;
+    }
+    const p = this.P.get(this.keys.get(k)); if (p) this.event(p, e);
+  }
+  welcome(p) { this.send(p, ['wel', p.id, this.o.mode]); this.roster(); if (this.ph) this.send(p, ['ph', this.ph, this.o.mode, this.round, -1]); for (const s of this.smokes) this.send(p, ['bm', 0, r2(s.x), r2(s.y), r2(s.z), r2(s.end - this.t)]); this.inv(p); }
+  late(p) { if (this.ph === PH_BUY || (this.o.mode === 'serbest' && this.ph === PH_LIVE)) this.spawn(p); }
+  leave(k) {
+    const p = this.P.get(this.keys.get(k)); this.keys.delete(k); if (!p) return;
+    if (p.alive) this.die(p, null, 0, 0, true); this.P.delete(p.id); this.chat(0, p.name + ' ayrıldı'); this.fill(); this.roster(); this.checkEnd();
+  }
+  /** Boş yerleri botlarla doldur, fazla botu çıkar */
+  fill() {
+    for (const t of [0, 1]) {
+      const humans = this.team(t).filter(p => !p.bot).length, want = this.o.fill && this.ph !== PH_LOBBY ? Math.max(0, this.o.size - humans) : 0;
+      let bots = this.team(t).filter(p => p.bot);
+      while (bots.length > want) { const b = bots.sort((a, c) => a.alive - c.alive).shift(); if (b.alive) this.dropTx(b); this.P.delete(b.id); }
+      while (bots.length < want) { const used = new Set([...this.P.values()].map(p => p.name)); const b = this.addPlayer(pick(BOT_NAMES.filter(n => !used.has(n))) || 'Tayfa', null, t); bots.push(b); if (this.round || this.o.mode === 'serbest') this.late(b); }
+    }
+  }
+  send(p, ev) { if (p.key === 'local') this.local.onEvent(ev); else if (p.key) this.link?.sendEvent(p.key, ev); }
+  all(ev, ex) {
+    if (!ex) { this.link?.sendEvent(null, ev); for (const p of this.P.values()) if (p.key === 'local') this.local.onEvent(ev); }
+    else for (const p of this.P.values()) if (p !== ex) this.send(p, ev);
+  }
+  roster() { this.rt = this.t + 2; this.all(['ro', this.o, this.ph, this.score, [...this.P.values()].map(p => [p.id, p.name, p.team, +p.bot, p.k, p.d, p.a, p.money, Math.round(p.ping), +(p.key === 'local')])]); }
+  inv(p) { this.send(p, ['in', p.pri, p.sec, p.nd, Math.round(p.ar), p.money]); }
+  chat(id, text) { this.all(['c', id, text]); }
+
+  // ── istemciden gelenler ──
+  state(p, s) {
+    if (!Array.isArray(s) || !s.every(Number.isFinite)) return;
+    if (p.alive && s[8] === p.sp) { const d = Math.hypot(s[0] - p.x, s[2] - p.z); if (d < 9) { p.vx = s[0] - p.x; p.vz = s[2] - p.z; p.x = s[0]; p.y = s[1]; p.z = s[2]; } p.spd = d; }
+    p.yaw = s[3]; p.pitch = s[4]; p.fl = s[5] | 0; p.w = clamp(s[6] | 0, 0, 7); p.ping = s[7]; p.stT = this.t;
+  }
+  event(p, e) {
+    const k = e[0];
+    if (k === 'f') this.shot(p, e);
+    else if (k === 'b') this.buy(p, e[1]);
+    else if (k === 'g' && p.alive) { const n = e[1] | 0; if (p.nd[n] > 0 && e.slice(2, 8).every(Number.isFinite) && this.canFight()) { p.nd[n]--; this.inv(p); this.throwNade(p, n, ...e.slice(2, 8)); } }
+    else if (k === 'c') { const s = String(e[1] || '').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 120); if (s && this.t - (p.chT || -9) > .6) { p.chT = this.t; this.chat(p.id, s); } }
+    else if (k === 'q') { if (CALLS[e[1]] && this.t - (p.chT || -9) > .8) { p.chT = this.t; for (const m of this.team(p.team)) this.send(m, ['q', p.id, e[1]]); } }
+    else if (k === 'fx') this.all(['fx', p.id, e[1]], p);
+    else if (k === 'tm') { const t = e[1] ? 1 : 0; if (t !== p.team && this.team(t).filter(q => !q.bot).length < 5 && (this.ph === PH_LOBBY || !p.alive || this.o.mode === 'serbest')) { if (p.alive) { this.dropTx(p); p.alive = false; } p.team = t; p.pri = 0; p.resp = this.t + 1; this.fill(); this.roster(); this.checkEnd(); } }
+  }
+  canFight() { return this.ph === PH_LIVE || this.ph === PH_TX || this.ph === PH_END; }
+  /** Atış: herkese göster, isabet iddialarını doğrula ve hasar uygula */
+  shot(p, e) {
+    const [, w, ex, ey, ez, hits] = e, W = WEAPONS[w]; if (!W || ![ex, ey, ez].every(Number.isFinite) || !this.canFight()) return;
+    if (!p.alive && this.t - p.dieT > .25) return;
+    if (w && w !== p.pri && w !== p.sec) return;
+    const gap = 60 / W.rpm; p.tok = Math.min(4, p.tok + (this.t - p.shotT) / gap); p.shotT = this.t; if (p.tok < .6) return; p.tok--;
+    this.all(['f', p.id, w, r2(ex), r2(ey), r2(ez)], p);
+    if (Array.isArray(hits)) for (const h of hits.slice(0, 5)) {
+      const q = this.P.get(h[0]); if (!q || !q.alive || q.team === p.team) continue;
+      const d = Math.hypot(q.x - p.x, q.z - p.z); if (w === 0 && d > 3.6) continue;
+      const zone = clamp(h[1] | 0, 0, 2), n = clamp(h[2] | 0, 1, W.pel || 1);
+      let dm = W.dmg * (zone === 2 ? W.hd : zone ? 1 : .78); if (d > W.fo) dm *= Math.max(.45, 1 - (d - W.fo) / (W.fo * 3.2));
+      if (w === 0 && Math.cos(q.yaw - p.yaw) > .5) dm *= 2.2;
+      this.damage(q, p, dm * n, zone, w);
+    }
+  }
+  damage(q, p, dm, zone, w) {
+    if (!q.alive) return;
+    if (q.ar > 0) { const abs = dm * (zone === 2 ? .25 : .4); q.ar = Math.max(0, q.ar - abs * .8); dm -= abs; this.inv(q); }
+    dm = Math.max(1, Math.round(dm)); q.hp -= dm; q.lastHit = this.t; if (q.ai && p) q.ai.hurt(p);
+    if (p && p !== q) { q.dmgBy.set(p.id, (q.dmgBy.get(p.id) || 0) + dm); this.send(p, ['hm', zone, dm, +(q.hp <= 0), r2(q.x), r2(q.y), r2(q.z)]); }
+    this.send(q, ['d', dm, p ? r2(p.x) : 0, p ? r2(p.z) : 0]);
+    if (q.hp <= 0) this.die(q, p, w, zone);
+  }
+  die(q, p, w, zone, quiet) {
+    q.alive = false; q.hp = 0; q.d += quiet ? 0 : 1; q.dieT = this.t; this.dropTx(q); q.pri = 0; q.sec = 1; q.nd = [0, 0, 0]; q.ar = 0; q.resp = this.t + TIME.respawn;
+    if (p && p !== q && p.team !== q.team) { p.k++; if (this.o.mode === 'gorev') p.money = Math.min(ECON.max, p.money + ECON.kill); else { this.score[p.team]++; } this.inv(p); }
+    let as = 0, am = 39; for (const [id, d] of q.dmgBy) if (d > am && id !== p?.id) { am = d; as = id; } if (as && this.P.get(as)) this.P.get(as).a++;
+    if (!quiet) this.all(['k', p ? p.id : 0, q.id, w, +(zone === 2), as]);
+    this.inv(q); this.roster(); if (!quiet) this.checkEnd();
+  }
+
+  // ── satın alma ──
+  buy(p, it) {
+    const free = this.o.mode === 'serbest'; if (!p.alive || !(free ? this.canFight() : this.ph === PH_BUY || (this.ph === PH_LIVE && this.t - this.liveT < 12))) return;
+    const pay = c => free || p.money >= c ? (free || (p.money -= c), true) : false;
+    if (typeof it === 'number' && WEAPONS[it] && it > 0) { const W = WEAPONS[it]; if (W.t === 'p') { if (p.sec !== it && pay(W.cost)) p.sec = it; } else if (p.pri !== it && pay(W.cost)) p.pri = it; if (p.bot) p.w = p.pri || p.sec; }
+    else if (it === 'v') { if (p.ar < 100 && pay(VEST.cost)) p.ar = 100; }
+    else if (/^n[012]$/.test(it)) { const n = +it[1]; if (p.nd[n] < NADES[n].max && pay(NADES[n].cost)) p.nd[n]++; }
+    this.inv(p);
+  }
+
+  // ── maç akışı ──
+  start() {
+    this.score = [0, 0]; this.round = 0; this.lose = [0, 0]; this.smokes = []; this.nades = []; this.tx.s = 0; this.use = null;
+    this.ph = PH_BUY; this.fill();
+    for (const p of this.P.values()) { p.k = p.d = p.a = 0; p.money = ECON.start; p.alive = false; p.pri = 0; p.sec = 1; p.nd = [0, 0, 0]; p.ar = 0; }
+    if (this.o.mode === 'serbest') { this.ph = PH_LIVE; this.end = this.t + TIME.free; this.all(['ph', PH_LIVE, 'serbest', 0, 0]); for (const p of this.P.values()) this.spawn(p); this.roster(); }
+    else this.newRound();
+  }
+  toLobby() { this.ph = PH_LOBBY; for (const p of this.P.values()) p.alive = false; this.tx.s = 0; this.fill(); this.all(['ph', PH_LOBBY]); this.roster(); }
+  newRound() {
+    if (this.round === this.o.win - 1) { // devre arası: ekipler yer değiştirir
+      for (const p of this.P.values()) { p.team ^= 1; p.money = ECON.start; p.pri = 0; p.sec = 1; p.nd = [0, 0, 0]; p.ar = 0; p.alive = false; }
+      this.score.reverse(); this.lose = [0, 0]; this.chat(0, 'Devre arası: ekipler yer değiştirdi');
+    }
+    this.round++; this.ph = PH_BUY; this.end = this.t + TIME.buy + (this.round === 1 ? 3 : 0); this.smokes = []; this.nades = []; this.use = null; this.hot = [0, 0]; this.sil = false; this.strat = Math.random() < .5 ? 0 : 1;
+    this.all(['ph', PH_BUY, 'gorev', this.round, 0]);
+    this.slot = [0, 0]; for (const p of this.P.values()) this.spawn(p);
+    const L = this.team(0), hum = L.filter(p => !p.bot), c = pick(hum.length && Math.random() < .5 ? hum : L); this.tx = { s: c ? 1 : 0, by: c?.id || 0, x: 0, y: 0, z: 0, site: 0 };
+    if (c) this.send(c, ['c', 0, 'Verici sende. Depo ya da Fener’e kur.']); this.roster();
+  }
+  spawn(p) {
+    let x, z, y = 0, yaw; const S = SPAWNS[p.team];
+    if (this.o.mode === 'serbest') {
+      let best = -1; for (let i = 0; i < 24; i++) { const n = navRandom(); let m = 99; for (const q of this.P.values()) if (q.alive && q.team !== p.team) { let d = Math.hypot(q.x - n[0], q.z - n[2]); if (d < 30 && clearLine(n[0], n[1] + 1.5, n[2], q.x, q.y + 1.5, q.z)) d *= .3; m = Math.min(m, d); } if (m > best) { best = m;[x, y, z] = n; } }
+      yaw = Math.atan2(x, z);
+    } else { this.slot ||= [0, 0]; const i = this.slot[p.team]++; [x, z] = S[(i * 3 + 1) % S.length]; yaw = p.team ? Math.PI : 0; }
+    p.x = x; p.y = y; p.z = z; p.vx = p.vy = p.vz = 0; p.ground = true; p.yaw = yaw; p.pitch = 0; p.hp = 100; p.alive = true; p.dmgBy.clear(); p.fl = 0; p.sp = ((p.sp || 0) + 1) % 1000; p.w = p.pri || p.sec;
+    if (this.o.mode === 'serbest') { p.pri ||= p.lastPri || 0; p.nd = [0, 0, 1]; }
+    if (p.ai) p.ai.reset(); this.send(p, ['sp', r2(x), r2(y), r2(z), r3(yaw), p.sp]); this.inv(p);
+  }
+  win(t, why) {
+    if (this.ph === PH_END || this.ph === PH_OVER) return; this.ph = PH_END; this.end = this.t + TIME.end; this.score[t]++; this.use = null; this.lose[t] = 0; this.lose[t ^ 1]++;
+    for (const p of this.P.values()) { p.money = Math.min(ECON.max, p.money + (p.team === t ? ECON.win : ECON.lose + Math.min(4, this.lose[t ^ 1] - 1) * ECON.streak)); this.inv(p); }
+    this.all(['ph', PH_END, t, why, this.round]); this.roster();
+  }
+  checkEnd() {
+    if (this.o.mode === 'serbest') { if (this.ph === PH_LIVE && Math.max(...this.score) >= FREE_GOAL) this.over(); return; }
+    if (this.ph !== PH_LIVE && this.ph !== PH_TX) return;
+    const a = [this.alive(0).length, this.alive(1).length];
+    if (!a[1]) this.win(0, 'Poyraz ekibi elendi'); else if (!a[0] && this.ph === PH_LIVE) this.win(1, 'Lodos ekibi elendi');
+  }
+  over() { this.ph = PH_OVER; this.end = this.t + TIME.over; const w = this.score[0] === this.score[1] ? -1 : this.score[0] > this.score[1] ? 0 : 1; this.all(['ph', PH_OVER, w, 0, 0]); this.roster(); }
+  dropTx(p) { if (this.tx.s === 1 && this.tx.by === p.id) { this.tx = { s: 2, by: 0, x: p.x, y: p.y, z: p.z, site: 0 }; } }
+
+  // ── bombalar ──
+  throwNade(p, n, x, y, z, vx, vy, vz) { const g = { n, x, y, z, vx: clamp(vx, -26, 26), vy: clamp(vy, -26, 26), vz: clamp(vz, -26, 26), t: NADES[n].fuse, by: p.id, acc: 0 }; this.nades.push(g); this.all(['g', p.id, n, r2(x), r2(y), r2(z), r2(g.vx), r2(g.vy), r2(g.vz)], p); }
+  boom(g) {
+    const by = this.P.get(g.by); this.all(['bm', g.n, r2(g.x), r2(g.y), r2(g.z), 13]);
+    if (g.n === 0) this.smokes.push({ x: g.x, y: g.y + 1.2, z: g.z, end: this.t + 13 });
+    for (const q of this.P.values()) {
+      if (!q.alive) continue; const d = Math.hypot(q.x - g.x, q.y + 1 - g.y, q.z - g.z);
+      if (g.n === 1 && q.ai && d < 26 && this.los(g.x, g.y + .2, g.z, q.x, q.y + 1.6, q.z)) { const a = Math.abs(wrapA(Math.atan2(-(g.x - q.x), -(g.z - q.z)) - q.yaw)); if (a < 1.5) q.ai.blind = this.t + 2.8 * (1 - a / 2.4); }
+      if (g.n === 2 && d < 6.5 && clearLine(g.x, g.y + .25, g.z, q.x, q.y + 1, q.z)) {
+        const k = 1 - d / 6.5, l = Math.hypot(q.x - g.x, q.z - g.z) || 1, vx = (q.x - g.x) / l * 11 * k, vz = (q.z - g.z) / l * 11 * k, vy = 5.5 * k;
+        if (q.ai) { q.vx += vx; q.vz += vz; q.vy += vy; q.ground = false; } else this.send(q, ['pu', r2(vx), r2(vy), r2(vz)]);
+        if (by && (by.team !== q.team || by === q)) this.damage(q, by, 105 * k * (by === q ? .5 : 1), 1, 9);
+      }
+    }
+  }
+  los(ax, ay, az, bx, by, bz) {
+    const dx = bx - ax, dy = by - ay, dz = bz - az, l2 = dx * dx + dy * dy + dz * dz || 1;
+    for (const s of this.smokes) { const t = clamp(((s.x - ax) * dx + (s.y - ay) * dy + (s.z - az) * dz) / l2, 0, 1); if (Math.hypot(ax + dx * t - s.x, ay + dy * t - s.y, az + dz * t - s.z) < 2.7) return false; }
+    return clearLine(ax, ay, az, bx, by, bz);
+  }
+
+  // ── döngü ──
+  tick(dt) {
+    this.t += dt; const g = this.o.mode === 'gorev';
+    if (this.link && this.t > (this.stT || 0)) { this.stT = this.t + 2; this.link.stale(25000); }
+    if (this.ph !== PH_LOBBY) {
+      for (const p of [...this.P.values()]) { if (p.ai && p.alive) p.ai.tick(dt); if (!g && !p.alive && this.ph === PH_LIVE && this.t > p.resp) this.spawn(p); }
+      this.smokes = this.smokes.filter(s => s.end > this.t);
+      this.nades = this.nades.filter(n => { n.acc += dt; while (n.acc > 1 / 60) { n.acc -= 1 / 60; stepNade(n, 1 / 60); n.t -= 1 / 60; if (n.t <= 0) { this.boom(n); return false; } } return true; });
+      if (g) this.mission(dt);
+      if (this.t >= this.end) {
+        if (this.ph === PH_BUY) { this.ph = PH_LIVE; this.liveT = this.t; this.end = this.t + TIME.live; this.all(['ph', PH_LIVE, 'gorev', this.round, 0]); }
+        else if (this.ph === PH_LIVE) g ? this.win(1, 'Süre doldu') : this.over();
+        else if (this.ph === PH_TX) this.win(0, 'Yayın tamamlandı');
+        else if (this.ph === PH_END) Math.max(...this.score) >= this.o.win || this.round >= this.o.win * 2 - 1 ? this.over() : this.newRound();
+        else if (this.ph === PH_OVER) this.toLobby();
+      }
+    }
+    if (this.t > this.rt) this.roster();
+    if (this.t > this.snapT) { this.snapT = this.t + .045; const s = this.snap(); this.link?.sendState(s); this.local?.onSnap(s); }
+  }
+  mission(dt) {
+    const tx = this.tx; let user = null, need = 0;
+    if (tx.s === 2) for (const p of this.alive(0)) if (Math.hypot(p.x - tx.x, p.z - tx.z) < 1.2 && Math.abs(p.y - tx.y) < 1.5) { tx.s = 1; tx.by = p.id; this.send(p, ['c', 0, 'Vericiyi aldın']); break; }
+    if (tx.s === 1 && this.ph === PH_LIVE) { const p = this.P.get(tx.by); if (!p) tx.s = 0; else { const s = SITES.findIndex(s => p.x > s.x0 && p.x < s.x1 && p.z > s.z0 && p.z < s.z1 && p.y > s.y - .3); if (p.alive && p.fl & F_USE && s >= 0 && !(p.fl & F_AIR)) { user = p; need = TIME.plant; this.siteTry = s; } } }
+    if (tx.s === 3 && this.ph === PH_TX) { user = this.use && this.alive(1).find(p => p.id === this.use.id && this.canCut(p)) || this.alive(1).find(p => this.canCut(p)) || null; need = TIME.cut; }
+    if (!user) { this.use = null; return; }
+    if (!this.use || this.use.id !== user.id) this.use = { id: user.id, t: 0, x: user.x, z: user.z };
+    if (Math.hypot(user.x - this.use.x, user.z - this.use.z) > .7) { this.use = null; return; }
+    this.use.t += dt; this.use.k = this.use.t / need;
+    if (this.use.t < need) return;
+    this.use = null;
+    if (tx.s === 1) { const s = this.siteTry; Object.assign(tx, { s: 3, by: 0, x: user.x - Math.sin(user.yaw) * .5, y: user.y, z: user.z - Math.cos(user.yaw) * .5, site: s }); user.money = Math.min(ECON.max, user.money + ECON.plant); this.inv(user); this.ph = PH_TX; this.end = this.t + TIME.tx; this.all(['ph', PH_TX, s, user.id, this.round]); this.checkEnd(); }
+    else { tx.s = 4; user.money = Math.min(ECON.max, user.money + ECON.cut); this.inv(user); this.win(1, 'Yayın kesildi'); }
+  }
+  canCut(p) { return p.fl & F_USE && !(p.fl & F_AIR) && Math.hypot(p.x - this.tx.x, p.z - this.tx.z) < 1.9 && Math.abs(p.y - this.tx.y) < 1.5; }
+  snap() {
+    const t = this.tx, u = this.use;
+    return { t: Math.round(this.t * 1000), p: [...this.P.values()].filter(p => p.alive).map(p => [p.id, r2(p.x), r2(p.y), r2(p.z), r2(wrapA(p.yaw)), r2(p.pitch), p.fl, p.w, Math.round(p.hp)]), g: [this.ph, r2(Math.max(0, this.end - this.t)), this.score[0], this.score[1], t.s, t.by, r2(t.x), r2(t.y), r2(t.z), u ? r2(u.k || 0) : 0, u ? u.id : 0, this.round] };
+  }
+}
+
+// ───────────────────────── botlar ─────────────────────────
+class BotAI {
+  constructor(h, p) { this.h = h; this.p = p; this.reset(); }
+  reset() { Object.assign(this, { path: null, pi: 0, goal: null, tgt: null, seenT: -9, last: null, think: rnd(.2), fireT: 0, burst: 0, mag: WEAPONS[this.p.w].mag, reload: 0, strafe: 1, strafeT: 0, wait: 0, blind: 0, ex: 0, ey: 0, stuck: 0, bought: false, job: null, look: null, sx: this.p.x, sz: this.p.z, heard: null, start: rnd(.1, 1.4) }); }
+  hurt(p) { if (!this.tgt) { this.heard = [p.x, p.y + 1.4, p.z]; this.heardT = this.h.t; } }
+  shop() {
+    this.bought = true; const { h, p } = this, m = p.money, free = h.o.mode === 'serbest';
+    if (!p.pri) { if (free) h.buy(p, pick([3, 3, 4, 5, 6, 6, 6, 7])); else if (m >= 4900 && Math.random() < .2) h.buy(p, 7); else if (m >= 3300) h.buy(p, Math.random() < .75 ? 6 : 5); else if (m >= 2700) h.buy(p, pick([6, 5])); else if (m >= 1800 && Math.random() < .8) h.buy(p, pick([3, 3, 4])); else if (m >= 900 && m < 1500) h.buy(p, Math.random() < .5 ? 'v' : 2); }
+    if (!free) { if (p.money >= 650 && p.pri) h.buy(p, 'v'); if (p.money >= 700) h.buy(p, 'n2'); }
+    p.w = p.pri || p.sec; this.mag = WEAPONS[p.w].mag;
+  }
+  go(x, y, z) { this.goal = [x, y, z]; this.path = findPath(this.p.x, this.p.y, this.p.z, x, y, z); this.pi = 0; this.stuck = 0; }
+  tick(dt) {
+    const { h, p } = this, D = DIFF[h.o.diff] || DIFF[1], t = h.t;
+    if (!this.bought && (h.ph === PH_BUY ? h.end - t < TIME.buy - 1 - this.start * 2 : true)) this.shop();
+    p.fl = 0;
+    if (h.ph === PH_BUY || h.ph === PH_OVER) { p.vx = p.vz = 0; moveBody(p, dt, PH); return; }
+    if ((this.think -= dt) <= 0) { this.think = rnd(.14, .24); this.perceive(D); if (!this.tgt) this.plan(); }
+    const W = WEAPONS[p.w], q = this.tgt; let wx = 0, wz = 0, sp = SPEED * W.w;
+    if (this.reload > 0 && (this.reload -= dt) <= 0) this.mag = W.mag; if (this.reload > 0) p.fl |= F_RELOAD;
+    let yaw = p.yaw, pitch = 0;
+    if (q && t > this.blind) {
+      // nişan: hata zamanla azalır
+      const age = t - this.spot, e = D.err * (1 + 2.2 * Math.exp(-age * 2.2)); if ((this.errT = (this.errT || 0) - dt) < 0) { this.errT = rnd(.15, .4); this.ex = rnd(-e, e); this.ey = rnd(-e, e) * .7; }
+      const ty = q.y + (this.hs ? (q.fl & 1 ? 1.1 : 1.6) : (q.fl & 1 ? .75 : 1.2)), dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz);
+      yaw = Math.atan2(-dx, -dz) + this.ex; pitch = Math.atan2(ty - p.y - (p.fl & 1 ? EYEC : EYE), d) + this.ey;
+      if ((this.strafeT -= dt) < 0) { this.strafeT = rnd(.35, .9); this.strafe = pick([-1, 1, 1, -1, 0]); this.duck = Math.random() < .18; }
+      const snip = p.w === 7 || p.w === 5; if (!snip || age < .2) { wx = Math.cos(p.yaw) * this.strafe * sp * .62; wz = -Math.sin(p.yaw) * this.strafe * sp * .62; }
+      if (p.w === 4 && d > 7) { wx += dx / d * sp * .8; wz += dz / d * sp * .8; } if (this.duck && d > 9) { p.fl |= F_CROUCH; wx *= .4; wz *= .4; } if (snip) p.fl |= F_SCOPE;
+      if (age > D.react && Math.abs(wrapA(yaw - p.yaw)) < .09 && t > this.fireT && this.reload <= 0) this.shoot(D, W, d);
+    } else if (h.ph !== PH_END) {
+      const usejob = this.job === 'plant' || this.job === 'cut';
+      if (this.path && this.pi < this.path.length) {
+        const n = this.path[this.pi], dx = n[0] - p.x, dz = n[2] - p.z, d = Math.hypot(dx, dz);
+        if (d < (this.pi < this.path.length - 1 ? .5 : .35)) this.pi++;
+        else { wx = dx / d * sp; wz = dz / d * sp; yaw = Math.atan2(-dx, -dz); const f = this.path[Math.min(this.pi + 1, this.path.length - 1)]; if (d < 2.5 && f !== n) yaw = Math.atan2(-(f[0] - p.x), -(f[2] - p.z)); }
+        this.stuck += dt; if (this.stuck > 1) { if (Math.hypot(p.x - this.sx, p.z - this.sz) < .4 && this.goal) { if (p.ground) p.vy = JUMP; this.go(...this.goal); } this.sx = p.x; this.sz = p.z; this.stuck = 0; }
+      } else if (usejob) { p.fl |= F_USE | F_CROUCH; pitch = -.7; }
+      else { if (!this.look || t > this.lookT) { this.lookT = t + rnd(1, 2.6); const a = this.watch || navAround(p.x, p.z, 6, 18, (x, y, z) => clearLine(p.x, p.y + 1.5, p.z, x, y + 1.4, z)); this.look = [a[0] + rnd(-3, 3), a[2] + rnd(-3, 3)]; } yaw = Math.atan2(-(this.look[0] - p.x), -(this.look[1] - p.z)); }
+      if (this.heard && t - this.heardT < 1.6) yaw = Math.atan2(-(this.heard[0] - p.x), -(this.heard[2] - p.z)); 
+      if (this.mag < W.mag * .5 && this.reload <= 0 && t - this.seenT > 1.5) this.reload = W.rl;
+    }
+    if (t < this.blind) { wx *= .3; wz *= .3; }
+    const dy = wrapA(yaw - p.yaw), mt = D.turn * dt * (q ? 1.5 : 1); p.yaw += clamp(dy * Math.min(1, dt * 14), -mt, mt); p.pitch += clamp(pitch - p.pitch, -mt, mt);
+    // takım arkadaşına yapışma
+    for (const o of h.P.values()) if (o !== p && o.alive) { const dx = p.x - o.x, dz = p.z - o.z, d = Math.hypot(dx, dz); if (d < .75 && d > .01) { wx += dx / d * 2; wz += dz / d * 2; } }
+    steer(p, wx, wz, dt); moveBody(p, dt, p.fl & 1 ? PHC : PH); if (!p.ground) p.fl |= F_AIR;
+  }
+  perceive(D) {
+    const { h, p } = this, t = h.t; if (t < this.blind || h.ph === PH_END) { this.tgt = null; return; }
+    let best = null, bd = 70; const ey = p.y + (p.fl & 1 ? EYEC : EYE);
+    for (const q of h.P.values()) {
+      if (!q.alive || q.team === p.team) continue; const dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz), a = Math.abs(wrapA(Math.atan2(-dx, -dz) - p.yaw));
+      if (t - q.shotT < .5 && d < 32 && !this.tgt) { this.heard = [q.x, q.y + 1.4, q.z]; this.heardT = t; } else if (d < 9 && q.spd > .16 && !(q.fl & 3) && !q.bot && !this.tgt) { this.heard = [q.x, q.y + 1.4, q.z]; this.heardT = t; }
+      if (d > bd || (a > 1.05 && d > 2.2 && q !== this.tgt)) continue;
+      if (h.los(p.x, ey, p.z, q.x, q.y + (q.fl & 1 ? 1.05 : 1.55), q.z) || h.los(p.x, ey, p.z, q.x, q.y + .8, q.z)) { best = q; bd = d; }
+    }
+    if (best) { if (best !== this.tgt) { this.spot = t - (t - this.seenT < 1 ? D.react * .6 : this.job === 'watch' && Math.hypot(p.vx, p.vz) < 1 ? D.react * .5 : 0); this.hs = Math.random() < D.hs; } this.last = [best.x, best.y, best.z]; this.seenT = t; if (h.hot && h.o.mode === 'gorev') { const s = Math.hypot(best.x - SITES[0].x, best.z - SITES[0].z) < Math.hypot(best.x - SITES[1].x, best.z - SITES[1].z) ? 0 : 1; if (best.team === 0) h.hot[s] = t; } }
+    else if (this.tgt) { this.path = null; this.goal = null; // hedef kayboldu: son görülen yere bak, bazen Bora at
+      if (p.nd[2] && this.last && Math.random() < .45) { const dx = this.last[0] - p.x, dz = this.last[2] - p.z, d = Math.hypot(dx, dz); if (d > 7 && d < 22) { p.nd[2]--; const T = 1.15, v = d / T * 1.05; h.throwNade(p, 2, p.x, p.y + 1.7, p.z, dx / d * v, clamp(13 * T / 2 - 1, 3, 9), dz / d * v); } } }
+    this.tgt = best;
+  }
+  shoot(D, W, d) {
+    const { h, p } = this; if (this.mag <= 0) { this.reload = W.rl; return; }
+    this.mag--; this.fireT = h.t + 60 / W.rpm * (W.auto ? 1 : rnd(1.05, 1.5)); if (W.auto && ++this.burst > (d > 18 ? 4 : 9)) { this.burst = 0; this.fireT = h.t + rnd(.2, .5); }
+    const oy = p.y + (p.fl & 1 ? EYEC : EYE), sp = (p.fl & F_SCOPE ? W.zsp || W.sp : W.sp) + Math.hypot(p.vx, p.vz) / SPEED * W.mv * .5 + this.burst * .0035, hits = new Map(); let ex, ey, ez;
+    for (let i = 0; i < (W.pel || 1); i++) {
+      const a = rnd(TAU), r = Math.sqrt(Math.random()) * sp, yw = p.yaw + Math.cos(a) * r, pt = p.pitch + Math.sin(a) * r, dx = -Math.sin(yw) * Math.cos(pt), dy = Math.sin(pt), dz = -Math.cos(yw) * Math.cos(pt);
+      let m = rayWorld(p.x, oy, p.z, dx, dy, dz, 120).d, hit = null; for (const q of h.P.values()) if (q.alive && q.team !== p.team) { const k = rayPlayer(p.x, oy, p.z, dx, dy, dz, q, m); if (k) { m = k.d; hit = [q.id, k.zone]; } }
+      if (hit) { const k = hit.join(); hits.set(k, (hits.get(k) || 0) + 1); } ex = p.x + dx * m; ey = oy + dy * m; ez = p.z + dz * m;
+    }
+    h.shot(p, ['f', p.w, ex, ey, ez, [...hits].map(([k, n]) => [...k.split(',').map(Number), n])]);
+  }
+  /** Görev planı: ne yapayım, nereye gideyim? */
+  plan() {
+    const { h, p } = this, t = h.t, arrived = !this.path || this.pi >= this.path.length;
+    if (h.ph === PH_END) return;
+    if (h.o.mode === 'serbest') { if (arrived) { const l = t - this.seenT < 6 && this.last ? this.last : navRandom(); this.go(...l); } return; }
+    const tx = h.tx, set = (job, x, y, z, w) => { if (this.job !== job) { this.job = job; this.go(x, y, z); this.wait = t + rnd(5, 11); this.watch = w || null; } };
+    if (p.team === 0) {
+      const S = SITES[h.strat];
+      if (tx.s === 3) { if (this.job !== 'guard' || (arrived && t > this.wait)) { this.job = null; const n = navAround(tx.x, tx.z, 3, 9, (x, y, z) => clearLine(x, y + 1.5, z, tx.x, tx.y + .6, tx.z)); set('guard', ...n); } return; }
+      if (tx.s === 2) { const near = h.alive(0).filter(b => b.bot).sort((a, b) => Math.hypot(a.x - tx.x, a.z - tx.z) - Math.hypot(b.x - tx.x, b.z - tx.z))[0]; if (near === p) { set('fetch', tx.x, tx.y, tx.z); if (arrived) this.go(tx.x, tx.y, tx.z); return; } }
+      else if (this.job === 'fetch') this.job = null;
+      if (tx.s === 1 && tx.by === p.id) {
+        if (this.job !== 'via' && this.job !== 'plant') { const v = this.via(S); set('via', ...v); return; }
+        if (arrived && (this.job === 'via' || !(p.x > S.x0 + .5 && p.x < S.x1 - .5 && p.z > S.z0 + .5 && p.z < S.z1 - .5))) { this.job = null; set('plant', ...navAround(S.x, S.z, 1, 3.5, (x, y) => y > S.y - .2)); } return;
+      }
+      if (!this.job) { const lurk = Math.random() < .22; set('via', ...this.via(lurk ? SITES[h.strat ^ 1] : S)); return; }
+      if (this.job === 'via' && arrived) { set('hold', ...navAround(S.x, S.z, 2, 8)); return; }
+      if (this.job === 'hold' && arrived && t > this.wait) { this.job = null; set('hold', ...navAround(S.x, S.z, 2, 11)); }
+    } else {
+      if (tx.s === 3) {
+        const cutter = h.alive(1).sort((a, b) => Math.hypot(a.x - tx.x, a.z - tx.z) - Math.hypot(b.x - tx.x, b.z - tx.z))[0];
+        if (cutter === p || Math.hypot(p.x - tx.x, p.z - tx.z) < 1.5) set('cut', tx.x, tx.y, tx.z); else if (this.job !== 'back' || (arrived && t > this.wait)) { this.job = null; set('back', ...navAround(tx.x, tx.z, 2, 7)); } if (this.job === 'cut' && arrived && Math.hypot(p.x - tx.x, p.z - tx.z) > 1.7) this.go(tx.x, tx.y, tx.z); return;
+      }
+      if (this.site === undefined || this.rnd !== h.round) { this.rnd = h.round; this.site = h.team(1).indexOf(p) % 2; this.mid = Math.random() < .2; }
+      const hs = h.hot || [0, 0], o = this.site ^ 1; if (hs[o] > t - 3 && hs[this.site] < t - 8 && Math.random() < .12) { this.site = o; this.job = null; this.mid = false; }
+      const S = SITES[this.site]; if (!this.job || (arrived && t > this.wait)) { this.job = null; const w = this.site ? [[14, 0, 4], [28, 1.2, 0], [4, 0, -11]] : [[-22, 0, -3], [-12, 0, -2], [-4, 0, -9]]; if (this.mid) set('watch', ...navAround(0, -10, 0, 6), [0, 0, 4]); else set('watch', ...navAround(S.x, S.z, 3, 9), pick(w)); }
+    }
+  }
+  /** Bölgeye giden farklı güzergâhlardan birini seç */
+  via(S) { return pick(S === SITES[0] ? [[-24, 0, 2], [-12, 0, 0], [-3, 0, -4], [-24, 0, 2]] : [[14, 0, 6], [28, 1.2, -1], [3, 0, -6], [14, 0, -1]]); }
+}
+
+// ───────────────────────── grafik: sahne, harita, karakterler, silahlar, efektler ─────────────────────────
+const PI = Math.PI, V3 = THREE.Vector3;
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new V3(), _c = new THREE.Color(), _n3 = new THREE.Matrix3();
+
+/** Köşe renkli geometrileri tek parçada toplar (çizim çağrısı az olsun diye) */
+class Geo {
+  constructor() { this.p = []; this.n = []; this.c = []; this.u = []; }
+  add(g, col, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) {
+    if (g.index) g = g.toNonIndexed(); _m.compose(_v.set(x, y, z), _q.setFromEuler(_e.set(rx, ry, rz)), new V3(sx, sy, sz)); _n3.getNormalMatrix(_m); _c.set(col);
+    const P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, v = new V3();
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(_m); this.p.push(v.x, v.y, v.z); v.fromBufferAttribute(N, i).applyMatrix3(_n3).normalize(); this.n.push(v.x, v.y, v.z); this.c.push(_c.r, _c.g, _c.b); this.u.push(U ? U.getX(i) : 0, U ? U.getY(i) : 0); }
+    return this;
+  }
+  box(w, h, d, col, x, y, z, rx, ry, rz) { return this.add(new THREE.BoxGeometry(w, h, d), col, x, y, z, rx, ry, rz); }
+  cyl(a, b, h, s, col, x, y, z, rx, ry, rz) { return this.add(new THREE.CylinderGeometry(a, b, h, s), col, x, y, z, rx, ry, rz); }
+  ball(r, col, x, y, z, sx = 1, sy = 1, sz = 1, d = 1) { return this.add(new THREE.IcosahedronGeometry(r, d), col, x, y, z, 0, 0, 0, sx, sy, sz); }
+  cap(r, l, col, x, y, z, rx, ry, rz) { return this.add(new THREE.CapsuleGeometry(r, l, 3, 8), col, x, y, z, rx, ry, rz); }
+  /** a,b,c,d saat yönünün tersine; col: köşe başına parlaklık, uv: köşe başına */
+  quad(a, b, c, d, n, col, sh, uv) { _c.set(col); for (const i of [0, 1, 2, 0, 2, 3]) { const P = [a, b, c, d][i]; this.p.push(...P); this.n.push(...n); this.c.push(_c.r * sh[i], _c.g * sh[i], _c.b * sh[i]); this.u.push(...uv[i]); } return this; }
+  build() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); return g; }
+}
+
+// ───────── prosedürel dokular ─────────
+function tex(size, draw, rep = true) { const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d'); let s = 7; const R = () => (s = (s * 16807) % 2147483647) / 2147483647; draw(g, size, R); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }
+const gray = v => { v = clamp(v, 0, 255) | 0; return `rgb(${v},${v},${v})`; };
+function speck(g, S, R, n, a, lo, hi, r = 2) { for (let i = 0; i < n; i++) { g.globalAlpha = a * R(); g.fillStyle = gray(lerp(lo, hi, R())); const k = r * (.4 + R()); g.fillRect(R() * S, R() * S, k, k); } g.globalAlpha = 1; }
+const TEX = {
+  plaster: () => tex(512, (g, S, R) => { g.fillStyle = gray(238); g.fillRect(0, 0, S, S); for (let i = 0; i < 90; i++) { const x = R() * S, y = R() * S, r = 20 + R() * 70, q = g.createRadialGradient(x, y, 0, x, y, r), v = R() < .5 ? 210 : 255; q.addColorStop(0, `rgba(${v},${v},${v},.22)`); q.addColorStop(1, `rgba(${v},${v},${v},0)`); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); } speck(g, S, R, 5000, .22, 180, 255, 2); g.strokeStyle = 'rgba(120,120,120,.28)'; for (let i = 0; i < 7; i++) { g.beginPath(); let x = R() * S, y = R() * S; g.moveTo(x, y); for (let k = 0; k < 7; k++) g.lineTo(x += (R() - .5) * 34, y += R() * 22); g.stroke(); } }),
+  stone: () => tex(512, (g, S, R) => { g.fillStyle = gray(168); g.fillRect(0, 0, S, S); const n = 8, k = S / n; for (let j = 0; j < n; j++) for (let i = -1; i < n; i++) { const o = (j % 2) * k * .5, w = k * (R() < .22 ? .92 : .95), x = i * k + o + 2, y = j * k + 2; for (const dx of [0, S]) { g.fillStyle = gray(208 + (hash(i < 0 ? n - 1 : i, j) * 40)); g.beginPath(); g.roundRect(x + dx * (i < 0 ? 1 : 0), y, w, k * .94, 7); g.fill(); if (i >= 0) break; } } speck(g, S, R, 7000, .25, 150, 255, 2.4); }),
+  plank: () => tex(512, (g, S, R) => { for (let i = 0; i < 8; i++) { g.fillStyle = gray(195 + R() * 50); g.fillRect(0, i * 64, S, 62); g.fillStyle = gray(95); g.fillRect(0, i * 64 + 62, S, 2); g.globalAlpha = .16; g.strokeStyle = gray(70); for (let k = 0; k < 9; k++) { g.beginPath(); const y = i * 64 + R() * 60; g.moveTo(0, y); g.bezierCurveTo(S * .3, y + R() * 8 - 4, S * .6, y + R() * 8 - 4, S, y); g.stroke(); } g.globalAlpha = 1; const j = ((i * 197) % S); g.fillStyle = gray(100); g.fillRect(j, i * 64, 2, 62); g.fillRect(j - 9, i * 64 + 12, 3, 3); g.fillRect(j - 9, i * 64 + 46, 3, 3); } }),
+  tile: () => tex(256, (g, S) => { for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) { const q = g.createLinearGradient(i * 32, 0, i * 32 + 32, 0), v = 205 + hash(i, j) * 40; q.addColorStop(0, gray(v - 85)); q.addColorStop(.45, gray(v + 10)); q.addColorStop(1, gray(v - 70)); g.fillStyle = q; g.fillRect(i * 32, j * 32, 32, 32); g.fillStyle = 'rgba(40,20,20,.35)'; g.fillRect(i * 32, j * 32 + 28, 32, 4); } }),
+  crate: () => tex(256, (g, S, R) => { g.fillStyle = gray(205); g.fillRect(0, 0, S, S); for (let i = 0; i < 5; i++) { g.fillStyle = gray(190 + R() * 45); g.fillRect(0, i * 51, S, 48); g.fillStyle = gray(110); g.fillRect(0, i * 51 + 48, S, 3); } g.fillStyle = gray(236); for (const q of [[0, 0, 26, S], [S - 26, 0, 26, S], [0, 0, S, 26], [0, S - 26, S, 26]]) g.fillRect(...q); g.save(); g.translate(S / 2, S / 2); g.rotate(-PI / 4); g.fillStyle = gray(228); g.fillRect(-150, -12, 300, 24); g.restore(); g.fillStyle = gray(120); for (const x of [12, S - 14]) for (const y of [12, S - 14]) g.fillRect(x, y, 4, 4); g.strokeStyle = gray(130); g.lineWidth = 2; g.strokeRect(26, 26, S - 52, S - 52); speck(g, S, R, 1500, .2, 120, 255, 2); }),
+  puff: () => tex(128, (g, S) => { const q = g.createRadialGradient(64, 64, 4, 64, 64, 62); q.addColorStop(0, 'rgba(255,255,255,.95)'); q.addColorStop(.45, 'rgba(255,255,255,.55)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, S, S); }, false),
+  swirl: () => tex(128, (g, S) => { g.translate(64, 64); g.strokeStyle = '#fff'; g.lineCap = 'round'; for (let a = 0; a < 6; a++) { g.rotate(PI / 3); g.lineWidth = 9; g.beginPath(); g.moveTo(8, 0); g.quadraticCurveTo(30, 6, 50, 26); g.stroke(); } const q = g.createRadialGradient(0, 0, 0, 0, 0, 40); q.addColorStop(0, '#fff'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(-64, -64, 128, 128); }, false),
+};
+
+const PAL = { wall: ['#f4e3cc', '#e9a183', '#f0c987', '#dfe5dc', '#c9786a', '#f2d5c4', '#9fc4bd'], shut: ['#2c7a7b', '#8c3b3b', '#365a7a', '#5d7b4c', '#c0793a'], roof: '#c8694a', stone: '#d9c6ae', plank: '#b98d63', dark: '#3b2f3a', cream: '#fbf1df', wood: '#a8764a' };
+
+class World3D {
+  constructor(canvas) {
+    const R = this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.06; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.autoClear = false;
+    const S = this.s = new THREE.Scene(); S.fog = new THREE.Fog('#f1b49a', 50, 210);
+    this.cam = new THREE.PerspectiveCamera(75, 1, .05, 600); this.vs = new THREE.Scene(); this.vcam = new THREE.PerspectiveCamera(56, 1, .01, 10);
+    this.sunDir = new V3(-.78, .5, .36).normalize();
+    const hemi = new THREE.HemisphereLight('#cfdcff', '#d6a184', 2.05), sun = this.sun = new THREE.DirectionalLight('#ffd3a0', 3.3); sun.position.copy(this.sunDir).multiplyScalar(70);
+    sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -50, right: 50, top: 40, bottom: -40, near: 5, far: 150 }); sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .04;
+    S.add(hemi, sun, sun.target); this.vs.add(new THREE.HemisphereLight('#d5dfff', '#c99b80', 2)); const vl = new THREE.DirectionalLight('#ffdcb0', 2.6); vl.position.set(-1, 1.6, .8); this.vs.add(vl);
+    this.mat = { flat: new THREE.MeshLambertMaterial({ vertexColors: true }) };
+    this.time = 0; this.sky(); this.map(); this.dressing(); this.fxInit(); this.res();
+    R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true;
+  }
+  res() { const w = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, [1, 1.5, 2][CFG.q]) * (this.scale || 1); this.r.setPixelRatio(d); this.r.setSize(w, h, false); this.cam.aspect = this.vcam.aspect = w / h; this.cam.updateProjectionMatrix(); this.vcam.updateProjectionMatrix(); }
+  setQ() { this.r.shadowMap.enabled = CFG.q > 0; this.sun.castShadow = CFG.q > 0; this.r.shadowMap.needsUpdate = true; this.s.traverse(o => { if (o.material) o.material.needsUpdate = true; }); this.scale = 1; this.res(); }
+
+  sky() {
+    const g = new THREE.SphereGeometry(500, 32, 20), m = this.skyM = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { sd: { value: this.sunDir }, t: { value: 0 } }, vertexShader: 'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: `varying vec3 d;uniform vec3 sd;uniform float t;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      void main(){vec3 v=normalize(d);float y=max(v.y,0.);vec3 c=mix(vec3(.98,.60,.42),vec3(.93,.62,.60),smoothstep(0.,.14,y));c=mix(c,vec3(.45,.55,.76),smoothstep(.08,.42,y));c=mix(c,vec3(.17,.33,.58),smoothstep(.35,1.,y));
+      float s=max(dot(v,sd),0.);c+=vec3(1.,.55,.25)*pow(s,7.)*.42;c+=vec3(1.,.8,.5)*pow(s,60.)*.6;c=mix(c,vec3(1.,.95,.8)*1.6,smoothstep(.9975,.9985,s));
+      vec2 p=v.xz/(y+.12)*1.1+vec2(t*.012,0.);float k=n(p*vec2(1.,2.4))*.55+n(p*vec2(2.3,5.))*.3+n(p*vec2(5.,11.))*.15;float cl=smoothstep(.52,.68,k)*smoothstep(.02,.16,y)*(1.-smoothstep(.5,.95,y));c=mix(c,mix(vec3(1.,.72,.6),vec3(1.,.93,.86),smoothstep(.55,.8,k)),cl*.75);
+      gl_FragColor=vec4(c,1.);
+      #include <colorspace_fragment>
+      }` });
+    const o = new THREE.Mesh(g, m); o.renderOrder = -2; this.s.add(o);
+    // deniz
+    const w = this.seaM = new THREE.ShaderMaterial({ uniforms: { t: { value: 0 }, sd: { value: this.sunDir } }, vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
+      fragmentShader: `varying vec3 w;uniform float t;uniform vec3 sd;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      float f(vec2 p){return n(p*.35+t*.25)*.5+n(p*vec2(.9,1.4)-t*.4)*.3+n(p*2.6+vec2(t,-t)*.6)*.2;}
+      void main(){vec2 p=w.xz;float e=.25,a=f(p),dist=length(cameraPosition-w);vec3 nn=normalize(vec3(a-f(p+vec2(e,0.)),.55+dist*.012,a-f(p+vec2(0.,e))));vec3 v=normalize(cameraPosition-w);float fr=pow(1.-max(dot(nn,v),0.),3.);
+      vec3 c=mix(vec3(.03,.30,.36),vec3(.08,.47,.50),smoothstep(.35,.75,a));c=mix(c,vec3(.93,.62,.55),clamp(fr*.75+smoothstep(40.,190.,dist)*.55,0.,1.));float s=max(dot(reflect(-v,nn),sd),0.);c+=vec3(1.,.72,.42)*(pow(s,40.)*.7+pow(s,260.)*1.6);c+=smoothstep(.70,.76,a)*.10*(1.-smoothstep(10.,60.,dist));
+      c=mix(c,vec3(.95,.62,.48),smoothstep(120.,330.,dist));gl_FragColor=vec4(c,1.);
+      #include <colorspace_fragment>
+      }` });
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(900, 900, 1, 1), w); sea.rotation.x = -PI / 2; sea.position.y = -1.1; this.s.add(sea);
+    // uzak adalar
+    const is = new Geo(); for (const [x, z, r, h] of [[-190, -60, 46, 17], [-150, -110, 34, 24], [-210, 70, 60, 12], [90, -190, 60, 26], [170, -90, 40, 15], [20, -230, 80, 18], [140, 160, 60, 22], [-60, 210, 70, 16]]) { const g = new THREE.ConeGeometry(r, h, 11, 4); const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const k = hash(Math.round(P.getX(i)), Math.round(P.getY(i) * 3), Math.round(P.getZ(i))); P.setXYZ(i, P.getX(i) * (.8 + k * .4), P.getY(i) * (.75 + k * .4), P.getZ(i) * (.8 + k * .4)); } const q = g.toNonIndexed(); q.computeVertexNormals(); is.add(q, '#a9727a', x, h / 2 - 2.5, z); }
+    this.s.add(new THREE.Mesh(is.build(), new THREE.MeshLambertMaterial({ vertexColors: true, fog: true })));
+  }
+
+  map() {
+    const wall = new Geo(), stone = new Geo(), plank = new Geo(), roof = new Geo(), crate = new Geo(), D = this.det = new Geo();
+    const at = (c, r) => { const ch = cell(c, r); return ch === '#' ? house(c, r).h : ch === '~' || ch === 'r' ? -2 : ch === 'T' ? 4.2 : ch === 'a' ? 0 : floorY(ch); };
+    const solid = (c, r) => cell(c, r) === '#' || cell(c, r) === 'T' || cell(c, r) === 'C';
+    const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    /** duvar yüzü: (x,z)-(x2,z2) taban çizgisi, y0→y1; dibi karartılır */
+    const face = (G, x, z, x2, z2, y0, y1, n, col, ao = .56, k = 4) => {
+      const u = p => (Math.abs(n[0]) > .5 ? p[2] : p[0]) / k, seg = (a, b, sa, sb) => { const A = [x, a, z], B = [x2, a, z2], C = [x2, b, z2], E = [x, b, z]; G.quad(A, B, C, E, n, col, [sa, sa, sb, sb], [[u(A), a / k], [u(B), a / k], [u(C), b / k], [u(E), b / k]]); };
+      const m = Math.min(y1, y0 + 1.5); seg(y0, m, ao, 1); if (y1 > m) seg(m, y1, 1, 1);
+    };
+    const edge = (c, r, [dx, dz]) => { const x0 = cx(c), z0 = cz(r), x1 = x0 + CS, z1 = z0 + CS; return dx > 0 ? [x1, z1, x1, z0] : dx < 0 ? [x0, z0, x0, z1] : dz > 0 ? [x0, z1, x1, z1] : [x1, z0, x0, z0]; };
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const ch = cell(c, r), x = cx(c), z = cz(r), X = x + CS, Z = z + CS;
+      if (ch === '#' || ch === 'a') {
+        const H = house(c, r), col = PAL.wall[Math.floor(H.k * PAL.wall.length)], sh = PAL.shut[Math.floor(hash(H.id, 5) * PAL.shut.length)];
+        for (const d of DIRS) {
+          const nc = c + d[0], nr = r + d[1], nch = cell(nc, nr), nh = nch === 'a' && ch === 'a' ? house(nc, nr).h : at(nc, nr), y0 = ch === 'a' ? Math.max(ARCH, nh) : nh, e = edge(c, r, d), n = [d[0], 0, d[1]];
+          if (y0 < H.h - .01) {
+            face(wall, e[0], e[1], e[2], e[3], y0, H.h, n, col, ch === 'a' ? .85 : .56);
+            const mx = (e[0] + e[2]) / 2, mz = (e[1] + e[3]) / 2, ry = Math.atan2(d[0], d[1]);
+            // saçak
+            D.box(2.06, .16, .3, PAL.cream, mx + d[0] * .1, H.h - .08, mz + d[1] * .1, 0, ry, 0);
+            const k = hash(c * 7 + d[0], r * 5 + d[1], 11), open = nch !== '#' && nch !== '~' && nch !== 'r' && nch !== 'T', o = (w, h, dd, cc, ox, oy, oz) => D.box(w, h, dd, cc, mx + Math.cos(ry) * ox + d[0] * oz, oy, mz - Math.sin(ry) * ox + d[1] * oz, 0, ry, 0);
+            if ((open || nch === '~') && nch !== 'a') {
+              const by = Math.max(nh, 0);
+              if (ch === '#' && k < .13 && open && nh < .1) { // kapı
+                o(1.16, 2.24, .08, PAL.cream, 0, by + 1.12, .03); o(.96, 2.1, .1, sh, 0, by + 1.05, .05); o(.06, .06, .08, '#e7c36b', .34, by + 1.05, .12); o(.96, .05, .12, PAL.dark, 0, by + 1.6, .05);
+                for (let i = 0; i < 6; i++) D.box(.33, .05, 1.05, i % 2 ? PAL.cream : sh, mx + Math.cos(ry) * (-.83 + i * .33) + d[0] * .5, by + 2.62, mz - Math.sin(ry) * (-.83 + i * .33) + d[1] * .5, .42 * d[1] * 1, d[0] ? 0 : 0, 0);
+              } else if (k < .44 && H.h - by > 4.3) { // pencere
+                const wy = by + 3.15; o(.86, 1.3, .06, PAL.cream, 0, wy, .02); o(.7, 1.14, .05, '#3d5a6e', 0, wy, .045); o(.05, 1.14, .07, PAL.cream, 0, wy, .05); o(.7, .05, .07, PAL.cream, 0, wy + .1, .05); o(.34, 1.2, .06, sh, -.61, wy, .05); o(.34, 1.2, .06, sh, .61, wy, .05); o(1.06, .08, .22, PAL.cream, 0, wy - .7, .1);
+                if (k > .33) { o(.9, .2, .24, PAL.roof, 0, wy - .56, .16); for (let i = 0; i < 4; i++) D.ball(.14, ['#e2557b', '#f07ba0', '#5d8a4c', '#e2557b'][i], mx + Math.cos(ry) * (-.33 + i * .22) + d[0] * .18, wy - .38 + (i % 2) * .06, mz - Math.sin(ry) * (-.33 + i * .22) + d[1] * .18, 1, 1, 1, 0); }
+              }
+            }
+          }
+        }
+        roof.quad([x, H.h, Z], [X, H.h, Z], [X, H.h, z], [x, H.h, z], [0, 1, 0], PAL.roof, [1, 1, 1, 1], [[x / 2, Z / 2], [X / 2, Z / 2], [X / 2, z / 2], [x / 2, z / 2]]);
+        if (ch === 'a') wall.quad([x, ARCH, z], [X, ARCH, z], [X, ARCH, Z], [x, ARCH, Z], [0, -1, 0], col, [.8, .8, .8, .8], [[x / 4, z / 4], [X / 4, z / 4], [X / 4, Z / 4], [x / 4, Z / 4]]);
+      }
+      if (ch === '~') continue;
+      if (ch !== '#') { // zemin, köşelerde sahte gölge
+        const y = ch === '>' || ch === '^' ? 0 : floorY(ch), dock = c <= 7 && r >= 13 && r <= 25, G = dock ? plank : stone, k = dock ? 3 : 4;
+        const s = (dx, dz) => { const a = solid(c + dx, r), b = solid(c, r + dz), e = solid(c + dx, r + dz); return 1 - (a ? .2 : 0) - (b ? .2 : 0) - (e && !a && !b ? .16 : 0) - (ch === 'a' ? .14 : 0); };
+        const col = dock ? PAL.plank : (c >= 3 && c <= 12 && r >= 5 && r <= 11) ? '#c9bfae' : ch === '1' || ch === 'Y' || ch === 'k' ? '#e6cfae' : PAL.stone;
+        // hücre 4 parçaya bölünür ki köşe gölgesi yumuşak kalsın
+        const mx = x + 1, mz = z + 1, cc = ch === 'a' ? .84 : 1, P = (px, pz) => [px, y, pz], uv = (px, pz) => dock ? [pz / k, px / k] : [px / k, pz / k];
+        const eS = (dx, dz) => 1 - (solid(c + dx, r + dz) ? .2 : 0) - (ch === 'a' ? .14 : 0);
+        for (const [ax, az, bx, bz, q] of [[x, z, mx, mz, [s(-1, -1), eS(0, -1), cc, eS(-1, 0)]], [mx, z, X, mz, [eS(0, -1), s(1, -1), eS(1, 0), cc]], [mx, mz, X, Z, [cc, eS(1, 0), s(1, 1), eS(0, 1)]], [x, mz, mx, Z, [eS(-1, 0), cc, eS(0, 1), s(-1, 1)]]])
+          G.quad(P(ax, bz), P(bx, bz), P(bx, az), P(ax, az), [0, 1, 0], col, [q[3], q[2], q[1], q[0]], [uv(ax, bz), uv(bx, bz), uv(bx, az), uv(ax, az)]);
+        const mine = ch === '>' || ch === '^' ? 0 : at(c, r) === 4.2 ? LVL : y; for (const d of DIRS) { const nh = Math.max(-2, Math.min(at(c + d[0], r + d[1]), 9)); if (nh < mine - .01 && ch !== 'r') { const e = edge(c, r, d); face(stone, e[0], e[1], e[2], e[3], nh, mine, [d[0], 0, d[1]], '#cdb698', nh < -1 ? .5 : .66); } }
+        if (ch === 'r') for (const d of DIRS) if (cell(c + d[0], r + d[1]) === '~') { const e = edge(c, r, d); face(stone, e[0], e[1], e[2], e[3], -2, 0, [d[0], 0, d[1]], '#a8937c', .5); }
+      }
+      const cube = (w, h, d, col, X0, Y0, Z0, ry = 0) => crate.box(w, h, d, col, X0, Y0, Z0, 0, ry, 0), tint = ['#c99a62', '#b9834f', '#d5ab74', '#a9b7a1'];
+      if (ch === '>') for (let i = 0; i < 4; i++) D.box(.5, .3 * (i + 1), CS, i % 2 ? '#e3cba9' : '#d8bf9b', x + i * .5 + .25, .15 * (i + 1), z + 1);
+      if (ch === '^') for (let i = 0; i < 4; i++) D.box(CS, .3 * (i + 1), .5, i % 2 ? '#e3cba9' : '#d8bf9b', x + 1, .15 * (i + 1), z + 1.75 - i * .5);
+      if (ch === 'c' || ch === 'k') cube(1.6, 1.2, 1.6, tint[Math.floor(hash(c, r) * 4)], x + 1, floorY(ch) + .6, z + 1);
+      if (ch === 'C') { cube(1.98, 1.3, 1.98, tint[Math.floor(hash(c, r, 1) * 4)], x + 1, .65, z + 1); cube(1.92, 1.3, 1.92, tint[Math.floor(hash(c, r, 2) * 4)], x + 1, 1.95, z + 1); }
+      if (ch === '=') { wall.box(2, .95, .6, '#e8d9c2', x + 1, .475, z + 1); D.box(2.06, .1, .74, PAL.cream, x + 1, 1.0, z + 1); }
+      if (ch === 'r') { const R = c > 18, px = R ? x + .2 : x + 1.8, fy = floorY(cell(R ? c - 1 : c + 1, r)); D.box(.09, .09, 2, PAL.cream, px, fy + .95, z + 1); D.box(.06, .06, 2, PAL.cream, px, fy + .5, z + 1); D.box(.14, 1.05, .14, '#2f6f73', px, fy + .52, z + .1); if (fy) D.box(1.9, fy, 2, '#cdb698', R ? x + .3 : x + 1.7, fy / 2, z + 1); }
+    }
+    const M = (G, t, o = {}) => { const m = new THREE.Mesh(G.build(), new THREE.MeshLambertMaterial({ vertexColors: true, map: t, ...o })); m.castShadow = o.cast !== false; m.receiveShadow = true; delete m.material.cast; this.s.add(m); return m; };
+    M(wall, TEX.plaster()); M(stone, TEX.stone()); M(plank, TEX.plank()); M(roof, TEX.tile()); M(crate, TEX.crate());
+  }
+
+  dressing() {
+    const D = this.det, S = this.s;
+    // Depo sundurması
+    for (let i = 0; i < 17; i++) D.box(.56, .07, 12.6, i % 2 ? '#5b8f8c' : '#4a7c7d', -19.9 + i * .6, 4.62, -13); for (const z of [-19, -13, -7]) { D.box(.26, 4.5, .26, '#2f5f63', -20, 2.25, z); D.box(10.3, .2, .16, '#2f5f63', -15.1, 4.42, z); }
+    // hedef alan işaretleri ve direkler
+    for (const s of SITES) {
+      const y = s.y + .015, w = s.x1 - s.x0, h = s.z1 - s.z0, mx = (s.x0 + s.x1) / 2, mz = (s.z0 + s.z1) / 2, c = '#fff3d6';
+      for (let i = 0; i < w; i += 1) for (const z of [s.z0, s.z1]) if (i % 2 < 1) D.box(.9, .02, .12, c, s.x0 + i + .5, y, z); for (let i = 0; i < h; i += 1) for (const x of [s.x0, s.x1]) if (i % 2 < 1) D.box(.12, .02, .9, c, x, y, s.z0 + i + .5);
+      D.box(.56, .5, .56, '#6b5a57', s.x, s.y + .25, s.z); D.cyl(.09, .14, 3, 8, '#e9e2d2', s.x, s.y + 1.9, s.z); for (let i = 0; i < 4; i++) D.box(1.1 - i * .2, .05, .05, '#d85c43', s.x, s.y + 2.1 + i * .33, s.z); D.ball(.13, '#ffdf8a', s.x, s.y + 3.45, s.z);
+      const t = tex(256, g => { g.fillStyle = '#fbf1df'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#d85c43'; g.fillRect(0, 0, 256, 20); g.fillRect(0, 236, 256, 20); g.font = '800 74px "Barlow Condensed",Arial Narrow,Arial'; g.textAlign = 'center'; g.fillText(s.n.toLocaleUpperCase('tr'), 128, 100); g.beginPath(); g.fillStyle = '#2c7a7b'; g.moveTo(128, 214); g.lineTo(78, 130); g.lineTo(178, 130); g.fill(); }, false);
+      const sg = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshLambertMaterial({ map: t })); for (const [dx, dz, ry] of [[0, .32, 0], [0, -.32, PI]]) { const m = sg.clone(); m.position.set(s.x + dx, s.y + 1.5, s.z + dz); m.rotation.y = ry; m.scale.setScalar(.6); S.add(m); }
+      void mx; void mz;
+    }
+    // eşyalar
+    const leaf = (x, y, z, r, c) => D.ball(r, c, x, y, z, 1, .62, 1, 1);
+    for (const [t, x, z, y] of PROPS) {
+      if (t === 'barrel') { D.cyl(.33, .29, 1, 12, hash(x, z) < .5 ? '#3f8583' : '#c56b4a', x, y + .5, z); for (const k of [.14, .5, .86]) D.cyl(.345, .345, .05, 12, '#e8dcc4', x, y + k, z); }
+      if (t === 'pot') { D.cyl(.36, .26, .6, 10, '#cf7350', x, y + .3, z); D.cyl(.4, .4, .1, 10, '#b75f40', x, y + .62, z); for (let i = 0; i < 6; i++) { const a = i * 1.05; D.ball(.22, i % 3 ? '#6d8f4f' : '#ee7fa2', x + Math.cos(a) * .22, y + .86 + (i % 2) * .18, z + Math.sin(a) * .22, 1, 1, 1, 0); } }
+      if (t === 'tree') { D.cyl(.16, .24, 3.4, 7, '#8a6446', x, y + 1.7, z, 0, 0, .05); D.cyl(.7, .8, .3, 10, '#d9c6ae', x, y + .15, z); for (const [a, b, c, r] of [[0, 4.2, 0, 1.7], [.9, 3.7, .5, 1.1], [-.9, 3.8, -.4, 1.2], [.2, 4.9, -.3, 1.15]]) leaf(x + a, y + b, z + c, r, b > 4 ? '#6f9a5a' : '#587f4c'); }
+      if (t === 'stall') { D.box(2.4, .9, 1.1, '#c08a56', x, y + .45, z); D.box(2.5, .1, 1.2, '#e8dcc4', x, y + .95, z); for (const a of [-1.15, 1.15]) for (const b of [-.5, .5]) D.box(.07, 2.4, .07, '#6b4a34', x + a, y + 1.2, z + b); const cc = hash(x, z, 4) < .5 ? '#d85c43' : '#2c7a7b'; for (let i = 0; i < 8; i++) D.box(.33, .06, 1.7, i % 2 ? '#fbf1df' : cc, x - 1.16 + i * .33, y + 2.42, z, .12, 0, 0); for (let i = 0; i < 10; i++) D.ball(.11, ['#f2a23a', '#d8483b', '#8bab4a', '#f3cf55'][Math.floor(i / 3) % 4], x - 1 + i * .22, y + 1.08, z + (i % 2) * .25 - .1, 1, 1, 1, 0); }
+      if (t === 'fountain') { D.cyl(1.3, 1.36, .72, 8, '#e3d3ba', x, y + .36, z, 0, PI / 8); D.cyl(1.08, 1.08, .06, 8, '#4fb3b5', x, y + .72, z, 0, PI / 8); D.cyl(.2, .3, 1.7, 8, '#e3d3ba', x, y + 1, z); D.cyl(.62, .2, .24, 8, '#efe2cc', x, y + 1.75, z); D.ball(.2, '#f0684a', x, y + 2.05, z); }
+      if (t === 'boat') this.boat(D, x, y + .35, z, 0, '#f0c25c'), D.box(1.9, .3, .25, '#6b4a34', x, y + .15, z - 1.4), D.box(1.9, .3, .25, '#6b4a34', x, y + .15, z + 1.4);
+    }
+    // deniz feneri: sekizgen gövde, bantlı
+    const lx = 29, lz = -20; D.box(6, 4.2 - LVL, 6, '#e3d3ba', lx, (4.2 + LVL) / 2, lz); D.box(6.3, .25, 6.3, PAL.cream, lx, 4.2, lz);
+    for (let i = 0; i < 6; i++) { const a = 2.25 - i * .17; D.cyl(a - .17, a, 1.9, 14, i % 2 ? '#d85c43' : '#fbf1df', lx, 5.2 + i * 1.9, lz); } D.cyl(1.9, 1.6, .3, 14, '#2f5f63', lx, 15.8, lz); D.cyl(.95, .95, 1.6, 10, '#ffe9ad', lx, 16.7, lz); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; D.box(.07, .9, .07, '#2f5f63', lx + Math.cos(a) * 1.75, 16.4, lz + Math.sin(a) * 1.75); D.box(.08, 1.7, .08, '#2f5f63', lx + Math.cos(a) * .98, 16.7, lz + Math.sin(a) * .98); } D.add(new THREE.TorusGeometry(1.75, .05, 6, 20), '#2f5f63', lx, 16.85, lz, PI / 2); D.cyl(.05, 1.25, 1, 12, '#c8523c', lx, 18, lz); D.ball(.18, '#e7c36b', lx, 18.6, lz);
+    const bm = new THREE.MeshBasicMaterial({ color: '#ffe2a0', transparent: true, opacity: .13, depthWrite: false, side: 2, blending: THREE.AdditiveBlending, fog: false }); this.beam = new THREE.Group(); for (const s of [1, -1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.5, 7, 60, 16, 1, true), bm); c.rotation.z = s * PI / 2; c.position.x = -s * 30; this.beam.add(c); } this.beam.position.set(lx, 16.7, lz); this.beamM = bm; S.add(this.beam);
+    // flamalar: sokak boyunca asılı üçgenler ve ampuller
+    const fl = (ax, ay, az, bx, by, bz, n) => { for (let i = 0; i < n; i++) { const t = i / (n - 1), y = lerp(ay, by, t) - Math.sin(t * PI) * .8, x = lerp(ax, bx, t), z = lerp(az, bz, t); if (i % 2) D.add(new THREE.ConeGeometry(.19, .46, 3), ['#f0684a', '#fbf1df', '#1fa3a0', '#f3c55b'][(i >> 1) % 4], x, y - .25, z, PI, Math.atan2(bx - ax, bz - az), 0, 1, 1, .15); else this.bulbs.push([x, y - .08, z]); if (i) { const u = (i - 1) / (n - 1), yy = lerp(ay, by, u) - Math.sin(u * PI) * .8, xx = lerp(ax, bx, u), zz = lerp(az, bz, u), L = Math.hypot(x - xx, y - yy, z - zz); D.box(.02, .02, L, '#4b3a3c', (x + xx) / 2, (y + yy) / 2, (z + zz) / 2, -Math.asin((y - yy) / L), Math.atan2(x - xx, z - zz), 0); } } };
+    this.bulbs = []; fl(-8, 5, 4, 8, 5, 6, 19); fl(-6, 5, -16, 6, 5, -14, 15); fl(-10, 5, 13.4, 8, 5, 17, 21); fl(11, 5, 3, 15, 5, 3.4, 7); fl(-24, 4.8, 9.5, -18.2, 4.8, 12, 9);
+    const bi = new THREE.InstancedMesh(new THREE.SphereGeometry(.07, 6, 5), new THREE.MeshBasicMaterial({ color: '#ffdf9a' }), this.bulbs.length); this.bulbs.forEach((b, i) => bi.setMatrixAt(i, _m.makeTranslation(...b))); S.add(bi);
+    // denizdeki tekneler
+    this.boats = []; for (const [x, z, ry, c] of [[-41, 6, .4, '#e86a4e'], [-46, -9, -.5, '#f0c25c'], [-44, 21, 1.2, '#3f9c9a'], [42, 4, 2.6, '#e8e0cf'], [-70, -30, .9, '#e86a4e']]) { const G = new Geo(); this.boat(G, 0, 0, 0, 0, c, true); const m = new THREE.Mesh(G.build(), this.mat.flat); m.position.set(x, -.9, z); m.rotation.y = ry; m.scale.setScalar(1.3); S.add(m); this.boats.push(m); }
+    const dm = new THREE.Mesh(D.build(), this.mat.flat); dm.castShadow = dm.receiveShadow = true; S.add(dm);
+    // rüzgâr tulumları
+    this.socks = []; for (const [x, y, z] of [[-20, 4.7, -19], [31.6, LVL, -4.6], [-9, 5.6, 23], [9.4, 5, 23]]) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(.04, .05, 3.4, 6), new THREE.MeshLambertMaterial({ color: '#efe7d6' })); pole.position.set(x, y + 1.7, z); pole.castShadow = true; const G = new Geo(); for (let i = 0; i < 5; i++) G.cyl(.27 - i * .035, .3 - i * .035, .36, 10, i % 2 ? '#fbf1df' : '#f0684a', 0, 0, -.2 - i * .36, PI / 2); const m = new THREE.Mesh(G.build(), new THREE.MeshLambertMaterial({ vertexColors: true, side: 2 })); m.position.set(x, y + 3.25, z); S.add(pole, m); this.socks.push(m); }
+    // verici modeli
+    const T = new Geo(); T.box(.5, .34, .34, '#3a4a55', 0, .17, 0); T.box(.44, .05, .28, '#f3c55b', 0, .36, 0); T.cyl(.025, .025, .8, 6, '#e9e2d2', .16, .7, 0); T.ball(.05, '#f0684a', .16, 1.12, 0); T.cyl(.13, .02, .12, 10, '#e9e2d2', -.12, .46, 0, .5); T.box(.12, .1, .02, '#8ff0d0', -.1, .2, .175); this.tx = new THREE.Mesh(T.build(), this.mat.flat); this.tx.visible = false; this.txL = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), new THREE.MeshBasicMaterial({ color: '#ff5a3c' })); this.txL.position.set(.16, 1.12, 0); this.tx.add(this.txL); S.add(this.tx);
+  }
+  boat(G, x, y, z, ry, col, sail) {
+    const L = 5, W = 1.9, H = 1, sec = []; for (let i = 0; i <= 8; i++) { const t = i / 8, w = W / 2 * Math.pow(Math.sin(PI * clamp(.12 + t * .88, 0, 1)), .55), up = Math.pow(Math.abs(t - .4) * 1.5, 2) * .45; sec.push([(t - .5) * L, Math.max(w, .03), H * .8 + up]); }
+    const q = (a, b, c, d, cc) => { const u = new V3(...b).sub(new V3(...a)), v = new V3(...d).sub(new V3(...a)), n = u.cross(v).normalize(); G.quad(a, b, c, d, [n.x, n.y, n.z], cc, [1, 1, 1, 1], [[0, 0], [1, 0], [1, 1], [0, 1]]); };
+    for (let i = 0; i < 8; i++) { const [z0, w0, h0] = sec[i], [z1, w1, h1] = sec[i + 1], A = (s, w, h, zz) => [x + s * w, y + h, z + zz]; for (const s of [1, -1]) { const a = A(s, w0 * .35, 0, z0), b = A(s, w1 * .35, 0, z1), c = A(s, w1, h1 * .72, z1), d = A(s, w0, h0 * .72, z0), e = A(s, w1 * 1.04, h1, z1), f = A(s, w0 * 1.04, h0, z0); s > 0 ? (q(b, a, d, c, col), q(c, d, f, e, PAL.cream)) : (q(a, b, c, d, col), q(d, c, e, f, PAL.cream)); } q(A(-1, w0, h0 * .72, z0), A(1, w0, h0 * .72, z0), A(1, w1, h1 * .72, z1), A(-1, w1, h1 * .72, z1), '#b98d63'); q(A(-1, w1, h1 * .72, z1), A(1, w1, h1 * .72, z1), A(1, w0, h0 * .72, z0), A(-1, w0, h0 * .72, z0), '#b98d63'); }
+    if (sail) { G.box(1, .9, 1.2, PAL.cream, x, y + 1.15, z - .7); G.box(1.15, .1, 1.4, '#c8523c', x, y + 1.65, z - .7); G.box(.7, .35, .05, '#31475a', x, y + 1.3, z - .08); G.cyl(.04, .05, 2.6, 6, '#6b4a34', x, y + 2, z + .7); G.box(.03, .5, .7, '#f3c55b', x, y + 3, z + .35); }
+  }
+
+  // ───────── karakter ─────────
+  static parts(team) {
+    const J = team ? '#1f9e9b' : '#ef6a4b', J2 = team ? '#157274' : '#c44a34', P = team ? '#2c3f58' : '#6b3a40', B = '#33292f', K = team ? '#dff5ee' : '#ffd79a', S = '#d9a27c', mk = f => { const g = new Geo(); f(g); return g.build(); };
+    return {
+      torso: mk(g => { g.cap(.24, .3, J, 0, .34, 0); g.box(.5, .1, .34, J2, 0, .1, 0); g.box(.06, .46, .04, K, 0, .34, -.235); g.box(.44, .06, .04, K, 0, .42, -.23); g.box(.3, .38, .16, P, 0, .38, .24); g.cyl(.075, .11, .34, 8, K, 0, .42, .36, 0); g.cyl(.18, .24, .14, 10, J2, 0, .64, .02); }),
+      head: mk(g => { g.ball(.165, S, 0, .14, -.02, 1, 1.12, 1, 2); g.ball(.2, J, 0, .17, .035, 1, 1.12, 1, 2); g.box(.27, .1, .1, B, 0, .16, -.14); g.box(.1, .07, .05, team ? '#8ff0e4' : '#ffe08a', -.065, .16, -.185); g.box(.1, .07, .05, team ? '#8ff0e4' : '#ffe08a', .065, .16, -.185); g.box(.2, .1, .1, K, 0, .03, -.11); g.add(new THREE.ConeGeometry(.07, .2, 8), J2, 0, .36, .12, .9); }),
+      arm: mk(g => { g.cap(.075, .24, J, 0, -.16, 0); g.cyl(.085, .085, .06, 8, K, 0, -.31, 0); }), fore: mk(g => { g.cap(.062, .2, J, 0, -.13, 0); g.ball(.075, B, 0, -.3, 0); }),
+      leg: mk(g => { g.cap(.1, .24, P, 0, -.19, 0); }), shin: mk(g => { g.cap(.082, .22, P, 0, -.18, 0); g.box(.17, .13, .29, B, 0, -.36, -.05); g.cyl(.1, .1, .07, 8, K, 0, -.25, 0); }),
+    };
+  }
+  character(team) {
+    const G = (this.cg ||= [World3D.parts(0), World3D.parts(1)])[team], M = this.mat.flat, m = (g, p, x, y, z) => { const o = new THREE.Mesh(g, M); o.position.set(x, y, z); p.add(o); return o; }, root = new THREE.Group(), hip = new THREE.Group(); hip.position.y = .86; root.add(hip);
+    const torso = m(G.torso, hip, 0, 0, 0), head = m(G.head, torso, 0, .66, 0), c = { root, hip, torso, head, team, ph: 0, die: 0 };
+    for (const s of [-1, 1]) { const a = m(G.arm, torso, s * .29, .52, 0), f = m(G.fore, a, 0, -.32, 0), l = m(G.leg, hip, s * .12, .02, 0), k = m(G.shin, l, 0, -.4, 0); c[s < 0 ? 'aL' : 'aR'] = a; c[s < 0 ? 'fL' : 'fR'] = f; c[s < 0 ? 'lL' : 'lR'] = l; c[s < 0 ? 'kL' : 'kR'] = k; }
+    // atkı: rüzgârda savrulan şerit
+    const sg = new THREE.PlaneGeometry(.13, .7, 1, 6); sg.translate(0, -.35, 0); c.scarf = new THREE.Mesh(sg, new THREE.MeshLambertMaterial({ color: team ? '#dff5ee' : '#ffd79a', side: 2 })); c.scarf.position.set(.07, .62, .17); torso.add(c.scarf);
+    c.gun = new THREE.Group(); torso.add(c.gun); c.gun.position.set(.12, .4, -.34); c.w = -1;
+    const sh = new THREE.Mesh(new THREE.CircleGeometry(.42, 16), this.blobM ||= new THREE.MeshBasicMaterial({ color: '#4a2f3a', transparent: true, opacity: .38, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); sh.rotation.x = -PI / 2; sh.position.y = .02; root.add(sh); c.blob = sh; this.s.add(root); return c;
+  }
+  setGun(c, w) { if (c.w === w) return; c.w = w; c.gun.clear(); const m = new THREE.Mesh(gunMesh(w), this.mat.flat); c.gun.add(m); }
+  /** Prosedürel animasyon: v yerel hız (ileri, yan) */
+  pose(c, e, dt) {
+    const cr = e.fl & 1, sp = Math.hypot(e.vx || 0, e.vz || 0), f = -(Math.sin(e.yaw) * (e.vx || 0) + Math.cos(e.yaw) * (e.vz || 0)), sgn = f < -.4 ? -1 : 1; c.ph += dt * (sp * 2.3 + .001) * sgn; const s = Math.sin(c.ph), k = clamp(sp / 4.5, 0, 1), air = e.fl & 4;
+    c.root.position.set(e.x, e.y, e.z); c.root.rotation.y = e.yaw; c.cr = lerp(c.cr ?? 0, cr ? 1 : 0, 1 - Math.exp(-dt * 12)); const q = c.cr;
+    c.hip.position.y = .86 - q * .36 + Math.abs(Math.cos(c.ph)) * .045 * k; const side = Math.cos(e.yaw) * (e.vx || 0) - Math.sin(e.yaw) * (e.vz || 0); c.hip.rotation.y = -clamp(side * .12, -.5, .5) * sgn; c.torso.rotation.y = -c.hip.rotation.y;
+    const lt = q * 1.15, kn = -q * 1.85; c.lL.rotation.x = air ? .7 : s * .8 * k + lt; c.lR.rotation.x = air ? .1 : -s * .8 * k + lt * .55; c.kL.rotation.x = air ? -1.1 : -Math.max(0, -Math.cos(c.ph)) * 1.1 * k + kn; c.kR.rotation.x = air ? -.7 : -Math.max(0, Math.cos(c.ph)) * 1.1 * k + kn;
+    c.torso.rotation.x = e.pitch * .45 - .06 - q * .16; c.head.rotation.x = e.pitch * .5 + q * .16; const mel = e.w === 0, rl = e.fl & 32 ? Math.sin(this.time * 9) * .2 : 0;
+    c.aR.rotation.set(mel ? .7 : 1.05, .1, .12); c.fR.rotation.set(.72, 0, -.15); c.aL.rotation.set(mel ? -.2 + s * .5 * k : 1.28 + rl, 0, mel ? -.1 : .58); c.fL.rotation.set(mel ? .3 : .42, 0, .35); c.gun.rotation.x = e.pitch * .45 + .06 + q * .16; c.gun.position.z = -.34 + (c.kick = Math.max(0, (c.kick || 0) - dt * 1.2));
+    c.scarf.rotation.set(1.05 + Math.sin(this.time * 7 + c.ph) * .22 + k * .4, 0, Math.sin(this.time * 5) * .25); const P = c.scarf.geometry.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, Math.sin(this.time * 9 + P.getY(i) * 8) * .05 * -P.getY(i) * 1.6); P.needsUpdate = true;
+    this.setGun(c, e.w);
+  }
+
+  // ───────── efektler ─────────
+  fxInit() {
+    const S = this.s, N = this.PN = 420; this.pt = []; this.pi = 0; this.pm = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ side: 2, transparent: true, opacity: .95 }), N); this.pm.frustumCulled = false; this.pm.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(N * 3).fill(1), 3); S.add(this.pm); _m.makeScale(0, 0, 0); for (let i = 0; i < N; i++) { this.pt.push({ l: 0 }); this.pm.setMatrixAt(i, _m); }
+    this.tr = Array.from({ length: 40 }, () => { const m = new THREE.Mesh(this.trG ||= new THREE.CylinderGeometry(.012, .03, 1, 5, 1, true).rotateX(PI / 2), new THREE.MeshBasicMaterial({ color: '#f4fbff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); m.visible = false; m.frustumCulled = false; S.add(m); return m; }); this.ti = 0;
+    this.puffT = TEX.puff(); this.swirlT = TEX.swirl(); this.fl = Array.from({ length: 12 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.swirlT, color: '#e8fbff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); m.visible = false; S.add(m); return m; }); this.fi = 0;
+    this.dec = new THREE.InstancedMesh(new THREE.CircleGeometry(.055, 7), new THREE.MeshBasicMaterial({ color: '#4a3a3c', transparent: true, opacity: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 }), 90); this.dec.frustumCulled = false; for (let i = 0; i < 90; i++) this.dec.setMatrixAt(i, _m); this.di = 0; S.add(this.dec);
+    this.sm = []; this.nd = []; this.ndG = [0, 1, 2].map(i => { const g = new Geo(); g.cyl(.055, .055, .13, 10, NADES[i].c, 0, 0, 0); g.cyl(.06, .06, .03, 10, ['#7a8c8c', '#f2a23a', '#2c7a7b'][i], 0, .03, 0); g.cyl(.025, .035, .05, 8, '#3b2f3a', 0, .09, 0); return g.build(); });
+    this.ring = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(this.rgG ||= new THREE.SphereGeometry(1, 20, 12), new THREE.MeshBasicMaterial({ color: '#bfefff', transparent: true, opacity: .4, depthWrite: false, side: 2, blending: THREE.AdditiveBlending })); m.visible = false; S.add(m); return m; }); this.ri = 0;
+  }
+  part(x, y, z, vx, vy, vz, l, s, col, g = 6, sx = 1) { const i = this.pi++ % this.PN, p = this.pt[i]; Object.assign(p, { x, y, z, vx, vy, vz, l, L: l, s, g, sx, a: rnd(TAU), b: rnd(TAU), w: rnd(-9, 9) }); _c.set(col); this.pm.instanceColor.setXYZ(i, _c.r, _c.g, _c.b); this.pm.instanceColor.needsUpdate = true; }
+  tracer(ax, ay, az, bx, by, bz) { const m = this.tr[this.ti++ % 40], d = Math.hypot(bx - ax, by - ay, bz - az); if (d < 1) return; m.position.set((ax + bx) / 2, (ay + by) / 2, (az + bz) / 2); m.lookAt(bx, by, bz); m.scale.set(1, 1, d); m.visible = true; m.material.opacity = .5; }
+  flash(x, y, z, s = .5) { const m = this.fl[this.fi++ % 12]; m.position.set(x, y, z); m.scale.setScalar(s); m.material.rotation = rnd(TAU); m.material.opacity = .95; m.visible = true; }
+  impact(x, y, z, nx, ny, nz, k) { const c = k === 'tahta' ? '#c99a62' : k === 'demir' ? '#ffe9b0' : '#efe0c8'; for (let i = 0; i < 6; i++) this.part(x + nx * .04, y + ny * .04, z + nz * .04, nx * rnd(1, 3) + rnd(-1, 1), ny * rnd(1, 3) + rnd(0, 2), nz * rnd(1, 3) + rnd(-1, 1), rnd(.25, .5), rnd(.03, .08), c); _q.setFromUnitVectors(_v.set(0, 0, 1), new V3(nx, ny, nz)); _m.compose(_v.set(x + nx * .012, y + ny * .012, z + nz * .012), _q, new V3(1, 1, 1)); this.dec.setMatrixAt(this.di++ % 90, _m); this.dec.instanceMatrix.needsUpdate = true; }
+  hit(x, y, z, team, n = 7) { for (let i = 0; i < n; i++) this.part(x, y, z, rnd(-2, 2), rnd(0, 3), rnd(-2, 2), rnd(.3, .6), rnd(.05, .1), i % 2 ? TEAMS[team].c2 : TEAMS[team].c, 5, 2.4); }
+  /** Elenme: karakter rüzgâra karışan kurdelelere dönüşür */
+  gone(c) { const p = c.root.position; for (let i = 0; i < 46; i++) { const a = rnd(TAU), r = rnd(.1, .35); this.part(p.x + Math.cos(a) * r, p.y + rnd(.1, 1.7), p.z + Math.sin(a) * r, Math.cos(a) * 1.4 + 1.6, rnd(1, 3.6), Math.sin(a) * 1.4 - 1, rnd(.7, 1.5), rnd(.06, .13), i % 3 ? TEAMS[c.team].c : TEAMS[c.team].c2, 1.2, 3.4); } }
+  smoke(x, y, z, dur) { const g = new THREE.Group(); g.position.set(x, y, z); for (let i = 0; i < 26; i++) { const m = new THREE.Sprite(this.smM ||= new THREE.SpriteMaterial({ map: this.puffT, color: '#e6e3df', transparent: true, opacity: .8, depthWrite: false })); const a = i * 2.4, u = 1 - 2 * (i + .5) / 26, r = Math.sqrt(1 - u * u) * 1.75; m.userData = [Math.cos(a) * r, Math.max(.25, 1.35 + u * 1.4), Math.sin(a) * r]; g.add(m); } g.t = 0; g.dur = dur; this.s.add(g); this.sm.push(g); }
+  nade(n, x, y, z, vx, vy, vz) { const m = new THREE.Mesh(this.ndG[n], this.mat.flat); this.s.add(m); this.nd.push({ m, n, x, y, z, vx, vy, vz, t: NADES[n].fuse, acc: 0 }); }
+  boom(n, x, y, z, dur) {
+    this.nd = this.nd.filter(d => { if (d.n === n && Math.hypot(d.x - x, d.z - z) < 4) { this.s.remove(d.m); return false; } return true; });
+    if (n === 0) this.smoke(x, y, z, dur); else { const m = this.ring[this.ri++ % 4]; m.position.set(x, y + .3, z); m.userData = { t: 0, r: n === 2 ? 6.5 : 2.5 }; m.material.color.set(n === 2 ? '#bfefff' : '#fff6cf'); m.visible = true; this.flash(x, y + .4, z, n === 2 ? 4 : 7); for (let i = 0; i < 30; i++) { const a = rnd(TAU); this.part(x, y + .2, z, Math.cos(a) * rnd(3, 9), rnd(1, 6), Math.sin(a) * rnd(3, 9), rnd(.4, .9), rnd(.05, .14), n === 2 ? '#dff6ff' : '#fff0b0', 4, 2); } }
+  }
+  clearFx() { for (const g of this.sm) this.s.remove(g); this.sm = []; for (const d of this.nd) this.s.remove(d.m); this.nd = []; _m.makeScale(0, 0, 0); for (let i = 0; i < 90; i++) this.dec.setMatrixAt(i, _m); this.dec.instanceMatrix.needsUpdate = true; }
+  update(dt) {
+    this.time += dt; const T = this.time; this.skyM.uniforms.t.value = this.seaM.uniforms.t.value = T; this.beam.visible = !!this.alarm; this.beam.rotation.y += dt * (this.alarm ? 2.6 : .5); this.beamM.opacity = this.alarm ? .2 : .045; this.beamM.color.set(this.alarm ? '#ff9a6a' : '#ffe2a0');
+    this.boats.forEach((b, i) => { b.position.y = -1.15 + Math.sin(T * .9 + i * 2) * .1; b.rotation.z = Math.sin(T * .8 + i) * .05; }); this.socks.forEach((b, i) => { b.rotation.set(-.12 + Math.sin(T * 2.2 + i) * .12, 2.3 + Math.sin(T * .7 + i) * .3, 0); });
+    let any = false; for (let i = 0; i < this.PN; i++) { const p = this.pt[i]; if (p.l <= 0) continue; any = true; p.l -= dt; if (p.l <= 0) _m.makeScale(0, 0, 0); else { p.vy -= p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.a += p.w * dt; const s = p.s * Math.min(1, p.l / p.L * 2); _m.compose(_v.set(p.x, p.y, p.z), _q.setFromEuler(_e.set(p.a, p.b, p.a * .5)), new V3(s, s * p.sx, s)); } this.pm.setMatrixAt(i, _m); } if (any) this.pm.instanceMatrix.needsUpdate = true;
+    for (const m of this.tr) if (m.visible && (m.material.opacity -= dt * 5) <= 0) m.visible = false; for (const m of this.fl) if (m.visible && (m.material.opacity -= dt * 13) <= 0) m.visible = false;
+    for (const m of this.ring) if (m.visible) { const u = m.userData; u.t += dt * 2.6; m.scale.setScalar(.2 + u.r * (1 - Math.pow(1 - Math.min(1, u.t), 3))); m.material.opacity = .38 * (1 - u.t); if (u.t >= 1) m.visible = false; }
+    this.sm = this.sm.filter(g => { g.t += dt; const k = 1 - Math.exp(-g.t * 3.2), o = clamp((g.dur - g.t) / 1.6, 0, 1); if (o <= 0) { this.s.remove(g); return false; } g.children.forEach((m, i) => { const u = m.userData; m.position.set(u[0] * k, u[1] * (.4 + .6 * k) + Math.sin(T * .8 + i) * .07, u[2] * k); m.scale.setScalar((1.5 + (i % 3) * .3) * (.3 + k) * (.5 + .5 * o)); }); return true; });
+    this.nd = this.nd.filter(d => { d.acc += dt; while (d.acc > 1 / 60) { d.acc -= 1 / 60; stepNade(d, 1 / 60); d.t -= 1 / 60; } if (d.bounce) { d.bounce = 0; SND.at('tik', d.x, d.y, d.z); } d.m.position.set(d.x, d.y, d.z); d.m.rotation.x += dt * 9; d.m.rotation.z += dt * 5; if (d.t < -1.5) { this.s.remove(d.m); return false; } return true; });
+  }
+  render(vm) { const R = this.r; R.clear(); R.render(this.s, this.cam); if (vm) { R.clearDepth(); R.render(this.vs, this.vcam); } }
+}
+
+// ───────────────────────── silah modelleri (basınçlı hava, emaye gövde, pirinç tüp) ─────────────────────────
+const CR = '#f6ead4', BR = '#d9a441', TL = '#1f7d80', CO = '#e5634a', DK = '#3a3038', WD = '#9a6640', GY = '#8d9a9c';
+const GUNS = {
+  0: g => { g.cyl(.017, .02, .3, 8, WD, 0, -.02, .02, .35); g.cyl(.024, .024, .05, 8, BR, 0, .11, -.03, .35); g.add(new THREE.TorusGeometry(.085, .015, 6, 14, 4.1), GY, 0, .22, -.09, 0, PI / 2, .5); g.add(new THREE.ConeGeometry(.018, .06, 6), GY, 0, .15, -.13, 2.6); },
+  1: g => { g.box(.045, .07, .2, CR, 0, .035, -.07); g.box(.047, .02, .2, TL, 0, .005, -.07); g.cyl(.013, .013, .12, 8, BR, 0, .045, -.22, PI / 2); g.cyl(.022, .017, .035, 10, TL, 0, .045, -.285, PI / 2); g.box(.036, .13, .052, WD, 0, -.06, .02, -.28); g.ball(.03, BR, 0, -.012, -.12, 1, 1, 1.5); g.box(.01, .02, .02, CO, 0, .08, -.15); g.box(.026, .014, .012, DK, 0, .077, .02); },
+  2: g => { g.box(.052, .085, .24, DK, 0, .04, -.08); g.box(.055, .024, .24, BR, 0, .06, -.08); g.cyl(.018, .018, .16, 8, GY, 0, .05, -.27, PI / 2); g.cyl(.032, .024, .06, 8, CO, 0, .05, -.36, PI / 2); g.box(.04, .14, .058, WD, 0, -.06, .025, -.28); g.cyl(.022, .022, .16, 10, CR, 0, -.005, -.17, PI / 2); g.box(.012, .024, .02, CR, 0, .095, -.18); g.box(.03, .018, .014, CR, 0, .092, .03); },
+  3: g => { g.box(.058, .09, .3, CR, 0, .03, -.08); g.box(.06, .03, .3, CO, 0, .0, -.08); g.cyl(.018, .018, .14, 8, DK, 0, .04, -.29, PI / 2); g.cyl(.036, .02, .06, 8, BR, 0, .04, -.38, PI / 2); g.box(.036, .12, .05, WD, 0, -.07, .03, -.28); g.cyl(.028, .028, .2, 10, BR, 0, -.1, -.13, .16); g.cyl(.03, .03, .03, 10, CO, 0, -.2, -.147, .16); g.box(.02, .05, .16, DK, 0, .02, .14); g.box(.03, .1, .02, DK, 0, .0, .22); g.box(.02, .035, .07, TL, 0, .09, -.06); g.box(.004, .02, .004, CO, 0, .118, -.09); },
+  4: g => { g.cyl(.026, .026, .5, 10, GY, -.024, .045, -.32, PI / 2); g.cyl(.026, .026, .5, 10, GY, .024, .045, -.32, PI / 2); g.box(.09, .05, .06, CO, 0, .045, -.55); g.box(.075, .1, .2, TL, 0, .025, -.02); g.box(.07, .06, .18, WD, 0, -.012, -.28); for (let i = 0; i < 4; i++) g.box(.074, .062, .012, DK, 0, -.012, -.22 - i * .04); g.box(.05, .09, .26, WD, 0, -.025, .18, .16); g.box(.052, .11, .025, CR, 0, -.045, .31, .16); g.ball(.05, BR, 0, -.045, -.1, 1, 1, 1.2); g.box(.012, .02, .012, CR, 0, .08, -.54); },
+  5: g => { g.box(.055, .085, .34, TL, 0, .03, -.1); g.box(.058, .02, .34, CR, 0, .06, -.1); g.cyl(.016, .016, .34, 8, DK, 0, .045, -.43, PI / 2); g.cyl(.028, .02, .07, 8, BR, 0, .045, -.62, PI / 2); g.box(.036, .12, .05, WD, 0, -.07, .03, -.28); g.box(.036, .13, .07, CR, 0, -.07, -.1, .1); g.box(.045, .08, .24, WD, 0, -.01, .2, .1); g.box(.047, .11, .022, CO, 0, -.022, .325); g.cyl(.026, .026, .17, 10, DK, 0, .115, -.08, PI / 2); g.cyl(.033, .028, .04, 10, BR, 0, .115, -.18, PI / 2); g.box(.02, .03, .02, BR, 0, .085, -.12); g.box(.02, .03, .02, BR, 0, .085, -.03); g.box(.05, .05, .16, WD, 0, .01, -.34); },
+  6: g => { g.box(.056, .09, .32, CR, 0, .03, -.08); g.box(.058, .03, .16, CO, 0, .055, -.14); g.cyl(.017, .017, .24, 8, DK, 0, .045, -.38, PI / 2); g.cyl(.03, .02, .08, 8, TL, 0, .045, -.52, PI / 2); g.box(.052, .055, .18, TL, 0, .015, -.32); for (let i = 0; i < 3; i++) g.box(.056, .012, .02, CR, 0, .03, -.27 - i * .045); g.box(.036, .12, .05, WD, 0, -.07, .03, -.28); g.box(.034, .17, .062, BR, 0, -.085, -.12, .22); g.box(.036, .03, .066, DK, 0, -.165, -.137, .22); g.cyl(.022, .022, .16, 8, GY, 0, .03, .15, PI / 2); g.box(.044, .11, .05, CO, 0, .005, .25); g.box(.022, .04, .09, DK, 0, .095, -.04); g.add(new THREE.TorusGeometry(.019, .004, 5, 14), GY, 0, .128, -.02); g.box(.01, .035, .01, CR, 0, .09, -.42); },
+  7: g => { g.box(.058, .09, .36, TL, 0, .025, -.06); g.cyl(.019, .021, .66, 8, GY, 0, .045, -.55, PI / 2); g.cyl(.036, .024, .1, 8, CO, 0, .045, -.92, PI / 2); g.cyl(.03, .03, .34, 10, BR, 0, -.005, -.38, PI / 2); g.ball(.03, BR, 0, -.005, -.55, 1, 1, 1); g.box(.036, .12, .05, WD, 0, -.075, .04, -.28); g.box(.05, .1, .26, WD, 0, -.02, .22, .1); g.box(.04, .035, .14, CR, 0, .05, .2); g.box(.052, .13, .024, DK, 0, -.03, .355); g.cyl(.032, .032, .26, 12, DK, 0, .135, -.08, PI / 2); g.cyl(.044, .034, .07, 12, BR, 0, .135, -.24, PI / 2); g.cyl(.038, .032, .05, 12, BR, 0, .135, .07, PI / 2); for (const z of [-.15, 0]) g.box(.022, .04, .025, CR, 0, .092, z); g.box(.036, .06, .09, CR, 0, -.045, -.1); g.cyl(.008, .008, .06, 6, GY, .05, .04, .03, 0, 0, PI / 2); g.ball(.015, CO, .085, .04, .03); },
+};
+const MUZ = { 0: [0, .2, -.15], 1: [0, .045, -.31], 2: [0, .05, -.4], 3: [0, .04, -.42], 4: [0, .045, -.6], 5: [0, .045, -.66], 6: [0, .045, -.57], 7: [0, .045, -.98] };
+const _gm = {}; const gunMesh = w => _gm[w] ||= (() => { const g = new Geo(); (GUNS[w] || GUNS[1])(g); return g.build(); })();
+/** Birinci şahısta dipçik görüşü kapatmasın diye arka parçalar atılır */
+const _gv = {}; const gunView = w => _gv[w] ||= (() => { const g = new Geo(); (GUNS[w] || GUNS[1])(g); const o = new Geo(); for (let i = 0; i < g.p.length; i += 9) if (Math.max(g.p[i + 2], g.p[i + 5], g.p[i + 8]) < .115) { o.p.push(...g.p.slice(i, i + 9)); o.n.push(...g.n.slice(i, i + 9)); o.c.push(...g.c.slice(i, i + 9)); const j = i / 3 * 2; o.u.push(...g.u.slice(j, j + 6)); } return o.build(); })();
+/** Satın alma menüsü için küçük silah resimleri */
+function gunIcons() {
+  const out = {}; try {
+    const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setSize(260, 110); const s = new THREE.Scene(), c = new THREE.PerspectiveCamera(20, 260 / 110, .1, 10); s.add(new THREE.HemisphereLight('#fff', '#c9a58f', 2.6)); const l = new THREE.DirectionalLight('#ffe2bd', 2.6); l.position.set(-1, 2, 2); s.add(l);
+    for (const W of WEAPONS) { const m = new THREE.Mesh(gunMesh(W.id), new THREE.MeshLambertMaterial({ vertexColors: true })); m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox, ct = b.getCenter(new V3()), L = Math.max(b.max.z - b.min.z, (b.max.y - b.min.y) * 1.9, .28); m.position.set(-ct.x, -ct.y, -ct.z); const g = new THREE.Group(); g.add(m); g.rotation.set(.12, -PI / 2 + .28, 0); s.add(g); c.position.set(0, 0, L * 1.32); c.lookAt(0, 0, 0); r.render(s, c); out[W.id] = r.domElement.toDataURL(); s.remove(g); } r.dispose(); r.forceContextLoss();
+  } catch {} return out;
+}
+
+// ───────────────────────── birinci şahıs görünümü ─────────────────────────
+class ViewModel {
+  constructor(W3) { this.w3 = W3; this.g = new THREE.Group(); W3.vs.add(this.g); this.t = 0; this.kick = 0; this.eq = 1; this.sx = this.sy = 0; this.w = -1; this.swing = 0; this.fl = new THREE.Sprite(new THREE.SpriteMaterial({ map: W3.swirlT, color: '#eafcff', transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })); this.fl.visible = false; }
+  set(w, team) {
+    if (w === this.w && team === this.tm) return; this.w = w; this.tm = team; this.eq = 0; this.g.clear(); const m = this.gun = new THREE.Mesh(gunView(w), this.w3.mat.flat); this.g.add(m); m.add(this.fl); this.fl.position.set(...MUZ[w]);
+    const J = team ? '#1f9e9b' : '#ef6a4b', K = team ? '#dff5ee' : '#ffd79a', B = '#33292f', a = new Geo(), arm = (hx, hy, hz, ex, ey, ez) => { const d = new V3(ex - hx, ey - hy, ez - hz), L = d.length(), q = new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), d.clone().normalize()), e = new THREE.Euler().setFromQuaternion(q), P = t => [hx + d.x * t, hy + d.y * t, hz + d.z * t]; a.ball(.042, B, hx, hy, hz, 1, 1, 1.1, 2); a.cyl(.047, .044, .05, 10, K, ...P(.17), e.x, e.y, e.z); a.cyl(.07, .045, L * .8, 10, J, ...P(.6), e.x, e.y, e.z); };
+    arm(.004, -.075, .035, .13, -.26, .36); if (w) { const lh = { 1: [-.012, -.07, .01], 2: [-.012, -.075, .01], 3: [0, -.11, -.13], 4: [0, -.045, -.27], 5: [0, -.03, -.33], 6: [0, -.025, -.31], 7: [0, -.045, -.34] }[w]; arm(...lh, -.2, -.27, .12); }
+    this.arms = new THREE.Mesh(a.build(), this.w3.mat.flat); this.g.add(this.arms);
+  }
+  shot(k) { this.kick = Math.min(1.4, this.kick + .55 + k * 9); this.fl.visible = true; this.fl.scale.setScalar(.12 + k * 1.6); this.fl.material.rotation = rnd(TAU); this.ft = .045; if (this.w === 0) this.swing = 1; }
+  update(dt, o) {
+    this.eq = Math.min(1, this.eq + dt * 4.2); this.kick *= Math.exp(-dt * 13); this.swing = Math.max(0, this.swing - dt * 3.4); if ((this.ft -= dt) < 0) this.fl.visible = false; this.sx = lerp(this.sx, clamp(o.dx * .0016, -.05, .05), 1 - Math.exp(-dt * 10)); this.sy = lerp(this.sy, clamp(o.dy * .0016, -.05, .05), 1 - Math.exp(-dt * 10)); this.t += dt * o.sp * 1.9; const b = clamp(o.sp / 5, 0, 1) * (1 - o.ads * .85), e = 1 - Math.pow(1 - this.eq, 3), rl = o.rl > 0 ? Math.sin(o.rl * PI) : 0, sw = Math.sin(this.swing * PI);
+    const X = lerp(.17, 0, o.ads), Y = lerp(-.185, { 1: -.092, 2: -.105, 3: -.13, 4: -.095, 5: -.116, 6: -.128, 7: -.135 }[this.w] ?? -.13, o.ads), Z = lerp(this.w > 2 ? -.6 : -.5, this.w > 2 ? -.46 : -.4, o.ads);
+    this.g.position.set(X + Math.cos(this.t) * .009 * b - this.sx - sw * .12, Y - Math.abs(Math.sin(this.t)) * .011 * b + this.sy - (1 - e) * .28 - rl * .1 - o.air * .02 + sw * .06, Z + this.kick * .045 - sw * .2);
+    this.g.rotation.set(this.kick * .06 + (1 - e) * -.7 - rl * .55 - this.sy * 1.4 - sw * .9, -this.sx * 1.8 + (this.w === 0 ? .5 - sw * 1.2 : .02 * (1 - o.ads)), rl * .5 - this.sx * 2 + (this.w === 0 ? -.25 : 0)); this.g.visible = !o.hide;
+  }
+}
+
+// ───────────────────────── ses: hepsi tarayıcıda sentezlenir, dosya yok ─────────────────────────
+const SND = {
+  c: null, L: { x: 0, y: 0, z: 0, yaw: 0 },
+  init() {
+    if (this.c) { if (this.c.state === 'suspended') this.c.resume(); return; }
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return; const c = this.c = new A(), o = this.out = c.createGain(), k = c.createDynamicsCompressor(); o.connect(k); k.connect(c.destination); this.vol();
+    const n = this.nb = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    // rüzgâr ve dalga
+    const w = c.createBufferSource(); w.buffer = n; w.loop = true; const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 420; const g = c.createGain(); g.gain.value = .05; const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = .11; lg.gain.value = .028; l.connect(lg); lg.connect(g.gain); l.start(); w.connect(f); f.connect(g); g.connect(o); w.start();
+    this.mg = c.createGain(); this.mg.gain.value = 0; const dl = c.createDelay(1), fb = c.createGain(); dl.delayTime.value = .37; fb.gain.value = .34; this.mg.connect(o); this.mg.connect(dl); dl.connect(fb); fb.connect(dl); fb.connect(o); this.nt = 0;
+  },
+  vol() { if (this.out) this.out.gain.value = CFG.vol; },
+  noise(t, dur, type, f0, f1, q, v, dst) { const c = this.c, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.nb; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0008, t + dur); s.connect(f); f.connect(g); g.connect(dst); s.start(t, Math.random() * 1.5, dur + .05); },
+  tone(t, dur, type, f0, f1, v, dst, at = .003) { const c = this.c, s = c.createOscillator(), g = c.createGain(); s.type = type; s.frequency.setValueAtTime(f0, t); s.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + at); g.gain.exponentialRampToValueAtTime(.0006, t + dur); s.connect(g); g.connect(dst); s.start(t); s.stop(t + dur + .05); },
+  /** Konumlu ses: uzaklık ve sağ/sol */
+  at(n, x, y, z, v = 1) { const L = this.L, dx = x - L.x, dz = z - L.z, d = Math.hypot(dx, y - L.y, dz), k = v / (1 + d * d * (n === 'adim' ? .03 : .0045)); if (k < .012) return; const s = (dx * Math.cos(L.yaw) - dz * Math.sin(L.yaw)) / (d + .6); this.play(n, k, s * .85, d); },
+  play(n, v = 1, pan = 0, far = 0) {
+    const c = this.c; if (!c || c.state !== 'running') return; const t = c.currentTime + .001, g = c.createGain(); g.gain.value = v; let dst = g; if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); p.connect(this.out); } else g.connect(this.out);
+    if (far > 18) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = clamp(9000 - far * 130, 900, 9000); f.connect(g); dst = f; }
+    const N = (...a) => this.noise(t + a[0], ...a.slice(1), dst), T = (...a) => this.tone(t + a[0], ...a.slice(1, 6), dst, a[6]);
+    if (n[0] === 'w') { const w = +n[1]; // atış: basınçlı hava "pfak"
+      const [f, th, d, a] = { 1: [2600, 190, .13, .5], 2: [1700, 130, .22, .75], 3: [3000, 230, .09, .42], 4: [1100, 95, .3, .95], 5: [2100, 150, .2, .7], 6: [2200, 165, .14, .62], 7: [1300, 82, .5, 1] }[w] || [3000, 0, .1, .2];
+      N(0, d, 'bandpass', f, f * .25, .8, a); N(0, .025, 'highpass', 4200, 3000, .5, a * .6); if (th) T(0, d * .9, 'sine', th, th * .32, a * .9); if (w === 7 || w === 4) N(.05, d * 1.6, 'lowpass', 900, 160, .4, a * .35); return; }
+    ({
+      savur: () => N(0, .16, 'bandpass', 700, 2600, 1.6, .3), kanca: () => { N(0, .07, 'bandpass', 900, 300, 1, .6); T(0, .1, 'triangle', 240, 90, .4); },
+      adim: () => { N(0, .07, 'lowpass', 900 + rnd(300), 220, .7, .3); T(0, .06, 'sine', 110, 55, .22); }, in: () => { N(0, .11, 'lowpass', 1000, 160, .7, .4); T(0, .1, 'sine', 95, 45, .35); }, zip: () => N(0, .06, 'lowpass', 1200, 400, .7, .14),
+      sarj: () => { N(0, .04, 'bandpass', 2500, 1500, 3, .3); N(.04, .3, 'highpass', 5200, 2500, .5, .09); }, sarj2: () => { N(0, .035, 'bandpass', 1500, 900, 4, .5); T(.01, .05, 'square', 420, 260, .08); }, bos: () => T(0, .03, 'square', 900, 700, .08), degis: () => N(0, .05, 'bandpass', 1900, 1100, 2, .16),
+      isabet: () => T(0, .07, 'triangle', 1050, 820, .3), kafa: () => { T(0, .12, 'triangle', 1760, 1660, .32); T(.03, .14, 'sine', 2640, 2600, .16); }, ele: () => { T(0, .09, 'triangle', 660, 660, .3); T(.08, .2, 'triangle', 990, 990, .3); N(0, .4, 'bandpass', 800, 3400, 2, .12); }, vur: () => { N(0, .1, 'lowpass', 700, 180, .8, .6); T(0, .12, 'sine', 160, 70, .5); }, gitti: () => N(0, .55, 'bandpass', 500, 3200, 2.4, .35),
+      tik: () => T(0, .05, 'triangle', 1500, 1200, .2), at: () => N(0, .16, 'bandpass', 500, 1500, 1.4, .3), sis: () => { N(0, 1.6, 'highpass', 2600, 1500, .4, .28); }, simsek: () => { N(0, .3, 'highpass', 3000, 800, .4, .9); T(0, .35, 'square', 2600, 300, .16); }, bora: () => { T(0, .7, 'sine', 130, 28, 1); N(0, .8, 'lowpass', 1600, 90, .5, .9); N(.05, .7, 'bandpass', 500, 2400, 1.5, .3); }, cin: () => T(0, 1.8, 'sine', 3100, 2900, .13),
+      al: () => { T(0, .07, 'triangle', 700, 700, .2); T(.06, .1, 'triangle', 1050, 1050, .2); }, ui: () => T(0, .04, 'triangle', 620, 760, .12), yok: () => T(0, .12, 'triangle', 220, 170, .2), bip: () => T(0, .09, 'square', 1240, 1240, .1), sohbet: () => T(0, .06, 'sine', 900, 1200, .12), tak: () => T(0, .035, 'square', 1700, 1500, .05),
+      basla: () => [294, 370, 440, 587].forEach((f, i) => T(i * .09, .35, 'triangle', f, f, .22, .01)), kur: () => [523, 415, 523, 415].forEach((f, i) => T(i * .16, .2, 'square', f, f, .1)), zafer: () => [392, 494, 587, 784, 587, 784].forEach((f, i) => T(i * .12, .5, 'triangle', f, f, .24, .01)), kayip: () => [440, 392, 330, 294].forEach((f, i) => T(i * .18, .55, 'triangle', f, f * .99, .2, .02)),
+    }[n] || (() => {}))();
+  },
+  /** Menü müziği: Hicaz dizisinde kendi kendine gezinen, tele benzeyen notalar */
+  music(on) {
+    if (!this.c) return; const c = this.c, t = c.currentTime; this.mg.gain.setTargetAtTime(on && CFG.mus ? .5 : 0, t, .6); if (!on || !CFG.mus || c.state !== 'running') { this.nt = t; return; }
+    const S = [146.8, 155.6, 185, 196, 220, 233.1, 261.6, 293.7, 311.1, 370, 392, 440]; if (this.nt < t) { this.nt = t + .05; this.i = 0; this.k = 7; }
+    while (this.nt < t + .5) { const i = this.i++; if (i % 8 === 0) this.tone(this.nt, 2.6, 'sine', S[[0, 3, 0, 4][(i >> 3) % 4]] / 2, S[[0, 3, 0, 4][(i >> 3) % 4]] / 2, .2, this.mg, .08); if ([1, 0, 1, 1, 0, 1, 0, 1][i % 8] && Math.random() < .86) { this.k = clamp(this.k + pick([-2, -1, -1, 1, 1, 2]), 1, 11); const f = S[i % 32 === 31 ? 0 : this.k]; this.tone(this.nt, 1.1, 'triangle', f * 1.004, f, .16, this.mg, .004); this.tone(this.nt, .35, 'sawtooth', f * 2, f * 2, .018, this.mg, .002); } this.nt += i % 2 ? .27 : .23; }
+  },
+};
+
+// ───────────────────────── istemci: girdi, hareket, atış, görüntü ─────────────────────────
+const $ = id => document.getElementById(id);
+const TOUCH = matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0;
+const CFG = { name: '', sens: 1, tsens: 1, vol: .7, mus: 1, fov: 75, q: TOUCH ? 1 : 2 };
+try { Object.assign(CFG, JSON.parse(localStorage.getItem('imbat') || '{}')); } catch {}
+const saveCfg = () => { try { localStorage.setItem('imbat', JSON.stringify(CFG)); } catch {} };
+
+let W3, VM, HOST = null, GAME = null, ICONS = {};
+const IN = { k: {}, fire: false, ads: false, use: false, jump: false, duck: false, mx: 0, my: 0, jx: 0, jy: 0, dx: 0, dy: 0, locked: false, noLock: false };
+
+class Client {
+  constructor(link) {
+    this.link = link; this.id = 0; this.ros = new Map(); this.E = new Map(); this.o = {}; this.ph = PH_LOBBY; this.g = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; this.off = null; this.delay = link?.kind === 'claude' ? 170 : 105;
+    this.me = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, ground: true, step: 0 }; this.alive = false; this.hp = 100; this.inv = { pri: 0, sec: 1, nd: [0, 0, 0], ar: 0, money: 0 }; this.am = {}; this.w = 1; this.nsel = -1; this.sp = 0;
+    this.next = 0; this.rl = 0; this.rc = { p: 0, y: 0, s: 0 }; this.ads = 0; this.eye = EYE; this.stepD = 0; this.blind = 0; this.shake = 0; this.spec = 0; this.sendT = 0; this.ping = 0; this.seenE = new Set(); this.rt = 0; this.hurt = [];
+    if (link && !HOST) { link.onEvent = (k, e) => this.onEvent(e); link.onState = (k, s) => this.onSnap(s); link.onLeave = () => UI.lost('Odayı kuran oyuncu ayrıldı ya da bağlantı koptu.'); this.hb = setInterval(() => { link.sendEvent('host', ['hb']); link.stale(20000); }, 2000); }
+  }
+  team() { return this.ros.get(this.id)?.team ?? 0; }
+  send(ev) { if (HOST) { const p = HOST.P.get(this.id); if (p) HOST.event(p, ev); } else this.link?.sendEvent('host', ev); }
+  now() { return performance.now(); }
+
+  onSnap(s) {
+    if (!s || !Array.isArray(s.p) || !Array.isArray(s.g)) return; const n = this.now(), d = n - s.t; this.lastSnap = n; this.off = this.off === null ? d : Math.min(this.off + .15, d); this.g = s.g; if (this.ph !== s.g[0] && s.g[0] === PH_LOBBY) this.ph = PH_LOBBY;
+    const seen = new Set();
+    for (const p of s.p) { if (p[0] === this.id) { this.hp = p[8]; continue; } seen.add(p[0]); let e = this.E.get(p[0]); if (!e) this.E.set(p[0], e = { id: p[0], buf: [], x: p[1], y: p[2], z: p[3], yaw: p[4], pitch: p[5], sd: 0 }); const l = e.buf[e.buf.length - 1]; if (l && Math.hypot(l[1] - p[1], l[3] - p[3]) > 4) { e.buf = []; e.x = p[1]; e.y = p[2]; e.z = p[3]; } e.buf.push([s.t, ...p.slice(1)]); if (e.buf.length > 30) e.buf.shift(); e.alive = true; e.hp = p[8]; }
+    for (const [id, e] of this.E) if (!seen.has(id)) { e.alive = false; e.buf = []; }
+  }
+  onEvent(e) {
+    const k = e[0], nm = id => this.ros.get(id)?.name || '?';
+    if (k === 'wel') { this.id = e[1]; UI.joined?.(); }
+    else if (k === 'no') UI.lost(e[1]);
+    else if (k === 'ro') { this.o = e[1]; this.score = e[3]; const old = this.team(); this.ros = new Map(e[4].map(p => [p[0], { id: p[0], name: cleanName(p[1]), team: p[2] ? 1 : 0, bot: p[3], k: p[4], d: p[5], a: p[6], money: p[7], ping: p[8], host: p[9] }])); for (const [id, q] of this.E) if (!this.ros.has(id)) { this.rm(q); this.E.delete(id); } if (old !== this.team()) VM.w = -1; if (e[2] !== this.ph && e[2] === PH_LOBBY) this.ph = PH_LOBBY; UI.roster(); }
+    else if (k === 'in') { const o = this.inv, np = e[1], ns = e[2]; this.inv = { pri: np, sec: ns, nd: e[3], ar: e[4], money: e[5] }; if (np && np !== o.pri) { this.fill(np); this.equip(np); } if (ns !== o.sec) { this.fill(ns); if (!np) this.equip(ns); } if (this.nsel >= 0 && !e[3][this.nsel]) this.nsel = -1; if (!this.has(this.w)) this.equip(np || ns); UI.buy(); }
+    else if (k === 'sp') { const m = this.me; Object.assign(m, { x: e[1], y: e[2], z: e[3], yaw: e[4], pitch: 0, vx: 0, vy: 0, vz: 0, ground: true, step: 0 }); this.sp = e[5]; this.alive = true; this.hp = 100; this.rl = 0; this.rc = { p: 0, y: 0, s: 0 }; this.blind = 0; this.am = {}; this.nsel = -1; this.equip(this.inv.pri || this.inv.sec); if (this.o.mode !== 'serbest') UI.wantBuy = true; UI.death(null); }
+    else if (k === 'ph') this.phase(e);
+    else if (k === 'f') { const p = this.E.get(e[1]); if (p) this.remoteShot(p, e[2], e[3], e[4], e[5]); }
+    else if (k === 'hm') { UI.hit(e[1], e[3]); SND.play(e[3] ? 'ele' : e[1] === 2 ? 'kafa' : 'isabet'); const q = [...this.E.values()].sort((a, b) => Math.hypot(a.x - e[4], a.z - e[6]) - Math.hypot(b.x - e[4], b.z - e[6]))[0]; if (q) W3.hit(q.x, q.y + (e[1] === 2 ? 1.6 : e[1] ? 1.2 : .5), q.z, this.team() ^ 1); }
+    else if (k === 'd') { SND.play('vur', clamp(e[1] / 40, .3, 1)); this.shake = Math.min(1, this.shake + e[1] / 60); if (e[2] || e[3]) this.hurt.push([e[2], e[3], this.now()]); UI.hurt(e[1]); }
+    else if (k === 'k') { UI.feed(e, nm); const q = this.E.get(e[2]); if (q) { if (q.ch) W3.gone(q.ch); SND.at('gitti', q.x, q.y + 1, q.z); q.alive = false; } if (e[2] === this.id) { this.alive = false; this.ads = 0; IN.fire = false; this.spec = 0; this.dieT = this.now(); SND.play('gitti'); UI.death(e[1] && e[1] !== this.id ? nm(e[1]) : null, e[3], true); } }
+    else if (k === 'g') { W3.nade(e[2], e[3], e[4], e[5], e[6], e[7], e[8]); SND.at('at', e[3], e[4], e[5]); }
+    else if (k === 'bm') { W3.boom(e[1], e[2], e[3], e[4], e[5]); if (e[1] !== 0 || e[5] > 12) SND.at(['sis', 'simsek', 'bora'][e[1]], e[2], e[3], e[4], 1.3); this.boomed(e); }
+    else if (k === 'pu' && this.alive) { this.me.vx += e[1]; this.me.vy += e[2]; this.me.vz += e[3]; this.me.ground = false; }
+    else if (k === 'c') UI.chat(e[1] ? this.ros.get(e[1]) : null, String(e[2]));
+    else if (k === 'q') { UI.chat(this.ros.get(e[1]), CALLS[e[2]], true); const q = this.E.get(e[1]); if (q) q.call = this.now(); }
+    else if (k === 'fx') { const q = this.E.get(e[1]); if (q && ['sarj', 'savur'].includes(e[2])) SND.at(e[2], q.x, q.y + 1, q.z); }
+  }
+  phase(e) {
+    const [, p, a, b, c] = e, silent = c === -1, me = this.team(); this.ph = p; W3.alarm = p === PH_TX;
+    if (p === PH_LOBBY) { this.alive = false; UI.lobby(); return; }
+    UI.inGame();
+    if (p === PH_BUY) { W3.clearFx(); if (!silent) { SND.play('basla', .7); setTimeout(() => UI.banner(`${b}. tur`, TEAMS[this.team()].d, TEAMS[this.team()].c), 60); } }
+    else if (p === PH_LIVE) { if (silent) return; if (a === 'serbest') UI.banner('Serbest çatışma', `${FREE_GOAL} puana ilk ulaşan ekip kazanır`, TEAMS[me].c); else { SND.play('al', .8); UI.closeBuy(); } }
+    else if (p === PH_TX) { if (!silent) { UI.banner(`Verici kuruldu: ${SITES[a]?.n}`, me ? `${TIME.tx} saniye içinde yayını kes` : `${TIME.tx} saniye boyunca koru`, '#ffd97a'); SND.play('kur'); } }
+    else if (p === PH_END) { if (silent) return; UI.banner(TEAMS[a].n + ' turu aldı', b, TEAMS[a].c); SND.play(a === me ? 'zafer' : 'kayip', .7); }
+    else if (p === PH_OVER) { UI.over(a); SND.play(a === me ? 'zafer' : 'kayip'); document.exitPointerLock?.(); }
+  }
+  boomed(e) {
+    const [, n, x, y, z] = e, c = W3.cam.position, d = Math.hypot(x - c.x, y - c.y, z - c.z);
+    if (n === 2 && d < 14) this.shake = Math.min(1.4, this.shake + (14 - d) / 10);
+    if (n === 1 && this.alive && d < 28 && clearLine(x, y + .25, z, c.x, c.y, c.z)) { const a = Math.abs(wrapA(Math.atan2(-(x - c.x), -(z - c.z)) - this.me.yaw)), k = clamp(1.25 - a / 2.1, .12, 1) * clamp(1.3 - d / 30, .3, 1); this.blind = Math.max(this.blind, 3 * k); if (k > .4) SND.play('cin', k); }
+  }
+  remoteShot(p, w, x, y, z) {
+    if (w === 0) { SND.at('savur', p.x, p.y + 1, p.z); return; } const h = p.y + (p.fl & 1 ? .95 : 1.42), sx = p.x - Math.sin(p.yaw) * .7 + Math.cos(p.yaw) * .14, sz = p.z - Math.cos(p.yaw) * .7 - Math.sin(p.yaw) * .14; if (p.ch) p.ch.kick = .1;
+    W3.tracer(sx, h, sz, x, y, z); W3.flash(sx, h, sz, .45); SND.at('w' + w, sx, h, sz); const dx = x - sx, dy = y - h, dz = z - sz, l = Math.hypot(dx, dy, dz) || 1, r = rayWorld(sx, h, sz, dx / l, dy / l, dz / l, l + .4); if (r.b) W3.impact(sx + dx / l * r.d, h + dy / l * r.d, sz + dz / l * r.d, r.nx, r.ny, r.nz, r.b.k); p.shotT = this.now();
+  }
+  rm(q) { if (q.ch) { W3.s.remove(q.ch.root); q.ch = null; } }
+  dispose() { clearInterval(this.hb); for (const q of this.E.values()) this.rm(q); this.E.clear(); W3.clearFx(); W3.tx.visible = false; W3.alarm = false; }
+
+  // ── silah ──
+  has(w) { return w === 0 || w === this.inv.pri || w === this.inv.sec; }
+  fill(w) { this.am[w] = { m: WEAPONS[w].mag, r: WEAPONS[w].res }; }
+  ammo() { if (!this.am[this.w]) this.fill(this.w); return this.am[this.w]; }
+  equip(w) { this.nsel = -1; if (!this.has(w)) return; if (w !== this.w) { this.last = this.w; SND.play('degis'); } this.w = w; this.rl = 0; this.next = this.now() + 260; IN.ads = false; this.brst = 0; }
+  slot(n) { if (n === 1 && this.inv.pri) this.equip(this.inv.pri); else if (n === 2) this.equip(this.inv.sec); else if (n === 3) this.equip(0); else if (n >= 4) this.nade(n - 4); }
+  nade(n) { if (n === undefined) { n = this.nsel; for (let i = 0; i < 3; i++) { n = (n + 1) % 3; if (this.inv.nd[n]) break; } } if (this.inv.nd[n] > 0) { this.nsel = n; this.rl = 0; IN.ads = false; SND.play('degis'); } }
+  cycle(d) { const a = [this.inv.pri, this.inv.sec, 0].filter((w, i) => w || i === 2), i = a.indexOf(this.w); this.equip(a[(i + d + a.length) % a.length]); }
+  reload() { const W = WEAPONS[this.w], a = this.ammo(); if (this.rl > 0 || !W.mag || a.m >= W.mag || a.r <= 0 || this.nsel >= 0 || !this.alive) return; this.rl = W.rl; this.rlT = W.rl; IN.ads = false; SND.play('sarj'); this.send(['fx', 'sarj']); }
+  canAct() { return this.alive && !UI.blocking() && this.ph !== PH_BUY && this.ph !== PH_OVER; }
+  eyePos() { const m = this.me; return [m.x, m.y + this.eye - m.step, m.z]; }
+  throwN() { const n = this.nsel, m = this.me, [x, y, z] = this.eyePos(), p = m.pitch + .12, v = 16.5, vx = -Math.sin(m.yaw) * Math.cos(p) * v + m.vx * .6, vy = Math.sin(p) * v + 1.6, vz = -Math.cos(m.yaw) * Math.cos(p) * v + m.vz * .6, r = rayWorld(x, y, z, -Math.sin(m.yaw), 0, -Math.cos(m.yaw), .55), o = Math.max(0, r.d - .12); const a = [x - Math.sin(m.yaw) * o, y - .05, z - Math.cos(m.yaw) * o]; this.inv.nd[n]--; this.send(['g', n, ...a.map(r2), r2(vx), r2(vy), r2(vz)]); W3.nade(n, ...a, vx, vy, vz); SND.play('at'); this.nsel = this.inv.nd[n] > 0 ? n : -1; this.next = this.now() + 550; VM.eq = 0; }
+  fire() {
+    const n = this.now(), W = WEAPONS[this.w], m = this.me; if (n < this.next || this.rl > 0) return; if (this.nsel >= 0) { this.throwN(); IN.fire = false; return; }
+    const a = this.ammo(); if (this.w && a.m <= 0) { SND.play('bos'); this.next = n + 260; IN.fire = false; this.reload(); return; }
+    this.next = Math.max(this.next + 60000 / W.rpm, n - 8 + 60000 / W.rpm); if (!W.auto) IN.fire = false; if (this.w) a.m--;
+    const [ox, oy, oz] = this.eyePos(), hits = new Map(), sp = this.spread(), T = this.team(); let ex = 0, ey = 0, ez = 0, world = null, hitP = null; const mel = this.w === 0;
+    for (let i = 0; i < (W.pel || 1); i++) {
+      const t = rnd(TAU), r = Math.sqrt(Math.random()) * sp, yw = m.yaw + this.rc.y + Math.cos(t) * r, pt = clamp(m.pitch + this.rc.p + Math.sin(t) * r, -1.55, 1.55), dx = -Math.sin(yw) * Math.cos(pt), dy = Math.sin(pt), dz = -Math.cos(yw) * Math.cos(pt), R = rayWorld(ox, oy, oz, dx, dy, dz, mel ? W.range : 150);
+      let d = R.d, h = null; const wb = R.b, nx = R.nx, ny = R.ny, nz = R.nz; for (const q of this.E.values()) if (q.alive && this.ros.get(q.id)?.team !== T) { const k = rayPlayer(ox, oy, oz, dx, dy, dz, q, d); if (k) { d = k.d; h = [q.id, k.zone]; } }
+      ex = ox + dx * d; ey = oy + dy * d; ez = oz + dz * d; if (h) { const k = h.join(); hits.set(k, (hits.get(k) || 0) + 1); hitP = q => q; W3.hit(ex, ey, ez, T ^ 1, 3); } else if (wb && !mel) { W3.impact(ex, ey, ez, nx, ny, nz, wb.k); world = wb; }
+      if (!mel) { const c = Math.cos(m.yaw), s = Math.sin(m.yaw), o = this.ads > .6 ? 0 : .13; W3.tracer(ox - s * .8 + c * o, oy - .1, oz - c * .8 - s * o, ex, ey, ez); }
+    }
+    this.send(['f', this.w, r2(ex), r2(ey), r2(ez), [...hits].map(([k, c]) => [...k.split(',').map(Number), c])]);
+    if (mel) { SND.play(hits.size ? 'kanca' : 'savur'); } else { SND.play('w' + this.w, .85); const s = this.rc.s = Math.min(1, this.rc.s + .13), k = W.kick * (this.ads > .5 ? .72 : 1) * (this.me.cr ? .8 : 1); this.rc.p += k * (.75 + rnd(.35)); this.rc.y += k * (rnd(-.5, .5) + Math.sin(this.rc.s * 9 + a.m * .6) * .45) * s; this.rc.t = n; }
+    VM.shot(W.kick); if (W.rpm < 60) { IN.ads = false; }
+    if (this.w && a.m <= 0 && a.r > 0) setTimeout(() => this.reload(), 220);
+  }
+  spread() { const W = WEAPONS[this.w], m = this.me, v = Math.hypot(m.vx, m.vz), z = W.zsp !== undefined && this.ads > .85 ? W.zsp : W.sp * (1 - this.ads * .45); return (z + W.mv * Math.max(0, v - .7) / SPEED * (1 - this.ads * .25)) * (m.cr && m.ground ? .72 : 1) + (m.ground ? 0 : .06) + (W.auto ? this.rc.s * W.sp * 1.1 : 0); }
+
+  // ── kare ──
+  frame(dt) {
+    const m = this.me, n = this.now(), W = WEAPONS[this.w], act = this.canAct(), free = !UI.blocking();
+    // bakış
+    const zoom = lerp(1, W.z, this.ads), sens = .0021 * CFG.sens / zoom; let ts = .0052 * CFG.tsens / zoom; if (TOUCH && this.aimOn) ts *= .6;
+    if (this.alive && free) { m.yaw = wrapA(m.yaw - IN.mx * sens - IN.dx * ts); m.pitch = clamp(m.pitch - IN.my * sens - IN.dy * ts, -1.52, 1.52); }
+    const lx = IN.mx + IN.dx * 2.4, ly = IN.my + IN.dy * 2.4; IN.mx = IN.my = IN.dx = IN.dy = 0;
+    if (this.alive) {
+      const K = IN.k; let f = 0, s = 0, walk = false, jump = false, duck = false;
+      if (free) { f = (K.KeyW || K.ArrowUp ? 1 : 0) - (K.KeyS || K.ArrowDown ? 1 : 0); s = (K.KeyD || K.ArrowRight ? 1 : 0) - (K.KeyA || K.ArrowLeft ? 1 : 0); const l = Math.hypot(f, s); if (l > 1) { f /= l; s /= l; } if (IN.jx || IN.jy) { f = -IN.jy; s = IN.jx; } walk = K.ShiftLeft || K.ShiftRight; jump = K.Space || IN.jump; duck = K.KeyC || IN.duck; }
+      const lockd = this.ph === PH_BUY || this.ph === PH_OVER; if (lockd) f = s = 0; if (lockd) jump = false;
+      this.using = free && (K.KeyE || IN.use) && act; if (this.using) f = s = 0;
+      const want = duck || this.using; if (want) m.cr = true; else if (m.cr && !hitBox(m.x, m.y + .02, m.z, PR, PH)) m.cr = false;
+      const sp = SPEED * (this.nsel >= 0 ? 1.04 : W.w) * (m.cr ? .43 : walk ? .5 : 1) * (1 - this.ads * .32), sn = Math.sin(m.yaw), cs = Math.cos(m.yaw), wx = (-sn * f + cs * s) * sp, wz = (-cs * f - sn * s) * sp;
+      const N = Math.ceil(dt / .0167), h = dt / N; for (let i = 0; i < N; i++) { if (jump && m.ground && !m.cr) { m.vy = JUMP; m.ground = false; IN.jump = false; SND.play('zip'); } const was = m.ground; steer(m, wx, wz, h); moveBody(m, h, m.cr ? PHC : PH); if (!was && m.ground && m.land > 5) { SND.play('in', clamp(m.land / 12, .2, .8)); this.dip = Math.min(.16, m.land * .013); } }
+      m.step *= Math.exp(-dt * 14); this.dip = (this.dip || 0) * Math.exp(-dt * 9); this.eye += ((m.cr ? EYEC : EYE) - this.eye) * (1 - Math.exp(-dt * 13)); const v = Math.hypot(m.vx, m.vz); if (m.ground && v > 3) { this.stepD += v * dt; if (this.stepD > 2.15) { this.stepD = 0; SND.play('adim', .4, rnd(-.2, .2)); } }
+      // silah
+      if (this.rl > 0 && (this.rl -= dt) <= 0) { const a = this.ammo(), t = Math.min(W.mag - a.m, a.r); a.m += t; a.r -= t; SND.play('sarj2'); }
+      if (free && (K.KeyR || IN.rel)) { IN.rel = false; this.reload(); } const wa = IN.ads && this.rl <= 0 && this.nsel < 0 && this.w && free && n > this.next - (W.rpm < 60 ? 900 : 1e9); this.ads = clamp(this.ads + (wa ? dt : -dt) * (W.z > 2 ? 5 : 7.5), 0, 1);
+      if (n - (this.rc.t || 0) > 90) { const k = Math.exp(-dt * 9); this.rc.p *= k; this.rc.y *= k; this.rc.s *= Math.exp(-dt * 5); } if ((IN.fire || IN.tap) && act && !this.using) this.fire(); IN.tap = false;
+    } else { this.ads = 0; this.using = false; }
+    this.blind = Math.max(0, this.blind - dt); this.shake *= Math.exp(-dt * 6);
+    this.ents(dt, n); this.camera(dt, n);
+    // durum gönder
+    if ((this.sendT -= dt) <= 0) { this.sendT = this.link?.kind === 'claude' ? .055 : .04; if (this.off !== null && !HOST) this.ping = lerp(this.ping, clamp((this.lastSnap ? n - this.lastSnap : 0), 0, 999), .02); if (this.alive) { const fl = (m.cr ? 1 : 0) | (IN.k.ShiftLeft ? 2 : 0) | (m.ground ? 0 : 4) | (this.using ? 8 : 0) | (this.ads > .5 ? 16 : 0) | (this.rl > 0 ? 32 : 0), st = [r2(m.x), r2(m.y), r2(m.z), r3(m.yaw + this.rc.y), r3(m.pitch + this.rc.p), fl, this.w, Math.round(this.ping), this.sp]; if (HOST) { const p = HOST.P.get(this.id); if (p) HOST.state(p, st); } else this.link?.sendState(st); } else if (!HOST) this.link?.sendState([0, 0, 0, 0, 0, 0, 1, Math.round(this.ping), -1]); }
+    const mv = Math.hypot(m.vx, m.vz), sniper = W.z > 2 && this.ads > .85; VM.set(this.nsel >= 0 ? 0 : this.w, this.team()); VM.update(dt, { dx: lx, dy: ly, sp: m.ground ? mv : 0, ads: this.ads, rl: this.rl > 0 ? 1 - this.rl / this.rlT : 0, air: m.ground ? 0 : 1, hide: !this.alive || sniper || this.nsel >= 0 || this.using });
+    UI.hud(this, dt, sniper);
+  }
+  ents(dt, n) {
+    const rt = this.off === null ? 0 : n - this.off - this.delay, tm = this.team();
+    for (const e of this.E.values()) {
+      const r = this.ros.get(e.id); if (!r) continue; if (!e.ch || e.ch.team !== r.team) { this.rm(e); e.ch = W3.character(r.team); } e.ch.root.visible = !!e.alive && !(this.specE === e.id && this.fp); if (!e.alive || !e.buf.length) continue;
+      const B = e.buf; let i = B.length - 1; while (i > 0 && B[i][0] > rt) i--; const a = B[i], b = B[Math.min(i + 1, B.length - 1)], k = b === a ? 0 : clamp((rt - a[0]) / (b[0] - a[0]), 0, 1), ox = e.x, oz = e.z;
+      e.x = lerp(a[1], b[1], k); e.y = lerp(a[2], b[2], k); e.z = lerp(a[3], b[3], k); e.yaw = a[4] + wrapA(b[4] - a[4]) * k; e.pitch = lerp(a[5], b[5], k); e.fl = b[6]; e.w = b[7]; const q = 1 - Math.exp(-dt * 10); e.vx = lerp(e.vx || 0, (e.x - ox) / dt, q); e.vz = lerp(e.vz || 0, (e.z - oz) / dt, q);
+      const v = Math.hypot(e.vx, e.vz); if (v > 3.2 && v < 12 && !(e.fl & 7)) { e.sd += v * dt; if (e.sd > 2.2) { e.sd = 0; SND.at('adim', e.x, e.y, e.z, 1.1); } } W3.pose(e.ch, e, dt);
+    }
+    const g = this.g, T = W3.tx, on = g[4] === 2 || g[4] === 3 || g[4] === 4; T.visible = on; if (on) { T.position.set(g[6], g[7], g[8]); T.rotation.y = g[6] * 3; const left = g[1], rate = g[4] === 3 ? clamp(left / TIME.tx, .12, 1) : 9; this.bp = (this.bp || 0) - dt; W3.txL.visible = g[4] === 3 ? this.bp > rate * .5 : g[4] !== 4; if (this.bp < 0 && g[4] === 3 && this.ph === PH_TX) { this.bp = rate; SND.at('bip', g[6], g[7] + 1, g[8], 2.2); } }
+    // radar için görülen rakipler
+    if ((this.rt -= dt) < 0) { this.rt = .22; this.seenE.clear(); const eyes = [...this.E.values()].filter(e => e.alive && this.ros.get(e.id)?.team === tm).map(e => [e.x, e.y + 1.5, e.z, e.yaw]); if (this.alive) eyes.push([this.me.x, this.me.y + 1.5, this.me.z, this.me.yaw]); for (const e of this.E.values()) if (e.alive && this.ros.get(e.id)?.team !== tm) for (const v of eyes) if (Math.abs(wrapA(Math.atan2(-(e.x - v[0]), -(e.z - v[2])) - v[3])) < .95 && clearLine(v[0], v[1], v[2], e.x, e.y + 1.4, e.z)) { this.seenE.add(e.id); break; } }
+  }
+  camera(dt, n) {
+    const c = W3.cam, m = this.me; let fov = CFG.fov; this.fp = false; this.specE = 0;
+    if (this.alive) { const [x, y, z] = this.eyePos(), v = Math.hypot(m.vx, m.vz); this.bob = (this.bob || 0) + dt * v * 1.9; const b = m.ground ? clamp(v / 5, 0, 1) * .022 * (1 - this.ads * .8) : 0, s = this.shake * .02; c.position.set(x, y - (this.dip || 0) - Math.abs(Math.sin(this.bob)) * b, z); c.rotation.set(m.pitch + this.rc.p + rnd(-s, s), m.yaw + this.rc.y + rnd(-s, s), rnd(-s, s) * .6, 'YXZ'); fov /= lerp(1, WEAPONS[this.w].z, this.ads); this.cy = m.yaw; }
+    else {
+      const T = [...this.E.values()].filter(e => e.alive && this.ros.get(e.id)?.team === this.team()); if (T.length && n - (this.dieT || 0) > 1600) { const e = T[((this.spec % T.length) + T.length) % T.length]; this.specE = e.id; const d = 3, px = e.x + Math.sin(e.yaw) * d, py = e.y + 2.2, pz = e.z + Math.cos(e.yaw) * d, ex = e.x, ey = e.y + 1.65, ez = e.z, L = Math.hypot(px - ex, py - ey, pz - ez), r = rayWorld(ex, ey, ez, (px - ex) / L, (py - ey) / L, (pz - ez) / L, L), k = Math.max(.4, r.d - .25) / L, t = 1 - Math.exp(-dt * 9); if (!this.sc || this.sc !== e.id) { this.sc = e.id; c.position.set(ex + (px - ex) * k, ey + (py - ey) * k, ez + (pz - ez) * k); } c.position.x = lerp(c.position.x, ex + (px - ex) * k, t); c.position.y = lerp(c.position.y, ey + (py - ey) * k, t); c.position.z = lerp(c.position.z, ez + (pz - ez) * k, t); c.lookAt(e.x - Math.sin(e.yaw) * 4, e.y + 1.5 + e.pitch * 3, e.z - Math.cos(e.yaw) * 4); }
+      else if (n - (this.dieT || 0) > 1600 || !this.dieT) flyCam(n); else c.position.y += dt * .5;
+    }
+    if (Math.abs(c.fov - fov) > .01) { c.fov = fov; c.updateProjectionMatrix(); } const L = SND.L; L.x = c.position.x; L.y = c.position.y; L.z = c.position.z; L.yaw = this.alive ? m.yaw : Math.atan2(-c.matrixWorld.elements[8] * -1, c.matrixWorld.elements[10]);
+  }
+}
+/** Menü ve izleme için ada etrafında yavaş uçuş */
+function flyCam(n) { const t = n / 1000 * .045 + 2.3, c = W3.cam; c.position.set(Math.sin(t) * 47, 17 + Math.sin(t * 1.7) * 3, Math.cos(t) * 42); c.lookAt(Math.sin(t * .6) * 5, 2, -2); }
+
+// ───────────────────────── girdi ─────────────────────────
+function playing() { return GAME && GAME.ph !== PH_LOBBY && !UI.blocking(); }
+function lock() {
+  if (TOUCH || IN.noLock || document.pointerLockElement) return; const el = $('gl'); try { const p = el.requestPointerLock({ unadjustedMovement: true }); p?.catch?.(e => { if (e.name === 'NotSupportedError') { const q = el.requestPointerLock(); q?.catch?.(() => 0); } else if (e.name === 'SecurityError') IN.noLock = true; }); } catch { IN.noLock = true; }
+}
+function bindInput() {
+  const gl = $('gl');
+  addEventListener('keydown', e => {
+    if (e.target.matches?.('input,select,textarea')) { if (e.code === 'Escape') { e.target.blur(); UI.chatClose(); } return; } if (!GAME || GAME.ph === PH_LOBBY) return;
+    if (['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'Slash', 'Quote'].includes(e.code) || (e.ctrlKey && e.code !== 'KeyR')) e.preventDefault(); if (e.repeat) return; if (e.code === 'Tab') return UI.board(true); if (e.code === 'Escape') { if (UI.isBuy()) UI.closeBuy(true); else if (IN.noLock || !document.pointerLockElement) UI.pause(!UI.isPause()); return; } if (UI.isPause()) return;
+    if (e.code === 'KeyB') return UI.isBuy() ? UI.closeBuy(true) : UI.openBuy(); if (UI.isBuy()) { UI.buyKey(e.code); return; } if (e.code === 'Enter' || e.code === 'KeyT') { e.preventDefault(); return UI.chatOpen(); } if (UI.calls) { const d = /^(Digit|Numpad)([1-6])$/.exec(e.code); if (d) { GAME.send(['q', d[2] - 1]); return UI.callMenu(false); } }
+    if (e.code === 'KeyZ') return UI.callMenu(!UI.calls); IN.k[e.code] = true; const d = /^Digit([1-6])$/.exec(e.code); if (d && GAME.alive) GAME.slot(+d[1]); if (e.code === 'KeyQ' && GAME.last !== undefined) GAME.equip(GAME.last); if (e.code === 'KeyG') GAME.nade();
+  });
+  addEventListener('keyup', e => { IN.k[e.code] = false; if (e.code === 'Tab') UI.board(false); }); addEventListener('blur', () => { IN.k = {}; IN.fire = false; IN.jx = IN.jy = 0; });
+  document.addEventListener('pointerlockchange', () => { IN.locked = document.pointerLockElement === gl; if (!IN.locked) { IN.fire = false; IN.k = {}; if (GAME && GAME.ph !== PH_LOBBY && GAME.ph !== PH_OVER && !UI.blocking() && !UI.chatting()) UI.pause(true); } });
+  document.addEventListener('pointerlockerror', () => { IN.lerr = (IN.lerr || 0) + 1; if (IN.lerr > 3) IN.noLock = true; });
+  if (!TOUCH) {
+    addEventListener('mousemove', e => { if ((IN.locked || (IN.noLock && playing())) && Math.abs(e.movementX) < 600) { IN.mx += e.movementX; IN.my += e.movementY; } });
+    gl.addEventListener('mousedown', e => { SND.init(); if (!playing()) return; if (!IN.locked && !IN.noLock) { lock(); return; } if (!GAME.alive) { GAME.spec += e.button === 2 ? -1 : 1; return; } if (e.button === 0) IN.fire = IN.tap = true; if (e.button === 2) IN.ads = GAME.nsel < 0; });
+    addEventListener('mouseup', e => { if (e.button === 0) IN.fire = false; if (e.button === 2) IN.ads = false; }); addEventListener('wheel', e => { if (playing() && GAME.alive && Math.abs(e.deltaY) > 3) GAME.cycle(e.deltaY > 0 ? 1 : -1); }, { passive: true });
+  }
+  addEventListener('contextmenu', e => { if (GAME && GAME.ph !== PH_LOBBY) e.preventDefault(); });
+  // dokunmatik: sol yarı yürür, sağ yarı bakar
+  const st = {}; const joy = $('joy'), nub = $('nub');
+  const td = e => { SND.init(); if (!playing()) return; e.preventDefault(); for (const t of e.changedTouches) { if (!GAME.alive) { GAME.spec++; continue; } if (t.clientX < innerWidth * .42 && !Object.values(st).some(s => s.j)) { st[t.identifier] = { j: 1, x: t.clientX, y: t.clientY }; joy.style.cssText = `display:block;left:${t.clientX}px;top:${t.clientY}px`; nub.style.transform = ''; } else st[t.identifier] = { x: t.clientX, y: t.clientY }; } };
+  const tm = e => { for (const t of e.changedTouches) { const s = st[t.identifier]; if (!s || s.n) continue; e.preventDefault(); if (s.j) { let x = (t.clientX - s.x) / 46, y = (t.clientY - s.y) / 46; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } nub.style.transform = `translate(${x * 34}px,${y * 34}px)`; IN.jx = Math.abs(x) < .12 ? 0 : x; IN.jy = Math.abs(y) < .12 ? 0 : y; } else { IN.dx += t.clientX - s.x; IN.dy += t.clientY - s.y; s.x = t.clientX; s.y = t.clientY; } } };
+  const tu = e => { for (const t of e.changedTouches) { const s = st[t.identifier]; if (!s) continue; delete st[t.identifier]; if (s.j) { IN.jx = IN.jy = 0; joy.style.display = 'none'; } if (s.up) s.up(); } };
+  gl.addEventListener('touchstart', td, { passive: false }); addEventListener('touchmove', tm, { passive: false }); addEventListener('touchend', tu); addEventListener('touchcancel', tu);
+  // düğmeler; ateş ve dürbün basılıyken sürükleyerek bakılabilir
+  const B = { bFire: [() => { IN.fire = IN.tap = true; }, () => { IN.fire = false; }, 1], bFire2: [() => { IN.fire = IN.tap = true; }, () => { IN.fire = false; }, 1], bAds: [() => { IN.ads = !IN.ads && GAME.nsel < 0; }, 0, 1], bJump: [() => { IN.jump = true; }, () => { IN.jump = false; }, 1], bDuck: [() => { IN.duck = !IN.duck; $('bDuck').classList.toggle('on', IN.duck); }], bRel: [() => { IN.rel = true; }], bSwap: [() => GAME.nsel >= 0 ? GAME.equip(GAME.w) : GAME.cycle(1)], bNade: [() => GAME.nade()], bUse: [() => { IN.use = true; }, () => { IN.use = false; }] };
+  for (const id in B) { const [dn, up, drag] = B[id], el = $(id); el.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); if (!GAME?.alive || UI.blocking()) return; el.classList.add('dn'); dn(); for (const t of e.changedTouches) st[t.identifier] = { x: t.clientX, y: t.clientY, up: () => { el.classList.remove('dn'); up && up(); } }; if (!drag) for (const t of e.changedTouches) st[t.identifier].n = 1; }, { passive: false }); }
+}
+
+// ───────────────────────── arayüz: menü, lobi, oyun içi göstergeler ─────────────────────────
+const show = (id, on) => $(id).classList.toggle('hide', !on);
+const txt = (id, s) => { const e = $(id); s = String(s); if (e._t !== s) { e._t = s; e.textContent = s; } };
+const mmss = t => { t = Math.max(0, Math.ceil(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+const tagPool = []; let tagN = 0;
+const _pv = new V3();
+function tag(x, y, z, text, cls, edge) {
+  _pv.set(x, y, z).project(W3.cam); let sx = (_pv.x * .5 + .5) * innerWidth, sy = (-_pv.y * .5 + .5) * innerHeight; const behind = _pv.z > 1;
+  if (edge) { if (behind) { sx = innerWidth - sx; sy = innerHeight; } sx = clamp(sx, 34, innerWidth - 34); sy = clamp(sy, 92, innerHeight - 130); } else if (behind || sx < -50 || sx > innerWidth + 50) return;
+  let e = tagPool[tagN++]; if (!e) { e = document.createElement('div'); $('tags').append(e); tagPool.push(e); } if (e._t !== text) e.textContent = e._t = text; if (e._c !== cls) e.className = e._c = cls; e.style.display = 'block'; e.style.transform = `translate(-50%,-50%) translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px)`;
+}
+
+const UI = {
+  buyOn: false, pauseOn: false, overOn: false, setOn: false, chatOn: false, calls: false, code: '', busy: false,
+  isBuy() { return this.buyOn; }, isPause() { return this.pauseOn; }, chatting() { return this.chatOn; }, blocking() { return this.buyOn || this.pauseOn || this.overOn || this.setOn; },
+
+  screen(s) { for (const k of ['menu', 'lobby', 'game']) show(k, k === s); document.body.dataset.s = s; if (s !== 'game') { this.buyOn = this.pauseOn = this.overOn = false; for (const k of ['buy', 'pause', 'over', 'board']) show(k, false); } },
+  msg(t, err) { const e = $('msg'); e.textContent = t || ''; e.className = err ? 'err' : ''; },
+  name() { const v = cleanName($('name').value); CFG.name = v === 'Misafir' ? '' : v; saveCfg(); return v; },
+
+  // ── oturum ──
+  async open(kind, code) {
+    if (this.busy) return; this.busy = true; SND.init(); const name = this.name(); this.quit(true); this.msg(kind === 'host' ? 'Oda açılıyor…' : kind === 'join' ? 'Odaya bağlanılıyor…' : '');
+    for (const b of document.querySelectorAll('#menu button')) b.disabled = true; let link = null;
+    try {
+      if (kind !== 'solo') link = await newLink();
+      if (kind === 'join') {
+        await link.join(code); GAME = new Client(link); this.code = code;
+        await new Promise((ok, no) => { let n = 0; const hi = () => { if (GAME?.id) return; if (++n > 8) return no(new Error('Oda yanıt vermedi, tekrar dene.')); link.sendEvent('host', ['hi', name, VER]); this.hi = setTimeout(hi, 1500); }; this.joined = () => { clearTimeout(this.hi); ok(); }; this.fail = m => { clearTimeout(this.hi); no(new Error(m)); }; hi(); });
+      } else {
+        if (link) { this.code = makeCode(); await link.host(this.code); } else this.code = '';
+        HOST = new Host({ ...this.opt }, link, null); GAME = new Client(link); HOST.local = GAME; HOST.welcome(HOST.addPlayer(name, 'local'));
+      }
+      this.msg(''); if (GAME.ph === PH_LOBBY) this.lobby();
+    } catch (e) { link?.close(); this.quit(true); this.msg(e.message, true); }
+    this.joined = this.fail = null; this.busy = false; for (const b of document.querySelectorAll('#menu button')) b.disabled = false;
+  },
+  opt: { mode: 'gorev', win: 6, size: 5, fill: 1, diff: 1 },
+  quit(soft) { if (HOST) { HOST.link?.flush?.(); HOST.stop(); HOST = null; } else GAME?.link?.close(); GAME?.dispose(); GAME = null; this.death(null); document.exitPointerLock?.(); if (!soft) this.msg(''); this.screen('menu'); $('chatlog').textContent = ''; },
+  lost(m) { if (this.fail) return this.fail(m); if (!GAME) return; this.quit(); this.msg(m, true); },
+
+  // ── lobi ──
+  lobby() { this.screen('lobby'); document.exitPointerLock?.(); W3.clearFx(); W3.tx.visible = false; this.roster(); },
+  roster() {
+    if (!GAME) return; const G = GAME, me = G.ros.get(G.id), host = !!HOST;
+    if (G.ph === PH_LOBBY) {
+      const web = !inClaude(); $('codebox').classList.toggle('hide', !this.code); txt('code', this.code); txt('lobbyT', this.code ? 'Oda hazır' : 'Botlarla alıştırma'); show('copyL', web && !!this.code); txt('inv', web ? 'Linki ya da kodu arkadaşına gönder; açınca doğrudan odaya düşer.' : 'Arkadaşın bu sayfayı açıp kodu yazsın. Sayfayı önce onunla paylaşman gerekir.');
+      for (const t of [0, 1]) { const box = $('t' + t), L = [...G.ros.values()].filter(p => p.team === t); box.replaceChildren(...L.map(p => { const d = document.createElement('li'); d.textContent = p.name; if (p.id === G.id) d.className = 'me'; if (p.host) { const s = document.createElement('span'); s.textContent = 'oda sahibi'; d.append(s); } return d; })); if (G.o.fill && L.length < G.o.size) { const d = document.createElement('li'); d.className = 'bot'; d.textContent = `+ ${G.o.size - L.length} bot`; box.append(d); } $('go' + t).disabled = me?.team === t; }
+      for (const b of document.querySelectorAll('#opts button')) { const [k, v] = b.dataset.o.split(':'), cur = k === 'bot' ? (G.o.fill ? G.o.diff : -1) : G.o[k]; b.setAttribute('aria-pressed', String(cur) === v); b.disabled = !host; }
+      show('optWin', G.o.mode === 'gorev'); show('start', host); show('waitS', !host); return;
+    }
+    if (!$('board').classList.contains('hide') || this.overOn) this.boardDraw();
+  },
+  setOpt(k, v) { if (!HOST) return; if (k === 'bot') { HOST.o.fill = v >= 0 ? 1 : 0; if (v >= 0) HOST.o.diff = v; } else HOST.o[k] = k === 'mode' ? v : +v; this.opt = { ...HOST.o }; HOST.roster(); SND.play('ui'); },
+  startGame() { if (!HOST) return; if (!HOST.o.fill) { const n = [0, 1].map(t => HOST.team(t).length); if (!n[0] || !n[1]) { txt('lmsg', 'Botlar kapalıyken iki ekipte de en az bir oyuncu olmalı.'); return; } } txt('lmsg', ''); SND.init(); lock(); HOST.start(); },
+
+  inGame() { if (document.body.dataset.s !== 'game') { this.screen('game'); IN.k = {}; IN.duck = false; $('feed').textContent = ''; if (!TOUCH) lock(); } if (this.overOn) { this.overOn = false; show('over', false); } },
+
+  // ── HUD ──
+  hud(G, dt, sniper) {
+    const m = G.me, g = G.g, W = WEAPONS[G.w], tm = G.team(); tagN = 0; $('flash').style.opacity = clamp(G.blind / 1.3, 0, 1); show('scope', sniper);
+    const sp = G.spread(), gap = 3 + sp / (W3.cam.fov * PI / 180) * innerHeight, x = $('cross'); x.style.setProperty('--g', gap.toFixed(1) + 'px'); x.classList.toggle('hide', !G.alive || sniper || (W.z > 2 && G.ads > .6) || this.blocking()); show('dot', G.alive && W.z > 2 && W.z < 3 && G.ads > .6);
+    // etiketler
+    for (const e of G.E.values()) if (e.alive && G.ros.get(e.id)?.team === tm) { const d = Math.hypot(e.x - m.x, e.z - m.z); if (d < 45 || !G.alive) tag(e.x, e.y + (e.fl & 1 ? 1.65 : 2.15), e.z, (G.now() - (e.call || -9e9) < 2500 ? '! ' : '') + G.ros.get(e.id).name, 'nm t' + tm); }
+    if (G.o.mode === 'gorev') { if (g[4] === 3) tag(g[6], g[7] + 1.7, g[8], 'Verici', 'mk hot', true); else { for (const s of SITES) tag(s.x, s.y + 4.1, s.z, s.n, 'mk', true); if (g[4] === 2 && tm === 0) tag(g[6], g[7] + 1, g[8], 'Verici yerde', 'mk hot', true); } }
+    for (let i = tagN; i < tagPool.length; i++) tagPool[i].style.display = 'none';
+    // hasar yönü
+    const n = G.now(); G.hurt = G.hurt.filter(h => n - h[2] < 900); const hd = $('hurtd'); while (hd.children.length < G.hurt.length) hd.append(document.createElement('i')); [...hd.children].forEach((el, i) => { const h = G.hurt[i]; if (!h) { el.style.opacity = 0; return; } const a = -wrapA(Math.atan2(-(h[0] - m.x), -(h[1] - m.z)) - m.yaw); el.style.transform = `rotate(${a}rad)`; el.style.opacity = 1 - (n - h[2]) / 900; });
+    if ((this.ht = (this.ht || 0) - dt) > 0) return; this.ht = .08;
+    G.aimOn = false; if (TOUCH && G.alive) { const [ox, oy, oz] = G.eyePos(), cp = Math.cos(m.pitch), dx = -Math.sin(m.yaw) * cp, dy = Math.sin(m.pitch), dz = -Math.cos(m.yaw) * cp; for (const e of G.E.values()) if (e.alive && G.ros.get(e.id)?.team !== tm && rayPlayer(ox, oy, oz, dx, dy, dz, e, 60)) G.aimOn = true; }
+    const free = G.o.mode === 'serbest', cnt = t => [...G.E.values()].filter(e => e.alive && G.ros.get(e.id)?.team === t).length + (G.alive && tm === t ? 1 : 0);
+    txt('s0', g[2]); txt('s1', g[3]); txt('time', g[4] === 3 && G.ph === PH_TX ? 'YAYIN' : mmss(g[1])); $('time').classList.toggle('hot', G.ph === PH_TX || (G.ph === PH_LIVE && g[1] < 15)); txt('round', free ? `Hedef ${FREE_GOAL}` : G.ph === PH_BUY ? 'Hazırlık' : `${g[11]}. tur`); for (const t of [0, 1]) { const a = cnt(t), tot = [...G.ros.values()].filter(p => p.team === t).length, el = $('al' + t), key = a + '/' + tot; if (el._t !== key) { el._t = key; el.innerHTML = Array.from({ length: tot }, (_, i) => `<b class="${i < a ? 'on' : ''}"></b>`).join(''); } }
+    show('vit', G.alive); show('arm', G.alive); txt('hp', Math.max(0, G.hp)); $('hpbar').style.width = clamp(G.hp, 0, 100) + '%'; $('vit').classList.toggle('low', G.hp <= 30); show('arB', G.inv.ar > 0); txt('ar', G.inv.ar); txt('money', free ? '' : G.inv.money + ' ₺'); const a = G.nsel < 0 && W.mag ? G.ammo() : null; txt('am', a ? a.m : G.nsel >= 0 ? G.inv.nd[G.nsel] : '–'); txt('amr', a ? '/ ' + a.r : ''); txt('wn', G.nsel >= 0 ? NADES[G.nsel].n : W.n); $('arm').classList.toggle('low', !!a && a.m <= W.mag * .25); const nk = G.inv.nd.join() + G.nsel; if (this.nk !== nk) { this.nk = nk; $('nds').replaceChildren(...G.inv.nd.flatMap((c, i) => c ? [Object.assign(document.createElement('span'), { textContent: NADES[i].n + (c > 1 ? ' ×' + c : ''), className: G.nsel === i ? 'on' : '' })] : [])); }
+    // ipucu ve ilerleme
+    let hint = ''; const inS = SITES.some(s => m.x > s.x0 && m.x < s.x1 && m.z > s.z0 && m.z < s.z1 && m.y > s.y - .3), E = TOUCH ? 'Kullan düğmesini basılı tut' : 'E’yi basılı tut'; let useB = false;
+    if (G.alive) { if (!TOUCH && !IN.locked && !IN.noLock && !this.blocking()) hint = 'Oynamak için ekrana tıkla'; else if (G.ph === PH_BUY) hint = TOUCH ? 'Tur başlamadan alışverişini yap' : 'B: satın al'; else if (g[4] === 1 && g[5] === G.id && G.ph === PH_LIVE) { hint = inS ? E + ': vericiyi kur' : 'Verici sende: Depo ya da Fener’e götür'; useB = inS; } else if (tm === 1 && g[4] === 3 && G.ph === PH_TX && Math.hypot(m.x - g[6], m.z - g[8]) < 1.9) { hint = E + ': yayını kes'; useB = true; } else if (a && !a.m && !a.r) hint = 'Mermi bitti, silah değiştir'; }
+    txt('hint', hint); show('hint', !!hint); show('bUse', useB || G.using); const pr = g[9] > 0 && (g[10] === G.id || (tm === 1) === (g[4] === 3)); show('prog', pr); if (pr) { $('progb').style.width = g[9] * 100 + '%'; txt('progt', g[4] === 3 ? 'Yayın kesiliyor' : 'Verici kuruluyor'); }
+    show('bBuy', TOUCH && G.alive && (G.ph === PH_BUY || (free && G.ph === PH_LIVE) || (G.ph === PH_LIVE && g[1] > TIME.live - 12))); $('bAds').classList.toggle('on', IN.ads); if (!G.alive && G.ph !== PH_LOBBY) { const q = G.ros.get(G.specE); txt('specn', q ? (TOUCH ? 'Dokun' : 'Tıkla') + ': oyuncu değiştir · İzlenen: ' + q.name : free ? 'Birazdan geri dönüyorsun' : G.dieT ? '' : 'Sonraki turda oyuna giriyorsun'); } else txt('specn', '');
+    if (G.ph === PH_BUY && this.buyOn) txt('buyt', mmss(g[1])); this.radar(G);
+  },
+  radar(G) {
+    const c = $('radar'), S = c.width, x = c.getContext('2d'), k = S / 46, m = G.alive ? G.me : G.E.get(G.specE) || { x: 0, z: 0, yaw: 0 }, tm = G.team();
+    if (!this.mapC) { const q = this.mapC = document.createElement('canvas'); q.width = COLS * 12; q.height = ROWS * 12; const y = q.getContext('2d'); for (let r = 0; r < ROWS; r++) for (let i = 0; i < COLS; i++) { const h = cell(i, r); if (h === '~') continue; y.fillStyle = h === '#' || h === 'T' ? '#4b3346' : h === 'a' ? '#b9977f' : '1kY>^'.includes(h) ? '#efd3ac' : '#dcbf9e'; y.fillRect(i * 12, r * 12, 12.5, 12.5); if ('ckC='.includes(h)) { y.fillStyle = '#9a6640'; h === '=' ? y.fillRect(i * 12, r * 12 + 4, 12, 4) : y.fillRect(i * 12 + 1, r * 12 + 1, 10, 10); } } y.strokeStyle = '#d85c43'; y.lineWidth = 2; for (const s of SITES) y.strokeRect((s.x0 - OX) * 6, (s.z0 - OZ) * 6, (s.x1 - s.x0) * 6, (s.z1 - s.z0) * 6); }
+    x.clearRect(0, 0, S, S); x.save(); x.beginPath(); x.arc(S / 2, S / 2, S / 2 - 1, 0, TAU); x.fillStyle = '#2e7f86'; x.fill(); x.clip(); x.translate(S / 2, S / 2); x.rotate(m.yaw); x.scale(k, k); x.translate(-m.x, -m.z); x.drawImage(this.mapC, OX, OZ, COLS * CS, ROWS * CS);
+    const lab = (X, Z, t, col) => { x.save(); x.translate(X, Z); x.rotate(-m.yaw); x.fillStyle = col; x.font = '800 5px "Barlow Condensed",Arial'; x.textAlign = 'center'; x.fillText(t, 0, 2); x.restore(); }; for (const s of SITES) lab(s.x, s.z, s.l, '#d85c43');
+    const dot = (e, col, r = 1.15) => { x.save(); x.translate(e.x, e.z); x.rotate(-e.yaw); x.fillStyle = col; x.strokeStyle = '#fff'; x.lineWidth = .35; x.beginPath(); x.moveTo(0, -r * 1.7); x.lineTo(r, r); x.lineTo(-r, r); x.closePath(); x.fill(); x.stroke(); x.restore(); };
+    for (const e of G.E.values()) if (e.alive) { const t = G.ros.get(e.id)?.team; if (t === tm) dot(e, TEAMS[tm].c); else if (G.seenE.has(e.id)) dot(e, '#2b1d28'); } if (G.g[4] === 3 || (G.g[4] === 2 && tm === 0)) { x.fillStyle = '#ffd97a'; x.strokeStyle = '#2b1d28'; x.lineWidth = .4; x.beginPath(); x.arc(G.g[6], G.g[8], 1.3, 0, TAU); x.fill(); x.stroke(); } if (G.alive) dot(G.me, '#fffaf0', 1.3); x.restore();
+  },
+  hit(z, kill) { const e = $('hm'); e.className = ''; void e.offsetWidth; e.className = kill ? 'go kill' : z === 2 ? 'go head' : 'go'; },
+  hurt(d) { const e = $('vig'); e.style.transition = 'none'; e.style.opacity = clamp(d / 45, .35, 1); void e.offsetWidth; e.style.transition = 'opacity .7s'; e.style.opacity = 0; },
+  feed([, a, b, w, hd], nm) { const d = document.createElement('div'), s = (id, t) => { const e = document.createElement('b'); e.textContent = t; e.style.color = GAME.ros.get(id)?.team ? '#7fe0d8' : '#ff9d84'; return e; }, i = document.createElement('i'); i.textContent = w === 9 ? 'Bora' : WEAPONS[w]?.n || ''; if (hd) i.className = 'hd'; if (a && a !== b) d.append(s(a, nm(a))); d.append(i, s(b, nm(b))); if (a === GAME.id || b === GAME.id) d.className = 'me'; $('feed').append(d); while ($('feed').children.length > 5) $('feed').firstChild.remove(); setTimeout(() => d.remove(), 6500); },
+  chat(p, t, call) { const d = document.createElement('div'); if (p) { const b = document.createElement('b'); b.textContent = p.name + (call ? ' (ekip)' : '') + ': '; b.style.color = p.team ? '#7fe0d8' : '#ff9d84'; d.append(b); } else d.className = 'sys'; d.append(t); const L = $('chatlog'); L.append(d); while (L.children.length > 7) L.firstChild.remove(); setTimeout(() => d.classList.add('old'), 9000); if (p) SND.play('sohbet', .7); if (GAME?.ph === PH_LOBBY) txt('lmsg', (p ? p.name + ': ' : '') + t); },
+  chatOpen() { this.chatOn = true; IN.k = {}; IN.fire = false; show('chatin', true); $('chatin').focus(); $('chatlog').classList.add('open'); },
+  chatClose() { this.chatOn = false; show('chatin', false); $('chatin').value = ''; $('chatlog').classList.remove('open'); $('gl').focus?.(); if (!TOUCH && GAME && !this.blocking()) lock(); },
+  callMenu(on) { this.calls = on; show('calls', on); if (on && !$('calls').children.length) CALLS.forEach((c, i) => { const b = document.createElement('button'); b.textContent = (TOUCH ? '' : i + 1 + '  ') + c; b.onclick = () => { GAME?.send(['q', i]); this.callMenu(false); }; $('calls').append(b); }); },
+  banner(a, b, c) { const e = $('ban'); $('banA').textContent = a; $('banB').textContent = b || ''; e.style.setProperty('--c', c); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); },
+  death(by, w, dead) { show('dead', !!dead); if (dead) { txt('deadT', by ? `${by} seni savurdu` : 'Rüzgâra karıştın'); txt('deadW', by ? (w === 9 ? 'Bora' : WEAPONS[w]?.n || '') : ''); clearTimeout(this.dt); this.dt = setTimeout(() => show('dead', false), 2600); } },
+
+  // ── satın alma ──
+  openBuy() { const G = GAME; if (!G?.alive) return; const free = G.o.mode === 'serbest'; if (!(G.ph === PH_BUY || (free && G.ph === PH_LIVE) || (G.ph === PH_LIVE && G.g[1] > TIME.live - 12))) { this.banner('Alışveriş kapandı', 'Sadece turun başında satın alabilirsin', '#ffd97a'); return; } this.buyOn = true; IN.fire = false; IN.k = {}; show('buy', true); this.buy(); document.exitPointerLock?.(); },
+  closeBuy(re) { if (!this.buyOn) return; this.buyOn = false; show('buy', false); if (!TOUCH) lock(); void re; },
+  items: [2, 3, 4, 5, 6, 7, 'v', 'n0', 'n1', 'n2'],
+  buy() {
+    if (!this.buyOn || !GAME) return; const G = GAME, I = G.inv, free = G.o.mode === 'serbest'; txt('buym', free ? 'Ücretsiz' : I.money + ' ₺'); if (free) txt('buyt', '');
+    $('buyg').replaceChildren(...this.items.map((it, i) => {
+      const W = typeof it === 'number' ? WEAPONS[it] : it === 'v' ? VEST : NADES[+it[1]], own = typeof it === 'number' ? I.pri === it || I.sec === it : it === 'v' ? I.ar >= 100 : I.nd[+it[1]] >= W.max, b = document.createElement('button'); b.className = typeof it === 'number' ? 'gun' : 'itm'; b.disabled = own || (!free && I.money < W.cost); if (own) b.classList.add('own'); b.onclick = () => this.tryBuy(it);
+      b.innerHTML = `${ICONS[it] ? `<img alt="" src="${ICONS[it]}">` : ''}<strong>${esc(W.n)}</strong><em>${own ? 'Sende' : free ? '' : W.cost + ' ₺'}</em><small>${esc(W.d)}</small>${TOUCH ? '' : `<kbd>${(i + 1) % 10}</kbd>`}`; return b;
+    }));
+  },
+  buyKey(code) { const d = /^(Digit|Numpad)(\d)$/.exec(code); if (d) this.tryBuy(this.items[(+d[2] + 9) % 10]); },
+  tryBuy(it) { const b = $('buyg').children[this.items.indexOf(it)]; if (!b || b.disabled) { SND.play('yok'); return; } SND.play('al'); GAME.send(['b', it]); if (GAME.o.mode === 'serbest' && typeof it === 'number') this.closeBuy(true); },
+
+  // ── tablo, duraklat, bitiş ──
+  board(on) { if (this.overOn) return; show('board', on); if (on) this.boardDraw(); },
+  boardDraw() { const G = GAME, h = t => { const L = [...G.ros.values()].filter(p => p.team === t).sort((a, b) => b.k - a.k || a.d - b.d); return `<table style="--c:${TEAMS[t].c}"><caption>${TEAMS[t].n}<span>${G.g[2 + t]}</span></caption><tr><th>Oyuncu</th><th>Eleme</th><th>Asist</th><th>Elenme</th><th>Gecikme</th></tr>${L.map(p => `<tr class="${p.id === G.id ? 'me' : ''} ${p.id === G.id ? G.alive ? '' : 'dead' : G.E.get(p.id)?.alive ? '' : 'dead'}"><td>${esc(p.name)}</td><td>${+p.k}</td><td>${+p.a}</td><td>${+p.d}</td><td>${p.bot ? 'bot' : p.host ? 'sahip' : (+p.ping) + ' ms'}</td></tr>`).join('')}</table>`; }; $(this.overOn ? 'overB' : 'boardB').innerHTML = h(0) + h(1); },
+  pause(on) { if (on && (!GAME || GAME.ph === PH_LOBBY || this.overOn)) return; this.pauseOn = on; show('pause', on); if (on) { document.exitPointerLock?.(); IN.k = {}; IN.fire = false; show('pLobby', !!HOST); txt('pCode', this.code ? 'Oda kodu: ' + this.code : ''); $('pTeam').disabled = GAME.alive && GAME.o.mode !== 'serbest'; } else if (!TOUCH) lock(); },
+  over(w) { this.overOn = true; this.closeBuy(); this.pauseOn = false; show('pause', false); show('board', false); show('over', true); txt('overT', w < 0 ? 'Berabere' : TEAMS[w].n + ' kazandı'); $('over').style.setProperty('--c', w < 0 ? '#ffd97a' : TEAMS[w].c); this.boardDraw(); },
+  settings(on) { this.setOn = on; show('set', on); if (on) { $('sSens').value = CFG.sens; $('sT').value = CFG.tsens; $('sVol').value = CFG.vol; $('sFov').value = CFG.fov; $('sQ').value = CFG.q; $('sMus').checked = !!CFG.mus; } },
+
+  init() {
+    const on = (id, f) => { $(id).onclick = () => { SND.init(); SND.play('ui'); f(); }; };
+    $('name').value = CFG.name; on('bHost', () => this.open('host')); on('bSolo', () => this.open('solo')); $('fjoin').onsubmit = e => { e.preventDefault(); const c = cleanCode($('jcode').value); if (c.length < 5) return this.msg('Oda kodu 5 karakter olmalı.', true); this.open('join', c); }; $('jcode').oninput = e => { e.target.value = cleanCode(e.target.value); };
+    on('go0', () => GAME.send(['tm', 0])); on('go1', () => GAME.send(['tm', 1])); for (const b of document.querySelectorAll('#opts button')) b.onclick = () => { const [k, v] = b.dataset.o.split(':'); this.setOpt(k, k === 'mode' ? v : +v); }; on('start', () => this.startGame()); on('leaveL', () => this.quit());
+    const copy = async (el, t) => { try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); try { document.execCommand('copy'); } catch {} a.remove(); } const o = el.textContent; el.textContent = 'Kopyalandı'; setTimeout(() => el.textContent = o, 1400); }; on('copyC', () => copy($('copyC'), this.code)); on('copyL', () => copy($('copyL'), location.origin === 'null' || location.protocol === 'file:' ? this.code : location.href.split('#')[0] + '#oda-' + this.code.toLowerCase()));
+    on('pGo', () => this.pause(false)); on('pSet', () => this.settings(true)); on('mSet', () => this.settings(true)); on('sX', () => this.settings(false)); on('pQuit', () => this.quit()); on('pLobby', () => { this.pause(false); document.exitPointerLock?.(); HOST?.toLobby(); }); on('pTeam', () => { GAME.send(['tm', GAME.team() ^ 1]); this.pause(false); }); on('buyX', () => this.closeBuy(true)); on('mHelp', () => show('help', true)); on('hX', () => show('help', false)); on('overL', () => HOST ? HOST.toLobby() : this.quit());
+    on('bBuy', () => this.openBuy()); on('bMenu', () => this.pause(true)); on('bBoard', () => this.board($('board').classList.contains('hide'))); on('bChat', () => this.callMenu(!this.calls)); $('board').onclick = () => TOUCH && this.board(false);
+    $('chatin').onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') { const v = e.target.value.trim(); if (v) GAME?.send(['c', v]); this.chatClose(); } else if (e.key === 'Escape') this.chatClose(); }; $('chatin').onblur = () => this.chatOn && this.chatClose();
+    for (const [id, k] of [['sSens', 'sens'], ['sT', 'tsens'], ['sVol', 'vol'], ['sFov', 'fov']]) $(id).oninput = e => { CFG[k] = +e.target.value; SND.vol(); saveCfg(); }; $('sQ').onchange = e => { CFG.q = +e.target.value; saveCfg(); W3.setQ(); }; $('sMus').onchange = e => { CFG.mus = +e.target.checked; saveCfg(); };
+    const h = /^#oda-([a-z0-9]{5})$/i.exec(location.hash); if (h) { $('jcode').value = cleanCode(h[1]); $('menu').classList.add('invited'); txt('jT', 'Davet edildin'); } document.body.classList.toggle('touch', TOUCH);
+  },
+};
+
+// ───────────────────────── başlat ─────────────────────────
+try {
+  W3 = new World3D($('gl')); if (CFG.q === 0) W3.setQ(); VM = new ViewModel(W3); ICONS = gunIcons(); UI.init(); bindInput(); addEventListener('resize', () => W3.res()); document.body.classList.add('ready');
+  let last = performance.now(), slow = 0, acc = 0, cnt = 0;
+  const loop = n => {
+    requestAnimationFrame(loop); const dt = clamp((n - last) / 1000, .001, .05); last = n; if (window.IMBAT_STOP) return;
+    if (GAME && GAME.ph !== PH_LOBBY) GAME.frame(dt); else { flyCam(n); if (W3.cam.fov !== 55) { W3.cam.fov = 55; W3.cam.updateProjectionMatrix(); } }
+    SND.music(!GAME || GAME.ph === PH_LOBBY); W3.update(dt); W3.render(GAME && GAME.ph !== PH_LOBBY && GAME.alive);
+    // kare hızı düşerse çözünürlüğü kademeli azalt
+    acc += dt; if (++cnt >= 90) { const f = cnt / acc; cnt = acc = 0; if (f < 42) { if (++slow >= 2 && (W3.scale || 1) > .55) { W3.scale = (W3.scale || 1) - .15; W3.res(); slow = 0; } } else slow = 0; }
+  };
+  requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange', () => { last = performance.now(); if (document.hidden && SND.c && !GAME) SND.c.suspend(); else if (!document.hidden && SND.c) SND.c.resume(); });
+  addEventListener('pagehide', () => { HOST ? HOST.link?.close(true) : GAME?.link?.close(true); });
+} catch (e) { console.error(e); $('msg').className = 'err'; $('msg').textContent = 'Bu cihazda 3D grafik açılamadı. Güncel bir Chrome, Edge veya Safari ile dene.'; }
+
+$('msg').textContent === 'Ada yükleniyor…' && ($('msg').textContent = '');
+</script>
+</body>
+</html>
