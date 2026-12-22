@@ -1,0 +1,39 @@
+# Topluluk haritaları: "[Harita]" ve "[Rekor]" konularını oyunun motoruyla denetler, geçenleri listeye ekler.
+# Bir haritayı kaldırmak için konusuna "kaldır" etiketini ekle.
+name: Topluluk
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/topluluk.yml', 'tools/**']
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: topluluk
+  cancel-in-progress: false
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, '[Harita]') || startsWith(github.event.issue.title, '[Rekor]')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/topluluk.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Listeyi kaydet
+        run: |
+          git add topluluk
+          git diff --cached --quiet && exit 0
+          git config user.name 'imbat-topluluk'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Topluluk listesi güncellendi'
+          for i in 1 2 3; do git push && exit 0; git pull --rebase; done
+          exit 1
