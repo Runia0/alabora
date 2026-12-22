@@ -1,5 +1,5 @@
 // Oyunun harita ve parkur motoru (build.py üretir); topluluk denetimi bunu kullanır.
-// ───────────────────────── İMBAT · veri ─────────────────────────
+// ───────────────────────── ALABORA · veri ─────────────────────────
 // Takımlar: 0 = Lodos (vericiyi kuran), 1 = Poyraz (adayı savunan)
 const VER = 4;
 const TEAMS = [
@@ -722,20 +722,20 @@ const codeId = code => { let h = 5381, k = 52711; for (const c of code) { const 
 
 // Hazır parkurlar (tools/uret.mjs üretir; hepsi insan benzeri oyuncuyla sınandı). d: zorluk 1–4
 const TRACKS = [
- { id:  "s1", d:  1, code:  "IMP1.WyJNZWx0ZW0iLCLEsG1iYXQiLDAsMF0.13.AoyeMUol2rtijFQTS1sx5hoJtu4Y89QQwvcMQmGrljjywTi1yxBawJ9mwYuowQu1csQmmjxj0EQTy1qxJZIJlk6YuxQhE1YsM"
+ { id:  "s1", d:  1, code:  "IMP1.WyJNZWx0ZW0iLCJBbGFib3JhIiwwLDBd.13.AoyeMUol2rtijFQTS1sx5hoJtu4Y89QQwvcMQmGrljjywTi1yxBawJ9mwYuowQu1csQmmjxj0EQTy1qxJZIJlk6YuxQhE1YsM"
  },
- { id:  "s2", d:  2, code:  "IMP1.WyJZYWthbW96IiwixLBtYmF0IiwwLDJd.19.AoyeMUol17tijFQTzJkxRSQKBk0YoxAQw2bsQnGjljsSgTi1yxxaoKNuwYg04QwvcMQnWDpiqjwULdqxF6AKFazYywgQs1csQmWjxibFQTyxmxlRwJxu4Yq00QuvcsQmmDtjC1SEzVeww"
+ { id:  "s2", d:  2, code:  "IMP1.WyJZYWthbW96IiwiQWxhYm9yYSIsMCwyXQ.19.AoyeMUol17tijFQTzJkxRSQKBk0YoxAQw2bsQnGjljsSgTi1yxxaoKNuwYg04QwvcMQnWDpiqjwULdqxF6AKFazYywgQs1csQmWjxibFQTyxmxlRwJxu4Yq00QuvcsQmmDtjC1SEzVeww"
  },
- { id:  "s3", d:  3, code:  "IMP1.WyJLYXJheWVsIiwixLBtYmF0IiwwLDNd.23.AoyeMUol2rtijFQTrJoxlqQKRkxYwxEQyubsQmWDpizDQT7hux15wKBa2Yyw0Qw1csQmWjti8TQUC1qxY6wKR0wa9JEQwvdLQo1zZjrBwTbd0x5y4KFayYylEQy1cMQm2jpjzzgUC5uxU6QKF01a0woQwucsQnmDpibESEzViww"
+ { id:  "s3", d:  3, code:  "IMP1.WyJLYXJheWVsIiwiQWxhYm9yYSIsMCwzXQ.23.AoyeMUol2rtijFQTrJoxlqQKRkxYwxEQyubsQmWDpizDQT7hux15wKBa2Yyw0Qw1csQmWjti8TQUC1qxY6wKR0wa9JEQwvdLQo1zZjrBwTbd0x5y4KFayYylEQy1cMQm2jpjzzgUC5uxU6QKF01a0woQwucsQnmDpibESEzViww"
  },
- { id:  "s4", d:  4, code:  "IMP1.WyJLYXPEsXJnYSIsIsSwbWJhdCIsMCwxXQ.28.AoyeMUol2rtijFQTy1kx5iQKJuzY9BQQyvcMQoWzRjkDgUi9sxBaIKJu0Y6xIQyubsQoWDdjBiwU7VyxuKwKBe2YqdEQy0dtQnmzti8UQUytstNhYKpmyY8o4Qw1csQnGjljjjwUi1mxkx4KRo2YnFMQwvcrQplrJjy0AVTdgxxhoKVa1Y6Y4Qw0dtQnm7tjEkQUKxyttaBCdqyYY"
+ { id:  "s4", d:  4, code:  "IMP1.WyJLYXPEsXJnYSIsIkFsYWJvcmEiLDAsMV0.28.AoyeMUol2rtijFQTy1kx5iQKJuzY9BQQyvcMQoWzRjkDgUi9sxBaIKJu0Y6xIQyubsQoWDdjBiwU7VyxuKwKBe2YqdEQy0dtQnmzti8UQUytstNhYKpmyY8o4Qw1csQnGjljjjwUi1mxkx4KRo2YnFMQwvcrQplrJjy0AVTdgxxhoKVa1Y6Y4Qw0dtQnm7tjEkQUKxyttaBCdqyYY"
  },
- { id:  "h1", d:  1, code:  "IMP1.WyJTxLHEnyBTdSIsIsSwbWJhdCIsMSwxXQ.24.AoyeMQhGGT1qCMsnbkEZZOmsIwyeMURpk6WojDJ6xRGmTpiiMMni1EYZPGKMwydsIMhJk8YiMMni0EaZOlIIwyerURlk8UgjLJ4tRGWTxiCMsni1EZZPGKMwydsIKhJk8YiMMnjWQZZPmE"
+ { id:  "h1", d:  1, code:  "IMP1.WyJTxLHEnyBTdSIsIkFsYWJvcmEiLDEsMV0.24.AoyeMQhGGT1qCMsnbkEZZOmsIwyeMURpk6WojDJ6xRGmTpiiMMni1EYZPGKMwydsIMhJk8YiMMni0EaZOlIIwyerURlk8UgjLJ4tRGWTxiCMsni1EZZPGKMwydsIKhJk8YiMMnjWQZZPmE"
  },
- { id:  "h2", d:  2, code:  "IMP1.WyJEYWxnYWvEsXJhbiIsIsSwbWJhdCIsMSwwXQ.40.AoyeMQhGGTxpiMMnjEEaZOmIIwyerURlk7YojLJ4tTGmTxhsRtlAYojTJ2tDGWTxhqRtlAYozDJ2wgqEmTxiIwyetQRhk9YZjLJ4s0I2ygMURlk8YgjLJ40xGGT1hiMsnjVEaZOmIMwydsIKhJk8YiMMnq1EYZPWIIyyeLQRlk8YojDJ6sxGGT1iiNMnazEZZPFKMwydsIIhJk8YiMMnrDEYZPVoIyyeKQRlk8UqDLJ8wg"
+ { id:  "h2", d:  2, code:  "IMP1.WyJEYWxnYWvEsXJhbiIsIkFsYWJvcmEiLDEsMF0.40.AoyeMQhGGTxpiMMnjEEaZOmIIwyerURlk7YojLJ4tTGmTxhsRtlAYojTJ2tDGWTxhqRtlAYozDJ2wgqEmTxiIwyetQRhk9YZjLJ4s0I2ygMURlk8YgjLJ40xGGT1hiMsnjVEaZOmIMwydsIKhJk8YiMMnq1EYZPWIIyyeLQRlk8YojDJ6sxGGT1iiNMnazEZZPFKMwydsIIhJk8YiMMnrDEYZPVoIyyeKQRlk8UqDLJ8wg"
  },
- { id:  "h3", d:  3, code:  "IMP1.WyJLYXlhbMSxayIsIsSwbWJhdCIsMSwyXQ.53.AoyeMQhGGTxhiMsnbDkYZPGGIyydrMRlk8UYjLJ2oxGWTtR2NMnizUjbJ-xRGmTpiDMMnbCCoSZPGIjLJ40xGGT1hmMsnjDYjbKCxRGmTppyMMnrDEaZOlmYyyeMNyNsoLFEYZPWoMwydsIMhJk8YiNMnTEEZZPGGIyydtORpk7YYjLJ4tBGmTpiCMMnrTEbZOnIMwydsIOhJk8YiMMnjTEZZPHIIwyeuORlk7cYjLJ45BGWTxiCMsnjTkaZO2IMwydsIOhJk8YiMsnjUkYZPWJIyydtQRlk8YYjLJ4s5GWTxSCMMnrDQZZPmE"
+ { id:  "h3", d:  3, code:  "IMP1.WyJLYXlhbMSxayIsIkFsYWJvcmEiLDEsMl0.53.AoyeMQhGGTxhiMsnbDkYZPGGIyydrMRlk8UYjLJ2oxGWTtR2NMnizUjbJ-xRGmTpiDMMnbCCoSZPGIjLJ40xGGT1hmMsnjDYjbKCxRGmTppyMMnrDEaZOlmYyyeMNyNsoLFEYZPWoMwydsIMhJk8YiNMnTEEZZPGGIyydtORpk7YYjLJ4tBGmTpiCMMnrTEbZOnIMwydsIOhJk8YiMMnjTEZZPHIIwyeuORlk7cYjLJ45BGWTxiCMsnjTkaZO2IMwydsIOhJk8YiMsnjUkYZPWJIyydtQRlk8YYjLJ4s5GWTxSCMMnrDQZZPmE"
  },
- { id:  "h4", d:  4, code:  "IMP1.WyJGxLFydMSxbmEgVGHFn2xhcsSxIiwixLBtYmF0IiwxLDNd.67.AoyeMQhGGTxhCMMnjCkZZPFnIwyeLMRlk8YYjTJ2w5GWTxpiMMnrCMbZPFm5G2T9ijMMnbCCISZPGIjLJ2oxGWTxZCMsnjDEYZPVkIwyesMRlk8aYjDJ64xHGTphjMMnbCDISZPGIjLJ4sjGGTxRsRtlAYojTJ0w7GmTxpuRtk_YojTJ2wxGmTthiMsnjTkZZPGGMwydsIIhJk8YiMsnizkZZPGHIwyerKRlk7YYjLJ40xGGT1hyMsnjTEaZO2EMwydsIOhJk8YiMMnjDkZZPGGIwyetIRlk8YQjDJ6shGWTxhCMsnjCEaZPFlMwydsIOhJk8YiMMnrDEZZPFkIyyeKMRhk9YQjLJ40hGWTxxCMsnjDEZZPGmMwydsIMhJk8YiMsnjDwZZPmE"
+ { id:  "h4", d:  4, code:  "IMP1.WyJGxLFydMSxbmEgVGHFn2xhcsSxIiwiQWxhYm9yYSIsMSwzXQ.67.AoyeMQhGGTxhCMMnjCkZZPFnIwyeLMRlk8YYjTJ2w5GWTxpiMMnrCMbZPFm5G2T9ijMMnbCCISZPGIjLJ2oxGWTxZCMsnjDEYZPVkIwyesMRlk8aYjDJ64xHGTphjMMnbCDISZPGIjLJ4sjGGTxRsRtlAYojTJ0w7GmTxpuRtk_YojTJ2wxGmTthiMsnjTkZZPGGMwydsIIhJk8YiMsnizkZZPGHIwyerKRlk7YYjLJ40xGGT1hyMsnjTEaZO2EMwydsIOhJk8YiMMnjDkZZPGGIwyetIRlk8YQjDJ6shGWTxhCMsnjCEaZPFlMwydsIOhJk8YiMMnrDEZZPFkIyyeKMRhk9YQjLJ40hGWTxxCMsnjDEZZPGmMwydsIMhJk8YiMsnjDwZZPmE"
  }
 ];

@@ -1,8 +1,8 @@
-# İMBAT
+# ALABORA
 
 Tarayıcıda, gerçek insanlarla oynanan 5'e 5 taktik nişancı oyunu. Kurulum ve hesap gerekmez.
 
-**Oyna:** https://runia0.github.io/imbat/
+**Oyna:** https://runia0.github.io/alabora/
 
 ## Nasıl arkadaşlarınla oynarsın?
 - **Hemen oyna:** Açık bir odaya katılır; yoksa yenisini kurar.

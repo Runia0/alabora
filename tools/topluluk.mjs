@@ -1,12 +1,12 @@
-// İmbat topluluk denetimi. GitHub Actions'ta çalışır: "[Harita]" ve "[Rekor]" başlıklı konuları okur,
+// Alabora topluluk denetimi. GitHub Actions'ta çalışır: "[Harita]" ve "[Rekor]" başlıklı konuları okur,
 // kodu ve koşu kaydını oyunun kendi motoruyla sınar, geçerse topluluk/*.json listesine ekler.
 // Konu metni güvenilmez veridir: yalnızca aşağıdaki kalıplarla okunur, hiçbir zaman komut olarak çalıştırılmaz.
 import fs from 'node:fs';
 const root = new URL('../', import.meta.url), file = f => new URL('topluluk/' + f, root), read = (f, d) => { try { return JSON.parse(fs.readFileSync(file(f), 'utf8')); } catch { return d; } };
 const M = new Function('window', fs.readFileSync(new URL('tools/motor.js', root), 'utf8') + ';return { parseTrack, buildTrack, parseGhost, verifyGhost, parseArena, checkMap, codeId, cleanTitle, cleanName, ptime, TRACKS };')({});
 const { GITHUB_TOKEN: tok, GITHUB_REPOSITORY: repo, GITHUB_API_URL: api = 'https://api.github.com', GITHUB_EVENT_NAME: evn, GITHUB_EVENT_PATH: evp } = process.env, ev = evp ? JSON.parse(fs.readFileSync(evp, 'utf8')) : {};
-const gh = async (path, method = 'GET', body) => { const r = await fetch(`${api}/repos/${repo}${path}`, { method, headers: { authorization: `Bearer ${tok}`, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'imbat-topluluk' }, body: body && JSON.stringify(body) }); if (!r.ok) throw new Error(`${method} ${path}: ${r.status}`); return r.status === 204 ? null : r.json(); };
-const SITE = 'https://runia0.github.io/imbat/', MAXU = 20;
+const gh = async (path, method = 'GET', body) => { const r = await fetch(`${api}/repos/${repo}${path}`, { method, headers: { authorization: `Bearer ${tok}`, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'alabora-topluluk' }, body: body && JSON.stringify(body) }); if (!r.ok) throw new Error(`${method} ${path}: ${r.status}`); return r.status === 204 ? null : r.json(); };
+const [own, name] = (repo || 'Runia0/alabora').split('/'), SITE = `https://${own.toLowerCase()}.github.io/${name}/`, MAXU = 20;
 
 // ── ad süzgeci: kısa kökler yalnız tek başına, uzunlar kelime içinde de yakalanır ──
 const WORD = ['am', 'sik', 'got', 'oc', 'pic', 'mal', 'aq', 'amk', 'mk', 'pkk', 'isis', 'porn', 'porno', 'seks', 'sex', 'fuck', 'shit', 'nazi', 'hitler', 'gavat', 'ibne', 'pust'], PART = ['orospu', 'siktir', 'sikey', 'sikim', 'amcik', 'amina', 'yarrak', 'yarak', 'kahpe', 'pezevenk', 'gotver', 'kaltak', 'tecavuz', 'orosbu', 'fucker', 'nigger', 'faggot', 'bitch'];

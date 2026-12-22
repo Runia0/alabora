@@ -2,11 +2,11 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>İmbat</title>
-<meta name="claude:search" content="İmbat, tarayıcıda oynanan çok oyunculu, takım tabanlı 3D birinci şahıs nişancı oyunu. Oyuncular oda kurar, kodla ya da açık oda listesinden katılır; Lodos ve Poyraz ekipleriyle üç Ege haritasında altı mod oynar, sörf ve bunny hop parkurlarında süre yarıştırır, kendi haritasını yapıp toplulukta yayımlar; boş yerleri botlar doldurur. Taktik FPS, online shooter, multiplayer browser game.">
+<title>Alabora</title>
+<meta name="claude:search" content="Alabora, tarayıcıda oynanan çok oyunculu, takım tabanlı 3D birinci şahıs nişancı oyunu. Oyuncular oda kurar, kodla ya da açık oda listesinden katılır; Lodos ve Poyraz ekipleriyle üç Ege haritasında altı mod oynar, sörf ve bunny hop parkurlarında süre yarıştırır, kendi haritasını yapıp toplulukta yayımlar; boş yerleri botlar doldurur. Taktik FPS, online shooter, multiplayer browser game.">
 <meta name="description" content="Tarayıcıda oda kurup arkadaşlarınla oynadığın 5'e 5 taktik nişancı oyunu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta property="og:title" content="İMBAT"><meta property="og:description" content="Oda kur, linki yolla, tarayıcıda beşe beş oyna."><meta property="og:image" content="https://runia0.github.io/imbat/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="ALABORA"><meta property="og:description" content="Oda kur, linki yolla, tarayıcıda beşe beş oyna."><meta property="og:image" content="https://runia0.github.io/alabora/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#33202d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@ body.play,body.play *{cursor:none!important}
 /* menü: yelken biçiminde panel, yanında kendi karakterin */
 .sail{position:fixed;inset:0 auto 0 0;width:min(540px,100%);background:var(--cream);clip-path:polygon(0 0,76% 0,100% 100%,0 100%);padding:max(22px,var(--st)) 0 max(18px,var(--sb)) max(38px,calc(var(--sl) + 18px));overflow-y:auto;display:flex;scrollbar-width:none}
 .sail>div{width:min(340px,calc(100vw - 60px));margin:auto 0;display:grid;gap:3px}.sail.away{display:none}
-#menu h1{font-size:clamp(64px,13.4vh,128px);letter-spacing:-.015em;line-height:.82;margin-bottom:14px}.sail h2{font-size:clamp(54px,11vh,84px);line-height:.9;margin-bottom:12px}
+#menu h1{font-size:clamp(64px,13.4vh,104px);letter-spacing:-.015em;line-height:.82;margin-bottom:14px}.sail h2{font-size:clamp(54px,11vh,84px);line-height:.9;margin-bottom:12px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#fjoin{margin:9px 0 7px}#jcode{text-transform:uppercase;letter-spacing:.12em}#fjoin .btn{min-height:48px;padding:10px 18px}
 .ft{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin-top:12px}.ft .lnk{font-size:15px}.r0{font:800 15px/1 "Roboto Slab",Rockwell,serif;background:#000;color:#f6f1e6;padding:9px 11px 10px;margin-left:auto}
 #msg:empty{display:none}#msg{font-weight:600;padding:6px 0}.err{color:#a8231b}.invited #fjoin{background:var(--butter);padding:14px;margin:0 -14px 10px;border-radius:4px;order:-1}.invited #menuT{order:-2}
@@ -45,7 +45,7 @@ body:not(.ready) #menu button{opacity:.5;pointer-events:none}
 @media(max-width:620px) and (orientation:portrait){.sail{inset:auto 0 0 0;width:100%;max-height:66%;clip-path:polygon(0 40px,100% 0,100% 100%,0 100%);padding:52px 24px max(16px,var(--sb))}.sail>div{width:100%}#menu h1{font-size:74px;margin-bottom:6px}.mi{font-size:26px;padding:7px 14px 9px}.mi.go{font-size:30px}#card{left:14px;right:14px;top:max(12px,var(--st));width:auto;padding:10px 16px}#card .d{display:none}}
 </style>
 <section id="menu" class="sail"><div>
-  <h1 id="menuT">İMBAT</h1>
+  <h1 id="menuT">ALABORA</h1>
   <button id="bQuick" class="mi go">Hemen oyna <small>açık bir maça katıl</small></button>
   <button id="bHost" class="mi">Oda kur <small>arkadaşlarını çağır</small></button>
   <button id="bSolo" class="mi">Botlarla oyna</button>
@@ -199,7 +199,7 @@ body:has(#board:not(.hide)) #parH{display:none!important}#par{display:none}.par 
 let THREE;
 for (const u of ['./vendor/three.module.min.js', 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js', 'https://unpkg.com/three@0.170.0/build/three.module.min.js']) { try { THREE = await import(u); break; } catch {} }
 if (!THREE) { const m = document.getElementById('msg'); m.className = 'err'; m.textContent = '3D kütüphanesi yüklenemedi. İnternetini kontrol edip sayfayı yenile.'; throw new Error('three'); }
-// ───────────────────────── İMBAT · veri ─────────────────────────
+// ───────────────────────── ALABORA · veri ─────────────────────────
 // Takımlar: 0 = Lodos (vericiyi kuran), 1 = Poyraz (adayı savunan)
 const VER = 4;
 const TEAMS = [
@@ -922,21 +922,21 @@ const codeId = code => { let h = 5381, k = 52711; for (const c of code) { const 
 
 // Hazır parkurlar (tools/uret.mjs üretir; hepsi insan benzeri oyuncuyla sınandı). d: zorluk 1–4
 const TRACKS = [
- { id:  "s1", d:  1, code:  "IMP1.WyJNZWx0ZW0iLCLEsG1iYXQiLDAsMF0.13.AoyeMUol2rtijFQTS1sx5hoJtu4Y89QQwvcMQmGrljjywTi1yxBawJ9mwYuowQu1csQmmjxj0EQTy1qxJZIJlk6YuxQhE1YsM"
+ { id:  "s1", d:  1, code:  "IMP1.WyJNZWx0ZW0iLCJBbGFib3JhIiwwLDBd.13.AoyeMUol2rtijFQTS1sx5hoJtu4Y89QQwvcMQmGrljjywTi1yxBawJ9mwYuowQu1csQmmjxj0EQTy1qxJZIJlk6YuxQhE1YsM"
  },
- { id:  "s2", d:  2, code:  "IMP1.WyJZYWthbW96IiwixLBtYmF0IiwwLDJd.19.AoyeMUol17tijFQTzJkxRSQKBk0YoxAQw2bsQnGjljsSgTi1yxxaoKNuwYg04QwvcMQnWDpiqjwULdqxF6AKFazYywgQs1csQmWjxibFQTyxmxlRwJxu4Yq00QuvcsQmmDtjC1SEzVeww"
+ { id:  "s2", d:  2, code:  "IMP1.WyJZYWthbW96IiwiQWxhYm9yYSIsMCwyXQ.19.AoyeMUol17tijFQTzJkxRSQKBk0YoxAQw2bsQnGjljsSgTi1yxxaoKNuwYg04QwvcMQnWDpiqjwULdqxF6AKFazYywgQs1csQmWjxibFQTyxmxlRwJxu4Yq00QuvcsQmmDtjC1SEzVeww"
  },
- { id:  "s3", d:  3, code:  "IMP1.WyJLYXJheWVsIiwixLBtYmF0IiwwLDNd.23.AoyeMUol2rtijFQTrJoxlqQKRkxYwxEQyubsQmWDpizDQT7hux15wKBa2Yyw0Qw1csQmWjti8TQUC1qxY6wKR0wa9JEQwvdLQo1zZjrBwTbd0x5y4KFayYylEQy1cMQm2jpjzzgUC5uxU6QKF01a0woQwucsQnmDpibESEzViww"
+ { id:  "s3", d:  3, code:  "IMP1.WyJLYXJheWVsIiwiQWxhYm9yYSIsMCwzXQ.23.AoyeMUol2rtijFQTrJoxlqQKRkxYwxEQyubsQmWDpizDQT7hux15wKBa2Yyw0Qw1csQmWjti8TQUC1qxY6wKR0wa9JEQwvdLQo1zZjrBwTbd0x5y4KFayYylEQy1cMQm2jpjzzgUC5uxU6QKF01a0woQwucsQnmDpibESEzViww"
  },
- { id:  "s4", d:  4, code:  "IMP1.WyJLYXPEsXJnYSIsIsSwbWJhdCIsMCwxXQ.28.AoyeMUol2rtijFQTy1kx5iQKJuzY9BQQyvcMQoWzRjkDgUi9sxBaIKJu0Y6xIQyubsQoWDdjBiwU7VyxuKwKBe2YqdEQy0dtQnmzti8UQUytstNhYKpmyY8o4Qw1csQnGjljjjwUi1mxkx4KRo2YnFMQwvcrQplrJjy0AVTdgxxhoKVa1Y6Y4Qw0dtQnm7tjEkQUKxyttaBCdqyYY"
+ { id:  "s4", d:  4, code:  "IMP1.WyJLYXPEsXJnYSIsIkFsYWJvcmEiLDAsMV0.28.AoyeMUol2rtijFQTy1kx5iQKJuzY9BQQyvcMQoWzRjkDgUi9sxBaIKJu0Y6xIQyubsQoWDdjBiwU7VyxuKwKBe2YqdEQy0dtQnmzti8UQUytstNhYKpmyY8o4Qw1csQnGjljjjwUi1mxkx4KRo2YnFMQwvcrQplrJjy0AVTdgxxhoKVa1Y6Y4Qw0dtQnm7tjEkQUKxyttaBCdqyYY"
  },
- { id:  "h1", d:  1, code:  "IMP1.WyJTxLHEnyBTdSIsIsSwbWJhdCIsMSwxXQ.24.AoyeMQhGGT1qCMsnbkEZZOmsIwyeMURpk6WojDJ6xRGmTpiiMMni1EYZPGKMwydsIMhJk8YiMMni0EaZOlIIwyerURlk8UgjLJ4tRGWTxiCMsni1EZZPGKMwydsIKhJk8YiMMnjWQZZPmE"
+ { id:  "h1", d:  1, code:  "IMP1.WyJTxLHEnyBTdSIsIkFsYWJvcmEiLDEsMV0.24.AoyeMQhGGT1qCMsnbkEZZOmsIwyeMURpk6WojDJ6xRGmTpiiMMni1EYZPGKMwydsIMhJk8YiMMni0EaZOlIIwyerURlk8UgjLJ4tRGWTxiCMsni1EZZPGKMwydsIKhJk8YiMMnjWQZZPmE"
  },
- { id:  "h2", d:  2, code:  "IMP1.WyJEYWxnYWvEsXJhbiIsIsSwbWJhdCIsMSwwXQ.40.AoyeMQhGGTxpiMMnjEEaZOmIIwyerURlk7YojLJ4tTGmTxhsRtlAYojTJ2tDGWTxhqRtlAYozDJ2wgqEmTxiIwyetQRhk9YZjLJ4s0I2ygMURlk8YgjLJ40xGGT1hiMsnjVEaZOmIMwydsIKhJk8YiMMnq1EYZPWIIyyeLQRlk8YojDJ6sxGGT1iiNMnazEZZPFKMwydsIIhJk8YiMMnrDEYZPVoIyyeKQRlk8UqDLJ8wg"
+ { id:  "h2", d:  2, code:  "IMP1.WyJEYWxnYWvEsXJhbiIsIkFsYWJvcmEiLDEsMF0.40.AoyeMQhGGTxpiMMnjEEaZOmIIwyerURlk7YojLJ4tTGmTxhsRtlAYojTJ2tDGWTxhqRtlAYozDJ2wgqEmTxiIwyetQRhk9YZjLJ4s0I2ygMURlk8YgjLJ40xGGT1hiMsnjVEaZOmIMwydsIKhJk8YiMMnq1EYZPWIIyyeLQRlk8YojDJ6sxGGT1iiNMnazEZZPFKMwydsIIhJk8YiMMnrDEYZPVoIyyeKQRlk8UqDLJ8wg"
  },
- { id:  "h3", d:  3, code:  "IMP1.WyJLYXlhbMSxayIsIsSwbWJhdCIsMSwyXQ.53.AoyeMQhGGTxhiMsnbDkYZPGGIyydrMRlk8UYjLJ2oxGWTtR2NMnizUjbJ-xRGmTpiDMMnbCCoSZPGIjLJ40xGGT1hmMsnjDYjbKCxRGmTppyMMnrDEaZOlmYyyeMNyNsoLFEYZPWoMwydsIMhJk8YiNMnTEEZZPGGIyydtORpk7YYjLJ4tBGmTpiCMMnrTEbZOnIMwydsIOhJk8YiMMnjTEZZPHIIwyeuORlk7cYjLJ45BGWTxiCMsnjTkaZO2IMwydsIOhJk8YiMsnjUkYZPWJIyydtQRlk8YYjLJ4s5GWTxSCMMnrDQZZPmE"
+ { id:  "h3", d:  3, code:  "IMP1.WyJLYXlhbMSxayIsIkFsYWJvcmEiLDEsMl0.53.AoyeMQhGGTxhiMsnbDkYZPGGIyydrMRlk8UYjLJ2oxGWTtR2NMnizUjbJ-xRGmTpiDMMnbCCoSZPGIjLJ40xGGT1hmMsnjDYjbKCxRGmTppyMMnrDEaZOlmYyyeMNyNsoLFEYZPWoMwydsIMhJk8YiNMnTEEZZPGGIyydtORpk7YYjLJ4tBGmTpiCMMnrTEbZOnIMwydsIOhJk8YiMMnjTEZZPHIIwyeuORlk7cYjLJ45BGWTxiCMsnjTkaZO2IMwydsIOhJk8YiMsnjUkYZPWJIyydtQRlk8YYjLJ4s5GWTxSCMMnrDQZZPmE"
  },
- { id:  "h4", d:  4, code:  "IMP1.WyJGxLFydMSxbmEgVGHFn2xhcsSxIiwixLBtYmF0IiwxLDNd.67.AoyeMQhGGTxhCMMnjCkZZPFnIwyeLMRlk8YYjTJ2w5GWTxpiMMnrCMbZPFm5G2T9ijMMnbCCISZPGIjLJ2oxGWTxZCMsnjDEYZPVkIwyesMRlk8aYjDJ64xHGTphjMMnbCDISZPGIjLJ4sjGGTxRsRtlAYojTJ0w7GmTxpuRtk_YojTJ2wxGmTthiMsnjTkZZPGGMwydsIIhJk8YiMsnizkZZPGHIwyerKRlk7YYjLJ40xGGT1hyMsnjTEaZO2EMwydsIOhJk8YiMMnjDkZZPGGIwyetIRlk8YQjDJ6shGWTxhCMsnjCEaZPFlMwydsIOhJk8YiMMnrDEZZPFkIyyeKMRhk9YQjLJ40hGWTxxCMsnjDEZZPGmMwydsIMhJk8YiMsnjDwZZPmE"
+ { id:  "h4", d:  4, code:  "IMP1.WyJGxLFydMSxbmEgVGHFn2xhcsSxIiwiQWxhYm9yYSIsMSwzXQ.67.AoyeMQhGGTxhCMMnjCkZZPFnIwyeLMRlk8YYjTJ2w5GWTxpiMMnrCMbZPFm5G2T9ijMMnbCCISZPGIjLJ2oxGWTxZCMsnjDEYZPVkIwyesMRlk8aYjDJ64xHGTphjMMnbCDISZPGIjLJ4sjGGTxRsRtlAYojTJ0w7GmTxpuRtk_YojTJ2wxGmTthiMsnjTkZZPGGMwydsIIhJk8YiMsnizkZZPGHIwyerKRlk7YYjLJ40xGGT1hyMsnjTEaZO2EMwydsIOhJk8YiMMnjDkZZPGGIwyetIRlk8YQjDJ6shGWTxhCMsnjCEaZPFlMwydsIOhJk8YiMMnrDEZZPFkIyyeKMRhk9YQjLJ40hGWTxxCMsnjDEZZPGmMwydsIMhJk8YiMsnjDwZZPmE"
  }
 ];
 
@@ -2703,7 +2703,7 @@ const UI = {
     on('bQuick', () => this.quick()); on('bHost', () => this.open('host')); on('bSolo', () => this.open('solo')); $('fjoin').onsubmit = e => { e.preventDefault(); const c = cleanCode($('jcode').value); if (c.length < 5) return this.msg('Oda kodu 5 karakter olmalı.', true); this.open('join', c); }; $('jcode').oninput = e => { e.target.value = cleanCode(e.target.value); };
     on('mRooms', () => this.rooms()); on('roomR', () => this.rooms()); on('roomN', () => { show('rooms', false); this.open('pub'); }); on('roomX', () => show('rooms', false)); on('mLock', () => this.locker(true)); on('lkX', () => this.locker(false)); on('lkT', () => { this.lt ^= 1; this.lockDraw(); }); on('lkAll', () => { const i = this.tr ?? skAt(PROG.cos(), this.lw); PROG.s.sk = SKC[i].repeat(12); PROG.save(); this.lockDraw(); this.toast(SKINS[i].n, 'Bütün silahlarına uygulandı'); }); on('mFs', fullscreen); on('pFs', () => { fullscreen(); this.pause(false); }); on('buyR', () => this.rebuy());   on('mSet', () => this.settings(true)); on('mHelp', () => show('help', true)); on('hX', () => show('help', false));
     on('go0', () => GAME.send(['tm', 0])); on('go1', () => GAME.send(['tm', 1])); for (const b of document.querySelectorAll('#opts .seg button')) b.onclick = () => { const [k, v] = b.dataset.o.split(':'); this.setOpt(k, +v); }; on('start', () => this.startGame()); on('leaveL', () => this.quit());
-    const copy = (el, t) => copyText(t).then(() => { const o = el.textContent; el.textContent = 'Kopyalandı'; setTimeout(() => el.textContent = o, 1400); }); on('copyC', () => copy($('copyC'), this.code)); const link = () => location.origin === 'null' || location.protocol === 'file:' ? this.code : location.href.split('#')[0].split('?')[0] + '#oda-' + this.code.toLowerCase(); on('copyL', () => { const u = link(); if (TOUCH && navigator.share) navigator.share({ title: 'İmbat', text: 'İmbat odama gel!', url: u }).catch(() => {}); else copy($('copyL'), u); });
+    const copy = (el, t) => copyText(t).then(() => { const o = el.textContent; el.textContent = 'Kopyalandı'; setTimeout(() => el.textContent = o, 1400); }); on('copyC', () => copy($('copyC'), this.code)); const link = () => location.origin === 'null' || location.protocol === 'file:' ? this.code : location.href.split('#')[0].split('?')[0] + '#oda-' + this.code.toLowerCase(); on('copyL', () => { const u = link(); if (TOUCH && navigator.share) navigator.share({ title: 'Alabora', text: 'Alabora odama gel!', url: u }).catch(() => {}); else copy($('copyL'), u); });
     on('pGo', () => this.pause(false)); on('pRec', () => TOP.sendRec(GAME)); on('pSet', () => this.settings(true)); on('sX', () => this.settings(false)); on('pQuit', () => { const b = $('pQuit'); if (b._s) { b._s = 0; txt('pQuit', 'Oyundan çık'); return this.quit(); } b._s = 1; txt('pQuit', 'Emin misin? Tekrar bas'); setTimeout(() => { b._s = 0; txt('pQuit', 'Oyundan çık'); }, 2600); }); on('pCopy', () => copy($('pCopy'), this.code)); on('pLink', () => copy($('pLink'), link())); on('pMic', () => this.mic()); on('pLobby', () => { this.pause(false); document.exitPointerLock?.(); HOST?.toLobby(); }); on('pTeam', () => { GAME.send(['tm', GAME.team() ^ 1]); this.pause(false); }); on('buyX', () => this.closeBuy()); on('overL', () => HOST ? HOST.toLobby() : this.quit()); on('overR', () => HOST?.start()); on('mvX', () => this.quit());
     on('bBuy', () => this.openBuy()); on('bMenu', () => this.pause(true)); on('bBoard', () => this.board($('board').classList.contains('hide'))); on('bChat', () => this.callMenu(!this.calls)); $('board').onclick = () => TOUCH && this.board(false);
     $('chatin').onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') { const v = e.target.value.trim(); if (v) GAME?.send(['c', v]); this.chatClose(); } else if (e.key === 'Escape') this.chatClose(); }; $('chatin').onblur = () => this.chatOn && this.chatClose();
@@ -2748,7 +2748,7 @@ const ED = {
 
 
 // ───────────────────────── parkur arayüzü: gösterge, parkur seçimi, topluluk, Parkur Atölyesi ─────────────────────────
-const REPO = 'Runia0/imbat', KN = k => CFG.keys[k].replace(/^Key|^Digit/, '').replace('ShiftLeft', 'Shift').replace('Space', 'Boşluk'), DIFN = ['', 'Kolay', 'Orta', 'Zor', 'Çok zor'];
+const REPO = 'Runia0/' + (/\.github\.io$/.test(location.hostname) && location.pathname.split('/')[1] || 'alabora'), SITE = 'runia0.github.io/alabora', KN = k => CFG.keys[k].replace(/^Key|^Digit/, '').replace('ShiftLeft', 'Shift').replace('Space', 'Boşluk'), DIFN = ['', 'Kolay', 'Orta', 'Zor', 'Çok zor'];
 /** Kuşbakışı parkur çizimi */
 function drawTrack(cv, code, w = 216, h = 132) {
   const t = parseTrack(code); cv.width = w; cv.height = h; const g = cv.getContext('2d'), th = THEMES[t?.th || 'gunbatimi'], css = c => `rgb(${c.map(v => Math.round(Math.pow(clamp(v, 0, 1), 1 / 2.2) * 255)).join()})`; const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, css(th.sea[1])); bg.addColorStop(1, css(th.sea[0])); g.fillStyle = bg; g.fillRect(0, 0, w, h); if (!t) return; const T = buildTrack(t);
@@ -2799,7 +2799,7 @@ Object.assign(UI, {
   async trkGo(t, how) { if (HOST && GAME?.ph === PH_LOBBY) { this.trkX(); if (t.t === 'arena') { this.cus = { n: t.m.n, theme: t.m.theme, rows: t.m.rows }; this.lobbyBuild(); if (HOST.M.par) this.setOpt('mode', 'gorev'); this.setOpt('map', 'ozel'); } else { if (HOST.o.mode !== t.t) HOST.o.trk = { id: t.id, code: t.c }, this.setOpt('mode', t.t); else this.setOpt('trk', { id: t.id, code: t.c }); } return; }
     this.trkX(); if (t.t === 'arena') { this.cus = { n: t.m.n, theme: t.m.theme, rows: t.m.rows }; this.lobbyBuild(); const mode = MODES[this.opt.mode]?.r || !MODES[this.opt.mode]?.par && !MODES[this.opt.mode]?.solo ? this.opt.mode : 'gorev'; await this.open(how, '', { map: 'ozel', mode }); return; } if (await this.open(how, '', { mode: t.t, trk: { id: t.id, code: t.c } }) && how === 'solo') this.startGame(); },
   trkCard(t) {
-    const c = mk('article', 'tc'), cv = document.createElement('canvas'), arena = t.t === 'arena'; if (arena) drawMap(cv, t.m.rows, 6, 1); else drawTrack(cv, t.c); const pb = arena ? null : PB.get(trackId(t.c)), wr = arena ? null : TOP.record(trackId(t.c))?.[0] || (t.ms ? { ms: t.ms, n: t.by } : null), h = mk('h3', '', t.n), s = mk('p'); s.textContent = [t.day ? 'Her gün yenisi gelir' : '', t.d ? DIFN[t.d] : '', arena ? 'Arena' : this.tb === 'top' || this.tb === 'ben' ? MODES[t.t].n : '', t.by && t.by !== 'İmbat' ? 'Yapan: ' + t.by : ''].filter(Boolean).join(' · ');
+    const c = mk('article', 'tc'), cv = document.createElement('canvas'), arena = t.t === 'arena'; if (arena) drawMap(cv, t.m.rows, 6, 1); else drawTrack(cv, t.c); const pb = arena ? null : PB.get(trackId(t.c)), wr = arena ? null : TOP.record(trackId(t.c))?.[0] || (t.ms ? { ms: t.ms, n: t.by } : null), h = mk('h3', '', t.n), s = mk('p'); s.textContent = [t.day ? 'Her gün yenisi gelir' : '', t.d ? DIFN[t.d] : '', arena ? 'Arena' : this.tb === 'top' || this.tb === 'ben' ? MODES[t.t].n : '', t.by && !['Alabora', 'İmbat'].includes(t.by) ? 'Yapan: ' + t.by : ''].filter(Boolean).join(' · ');
     const r = mk('p', 'rk'); if (pb) r.append(mk('span', '', 'Sen ' + ptime(pb.ms))); if (wr) r.append(mk('span', '', `Rekor ${ptime(wr.ms)} · ${wr.n}`)); const bt = mk('div', 'two'), a = mk('button', 'btn', HOST ? 'Seç' : 'Oyna'), b = mk('button', 'btn t', 'Oda kur'); a.onclick = () => this.trkGo(t, 'solo'); b.onclick = () => this.trkGo(t, 'host'); bt.append(a); if (!HOST) bt.append(b); c.append(cv, h, s, r, bt);
     const lk = mk('div', 'lks'); if (!arena && !HOST) { const q = mk('button', 'lnk', inClaude() ? 'Kodu kopyala' : 'Linki kopyala'); q.onclick = () => copyText(inClaude() ? t.c : TOP.link(t.c)).then(() => this.toast('Kopyalandı', inClaude() ? 'Arkadaşın Topluluk ekranına yapıştırsın.' : 'Linki açan doğrudan bu parkura gelir.')); lk.append(q); }
     if (t.no) { for (const [n, u] of [[`Beğen${t.l ? ' · ' + t.l : ''}`, `https://github.com/${REPO}/issues/${t.no}`], ['Bildir', TOP.issue('[Bildirim] #' + t.no, `Harita: #${t.no}\nNe sorun var? `)]]) { const q = mk('a', 'lnk', n); q.href = u; q.target = '_blank'; q.rel = 'noopener'; lk.append(q); } } if (t.own !== undefined) { const e = mk('button', 'lnk', 'Düzenle'), x = mk('button', 'lnk', 'Sil'); e.onclick = () => { this.trkX(); PE.open(t.c); }; x.onclick = () => { if (!x._s) { x._s = 1; x.textContent = 'Silinsin mi?'; return; } PE.drop(t.own); this.trkDraw(); }; lk.append(e, x); } if (lk.children.length) c.append(lk); return c;
@@ -2808,7 +2808,7 @@ Object.assign(UI, {
     for (const b of $('trkTabs').children) b.setAttribute('aria-pressed', b.dataset.k === this.tb); const tb = this.tb, top = tb === 'top'; let L = []; show('topH', top); show('trkE', false);
     if (tb === 'sorf' || tb === 'sekme') { L = TRACKS.map(t => ({ ...t, ...parseTrack(t.code), c: t.code })).filter(t => t.kind === tb).map(t => ({ id: t.id, t: t.kind, n: t.n, by: t.by, d: t.d, c: t.c })); const d = dayTrack(tb); if (d) L.unshift({ id: d.id, t: tb, n: 'Günün parkuru', by: '', c: d.code, day: 1 }); }
     else if (tb === 'ben') { L = PE.saved().map((c, i) => ({ c, i, t: parseTrack(c) })).filter(q => q.t).map(q => ({ id: codeId(q.c), t: q.t.kind, n: q.t.n, by: '', c: q.c, own: q.i })); if (!L.length) { show('trkE', true); txt('trkEt', 'Kaydettiğin parkur yok. Atölye’de birkaç rampa ekle, bot her parçayı uçuş yoluna kendisi yerleştirir.'); } }
-    else if (tb === 'gelen') L = [this.gelen]; else { for (const b of $('topF').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.k === this.tf || b.dataset.k === this.ts); L = TOP.L.filter(t => this.tf === 'hepsi' || t.t === this.tf).sort((a, b) => this.ts === 'begeni' ? b.l - a.l || b.no - a.no : b.no - a.no); if (!L.length) { show('trkE', true); txt('trkEt', TOP.st === 'yok' ? inClaude() ? 'Topluluk listesi oyunun sitesinde: runia0.github.io/imbat. Oradan kopyaladığın harita kodunu yukarıya yapıştırabilirsin.' : 'Topluluk listesine şu an ulaşılamıyor. Birazdan yeniden dene.' : TOP.st ? this.tf === 'hepsi' ? 'Henüz kimse harita yayımlamadı. İlk harita seninki olabilir.' : 'Bu türde yayımlanmış harita yok.' : 'Liste yükleniyor…'); } }
+    else if (tb === 'gelen') L = [this.gelen]; else { for (const b of $('topF').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.k === this.tf || b.dataset.k === this.ts); L = TOP.L.filter(t => this.tf === 'hepsi' || t.t === this.tf).sort((a, b) => this.ts === 'begeni' ? b.l - a.l || b.no - a.no : b.no - a.no); if (!L.length) { show('trkE', true); txt('trkEt', TOP.st === 'yok' ? inClaude() ? 'Topluluk listesi oyunun sitesinde: ' + SITE + '. Oradan kopyaladığın harita kodunu yukarıya yapıştırabilirsin.' : 'Topluluk listesine şu an ulaşılamıyor. Birazdan yeniden dene.' : TOP.st ? this.tf === 'hepsi' ? 'Henüz kimse harita yayımlamadı. İlk harita seninki olabilir.' : 'Bu türde yayımlanmış harita yok.' : 'Liste yükleniyor…'); } }
     const max = 60; $('trkG').replaceChildren(...L.slice(0, max).map(t => this.trkCard(t)));
   },
   parInit() {
@@ -2834,7 +2834,7 @@ const TOP = {
   link: code => location.href.split('#')[0].split('?')[0] + '#harita-' + code, issue: (t, b) => `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(t)}&body=${encodeURIComponent(b)}`,
   /** GitHub'da hazır doldurulmuş form açar; onaylayınca otomatik denetim haritayı listeye ekler */
   open(t, body) { copyText(body); const u = this.issue(t, body), w = window.open(u, '_blank', 'noopener'); void w; this.last = u; show('yay', true); $('yayA').href = u; },
-  publish(kind, n, code, pr) { if (inClaude()) return UI.toast('Yayımlama oyunun sitesinde', 'runia0.github.io/imbat adresinden yapılıyor.'); this.open(`[Harita] ${cleanTitle(n)}`, `Bu haritayı İmbat topluluğuna gönderiyorum.\n\nYapan: ${UI.name()}\nKOD: ${code}\n${pr ? 'KAYIT: ' + pr.g + '\n' : ''}\nAşağıdaki yeşil düğmeye basman yeterli, gerisini oyun hallediyor.`); void kind; },
+  publish(kind, n, code, pr) { if (inClaude()) return UI.toast('Yayımlama oyunun sitesinde', SITE + ' adresinden yapılıyor.'); this.open(`[Harita] ${cleanTitle(n)}`, `Bu haritayı Alabora topluluğuna gönderiyorum.\n\nYapan: ${UI.name()}\nKOD: ${code}\n${pr ? 'KAYIT: ' + pr.g + '\n' : ''}\nAşağıdaki yeşil düğmeye basman yeterli, gerisini oyun hallediyor.`); void kind; },
   sendRec(G) { const f = G?.fin; if (!f?.g) return; const w = TOP.L.some(t => t.c === TRACK.code); this.open(`[Rekor] ${TRACK.n} ${ptime(f.ms)}`, `Yeni dünya rekoru!\n\nYapan: ${UI.name()}\nPARKUR: ${w ? codeId(TRACK.code) : G.pid}\nKAYIT: ${f.g}\n`); document.exitPointerLock?.(); },
 };
 
