@@ -12,7 +12,7 @@ Tarayıcıda, gerçek insanlarla oynanan 5'e 5 taktik nişancı oyunu. Kurulum v
 - Oda sahibi çıkarsa oda sıradaki oyuncuya devredilir, skor korunur.
 
 ## İçinde neler var?
-- **Haritalar:** Taşiskele (gün batımı), Değirmen (gece), Tersane (fırtına) , 8 hazır parkur, her gün değişen parkur ve kendi haritanı yaptığın Atölye
+- **Haritalar:** Taşiskele (gün batımı), Değirmen (gece), Tersane (fırtına), 8 hazır parkur, her gün değişen parkur ve kendi haritanı yaptığın Atölye
 - **Modlar:** Görev, Serbest, Fırtınanın Gözü, Herkes Tek, Silah Yarışı, Talim
 - **Rüzgâr Sörfü:** Yelken rampaların yüzünde kayıp boşlukta süzüldüğün süre yarışı
 - **Taş Sektirme:** Bunny hop parkurları; yere değdiğin an sek, taştan taşa git
@@ -34,6 +34,6 @@ Beğeniler, konunun en üstündeki 👍 sayısıdır. Dünya rekorları da aynı
 **Yönetim:** Bir haritayı ya da rekoru kaldırmak için konusuna `kaldır` etiketini ekle. Denetim kuralları `tools/topluluk.mjs`, listeler `topluluk/` klasöründe.
 
 ## Teknik
-Tek sayfa: `index.html`. Three.js (3D) ve PeerJS (WebRTC) `vendor/` klasöründe. Oyun, odayı kuranın tarayıcısında çalışır; ayrı bir sunucu yoktur.
+Kod tek sayfada: `index.html`. Three.js (3D) ve PeerJS (WebRTC) `vendor/` klasöründe. Modeller, dokular, sesler ve yazı tipi `varlik/` klasöründe; hepsi ticari kullanıma açık, kaynak listesi `varlik/LISANS.txt`. Oyun, odayı kuranın tarayıcısında çalışır; ayrı bir sunucu yoktur.
 
 runia0 dev.

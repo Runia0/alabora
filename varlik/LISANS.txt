@@ -1,0 +1,19 @@
+ALABORA · kullanılan hazır malzemeler / third-party assets
+Hepsi ticari kullanıma açık. / All of them allow commercial use.
+
+Modeller ve animasyonlar / Models and animations — Quaternius (quaternius.com), CC0 1.0
+  Medieval Village MegaKit, Toon Shooter Game Kit, Ultimate Nature, Ships, Medieval Village packs
+
+Silah ve şarjör sesleri / Firearm recordings — The Free Firearm Sound Library, CC0 1.0
+  Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney
+Bıçak sesleri / Blade recordings — Medieval Sound Effects, Still North Media, CC0 1.0
+Adım, darbe, arayüz sesleri ve kısa ezgiler / Footsteps, impacts, interface sounds, jingles — Kenney (kenney.nl), CC0 1.0
+Patlama, su, zil, yay, gök gürültüsü, yağmur / Explosions, water, bell, spring, thunder, rain — rubberduck (OpenGameArt), CC0 1.0
+Kumaş sesleri / Cloth sounds — sfx-kit, Wyzowl, CC0 1.0
+Liman / Harbour ambience — Falcet (freesound 439365), CC0 1.0
+Rüzgâr / Wind — felix.blume (freesound 217506), CC0 1.0
+Gece / Crickets — Lisa Redfern (soundbible.com), Public Domain
+
+Yazı tipi / Typeface — Archivo, Omnibus-Type, SIL Open Font License 1.1 (https://openfontlicense.org)
+3B motoru / 3D engine — three.js, MIT
+Bağlantı / Networking — PeerJS, MIT
