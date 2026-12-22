@@ -6,20 +6,20 @@ Tarayıcıda, gerçek insanlarla oynanan 5'e 5 taktik nişancı oyunu. Kurulum v
 
 **Play in English:** https://runia0.github.io/alabora/en/ — a 5v5 shooter that runs in your browser, with surf and bunny hop tracks and a map workshop. No download, no account.
 
+![Alabora](og.jpg)
+
 ## Nasıl arkadaşlarınla oynarsın?
-- **Hemen oyna:** Açık bir odaya katılır; yoksa yenisini kurar.
+- **Oyna:** Açık bir odaya katılır; yoksa yenisini kurar.
 - **Oda kur:** Davet linkini gönder. Boş yerleri botlar doldurabilir.
 - Oda sahibi çıkarsa oda sıradaki oyuncuya devredilir, skor korunur.
 
 ## İçinde neler var?
-- **Haritalar:** Taşiskele (gün batımı), Değirmen (gece), Tersane (fırtına), 8 hazır parkur, her gün değişen parkur ve kendi haritanı yaptığın Atölye
-- **Modlar:** Görev, Serbest, Fırtınanın Gözü, Herkes Tek, Silah Yarışı, Talim
-- **Rüzgâr Sörfü:** Yelken rampaların yüzünde kayıp boşlukta süzüldüğün süre yarışı
-- **Taş Sektirme:** Bunny hop parkurları; yere değdiğin an sek, taştan taşa git
-- Normal maçlarda isteğe bağlı bunny hop hareketi
-- 12 silah, 4 bomba, sesli sohbet, günlük görevler, seviyeler
-- Dolap: 46 silah kaplaması (her silaha ayrı seçilir), 25 şapka, 11 kıyafet, 8 dans, 7 eleme efekti
-- Türkçe ve İngilizce; dil menünün altından değişir
+- **Haritalar:** Liman, Değirmen, Tersane, 8 hazır parkur, her gün değişen parkur ve kendi haritanı yaptığın Atölye
+- **Modlar:** Bomba modu, Takım savaşı, Bölge kontrolü, Tek başına, Silah yarışı, Nişan talimi
+- **Sörf ve Bunny hop:** Süre yarışı parkurları. Normal maçlarda da bunny hop açılabilir
+- **Silahlar:** AK-47, M4A1, Mosin, Lee-Enfield, VSS, RPK, Uzi, MAC-10, Pompalı, Desert Eagle, M1911, Bıçak; sis, flaş, el bombası, molotof
+- Sesli sohbet, günlük görevler, seviyeler, silah kaplamaları
+- Türkçe ve İngilizce; dil menüden değişir
 - Klavye ve fare, dokunmatik ekran, oyun kolu
 - Bir kez açıldıktan sonra botlarla internetsiz de oynanır
 

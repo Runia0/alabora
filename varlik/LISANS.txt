@@ -1,8 +1,18 @@
 ALABORA · kullanılan hazır malzemeler / third-party assets
 Hepsi ticari kullanıma açık. / All of them allow commercial use.
 
-Modeller ve animasyonlar / Models and animations — Quaternius (quaternius.com), CC0 1.0
-  Medieval Village MegaKit, Toon Shooter Game Kit, Ultimate Nature, Ships, Medieval Village packs
+Dokular, gökyüzü ve eşyalar / Textures, skies and props — Poly Haven (polyhaven.com), CC0 1.0
+  Duvar, zemin, çatı, ahşap ve metal fotoğraf dokuları; HDRI gökyüzleri (kloofendal_48d_partly_cloudy, kloofendal_38d_partly_cloudy, belfast_sunset, overcast_soil);
+  varil, bariyer, sokak lambası, örtülü araba, jeneratör, ağaç ve benzeri modeller; bolt_action_rifle_7_62
+
+Silah modelleri / Weapon models — OpenGameArt (opengameart.org), CC0 1.0
+  AK-47: taradavies · M4A1 Assault Rifle: nisu · Bolt action Rifle, Lee Enfield: Lucian Pavel · Desert Eagle: SirDraco65
+  Pistol: loafbrr_1 · Micro Uzi: tamilami · Semi-Auto Shotgun with Magazine: crookedmouth
+  Soviet Special Sniper Rifle 3D ve/and SMG-10 3D: GGBotNet · M9 Knife PBR: khairul169
+
+Karakterler / Characters — MakeHuman ekibi ve topluluğu / team and community (MakeHuman team, MRT, Cortu Johnstone), CC0 1.0
+  Gövde, yüz, ten ve giysiler; vrm-avatar-maker derlemesinden / body, face, skin and clothes, via vrm-avatar-maker. Teçhizat Alabora için çizildi / gear made for Alabora.
+Hareketler / Animations — Universal Animation Library, Quaternius (quaternius.com), CC0 1.0
 
 Silah ve şarjör sesleri / Firearm recordings — The Free Firearm Sound Library, CC0 1.0
   Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney
@@ -17,3 +27,5 @@ Gece / Crickets — Lisa Redfern (soundbible.com), Public Domain
 Yazı tipi / Typeface — Archivo, Omnibus-Type, SIL Open Font License 1.1 (https://openfontlicense.org)
 3B motoru / 3D engine — three.js, MIT
 Bağlantı / Networking — PeerJS, MIT
+
+Silah adları gerçek silahları tarif eder; üreticileriyle bir bağ yoktur. / Weapon names describe real firearms; no affiliation with their makers.
