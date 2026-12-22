@@ -4,6 +4,8 @@ Tarayıcıda, gerçek insanlarla oynanan 5'e 5 taktik nişancı oyunu. Kurulum v
 
 **Oyna:** https://runia0.github.io/alabora/
 
+**Play in English:** https://runia0.github.io/alabora/en/ — a 5v5 shooter that runs in your browser, with surf and bunny hop tracks and a map workshop. No download, no account.
+
 ## Nasıl arkadaşlarınla oynarsın?
 - **Hemen oyna:** Açık bir odaya katılır; yoksa yenisini kurar.
 - **Oda kur:** Davet linkini gönder. Boş yerleri botlar doldurabilir.
@@ -17,6 +19,7 @@ Tarayıcıda, gerçek insanlarla oynanan 5'e 5 taktik nişancı oyunu. Kurulum v
 - Normal maçlarda isteğe bağlı bunny hop hareketi
 - 12 silah, 4 bomba, sesli sohbet, günlük görevler, seviyeler
 - Dolap: 46 silah kaplaması (her silaha ayrı seçilir), 25 şapka, 11 kıyafet, 8 dans, 7 eleme efekti
+- Türkçe ve İngilizce; dil menünün altından değişir
 - Klavye ve fare, dokunmatik ekran, oyun kolu
 - Bir kez açıldıktan sonra botlarla internetsiz de oynanır
 

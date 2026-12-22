@@ -1,4 +1,4 @@
-# Topluluk haritaları: "[Harita]" ve "[Rekor]" konularını oyunun motoruyla denetler, geçenleri listeye ekler.
+# Topluluk haritaları: "[Harita]"/"[Map]" ve "[Rekor]"/"[Record]" konularını oyunun motoruyla denetler, geçenleri listeye ekler.
 # Bir haritayı kaldırmak için konusuna "kaldır" etiketini ekle.
 name: Topluluk
 on:
@@ -19,7 +19,7 @@ jobs:
   denetle:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    if: github.event_name != 'issues' || startsWith(github.event.issue.title, '[Harita]') || startsWith(github.event.issue.title, '[Rekor]')
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, '[Harita]') || startsWith(github.event.issue.title, '[Rekor]') || startsWith(github.event.issue.title, '[Map]') || startsWith(github.event.issue.title, '[Record]')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
