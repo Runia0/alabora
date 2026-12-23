@@ -17,6 +17,12 @@ Hareketler / Animations — Universal Animation Library, Quaternius (quaternius.
 Silah ve şarjör sesleri / Firearm recordings — The Free Firearm Sound Library, CC0 1.0
   Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney
 Bıçak sesleri / Blade recordings — Medieval Sound Effects, Still North Media, CC0 1.0
+Müzik / Music — gerçek müzisyenlerin kayıtları, yalnızca kesildi ve sesi eşitlendi / recordings by real musicians, only trimmed and levelled
+  Rafael Krux: Beginning of Conflict, Assassin, Final Step, The Drama · FreePD (freepd.com), CC0 1.0
+  Bryan Teoh: Patron Saint of Heists, Drop Point · FreePD, CC0 1.0
+  Alexander Nakarada: The Enemy, Find Them, Uberpunch, Chronos · FreePD, CC0 1.0
+    (alexandernakarada.bandcamp.com; aynı kayıtlar CC BY 4.0 ile de yayımlandı / also released under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)
+  HoliznaCC0: Retro Soundtrack, Night Life, Retro Synths, Day Dreams, 50 Over The Speed Limit, Machines With Feelings, Fires Uptown · opengameart.org/content/retro-wave-collection, CC0 1.0
 Adım, darbe, arayüz sesleri ve kısa ezgiler / Footsteps, impacts, interface sounds, jingles — Kenney (kenney.nl), CC0 1.0
 Patlama, su, zil, yay, gök gürültüsü, yağmur / Explosions, water, bell, spring, thunder, rain — rubberduck (OpenGameArt), CC0 1.0
 Kumaş sesleri / Cloth sounds — sfx-kit, Wyzowl, CC0 1.0

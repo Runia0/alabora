@@ -18,6 +18,7 @@ Tarayıcıda, gerçek insanlarla oynanan 5'e 5 taktik nişancı oyunu. Kurulum v
 - **Modlar:** Bomba modu, Takım savaşı, Bölge kontrolü, Tek başına, Silah yarışı, Nişan talimi
 - **Sörf ve Bunny hop:** Süre yarışı parkurları. Normal maçlarda da bunny hop açılabilir
 - **Silahlar:** AK-47, M4A1, Mosin, Lee-Enfield, VSS, RPK, Uzi, MAC-10, Pompalı, Desert Eagle, M1911, Bıçak; sis, flaş, el bombası, molotof
+- **Müzik:** Rafael Krux, Alexander Nakarada, Bryan Teoh ve HoliznaCC0'dan 14 parça. Menüde ve sörfte baştan sona çalar; maçta alım süresinde, bombanın son 10 saniyesinde ve tur sonunda girer, çatışırken susar. Ayarlardan müzik kiti seçilir
 - Sesli sohbet, günlük görevler, seviyeler, silah kaplamaları
 - Türkçe ve İngilizce; dil menüden değişir
 - Klavye ve fare, dokunmatik ekran, oyun kolu
@@ -34,6 +35,6 @@ Beğeniler, konunun en üstündeki 👍 sayısıdır. Dünya rekorları da aynı
 **Yönetim:** Bir haritayı ya da rekoru kaldırmak için konusuna `kaldır` etiketini ekle. Denetim kuralları `tools/topluluk.mjs`, listeler `topluluk/` klasöründe.
 
 ## Teknik
-Kod tek sayfada: `index.html`. Three.js (3D) ve PeerJS (WebRTC) `vendor/` klasöründe. Modeller, dokular, sesler ve yazı tipi `varlik/` klasöründe; hepsi ticari kullanıma açık, kaynak listesi `varlik/LISANS.txt`. Oyun, odayı kuranın tarayıcısında çalışır; ayrı bir sunucu yoktur.
+Kod tek sayfada: `index.html`. Three.js (3D) ve PeerJS (WebRTC) `vendor/` klasöründe. Modeller, dokular, sesler ve yazı tipi `varlik/` klasöründe; hepsi ticari kullanıma açık, kaynak listesi `varlik/LISANS.txt`. Müzikler `muzik/` klasöründe, yalnızca çalınacağı zaman iner. Oyun, odayı kuranın tarayıcısında çalışır; ayrı bir sunucu yoktur.
 
 runia0 dev.

@@ -4,7 +4,7 @@ const C = 'alabora-4ff8b61a', V = ['varlik/d_a_d0.webp?v=4ff8b61a','varlik/d_a_d
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => /^(imbat|alabora)-/.test(n) && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
-  const r = e.request, u = new URL(r.url); if (r.method !== 'GET') return; const font = /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname); if (u.origin !== location.origin && !font) return;
+  const r = e.request, u = new URL(r.url); if (r.method !== 'GET') return; if (r.headers.has('range')) return; /* müzik akışı doğrudan ağdan */ const font = /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname); if (u.origin !== location.origin && !font) return;
   const save = q => { if (q.ok || q.type === 'opaque') { const k = q.clone(); caches.open(C).then(c => c.put(r.mode === 'navigate' ? './' : r, k)); } return q; };
   // Sayfa: önce ağ (güncel sürüm), olmazsa önbellek. Diğerleri: önce önbellek.
   if (r.mode === 'navigate') e.respondWith(fetch(r).then(save).catch(() => caches.match('./')));
